@@ -1,0 +1,69 @@
+import { Gamepad2 } from "lucide-react";
+import { Reveal } from "@/components/landing/reveal";
+import { RichTitle } from "@/components/landing/rich-title";
+import { SectionHeading } from "@/components/landing/section-heading";
+import type { Content } from "@/lib/content/schema";
+
+// TODO(photos): add real event photos per game (public/games/*.webp) and render them with next/image.
+// Game publishers' logos need permission, so the tiles use text only for now.
+const ACCENTS: Record<Content["games"]["items"][number]["accent"], { bg: string; text: string }> = {
+  violet: { bg: "from-violet/40", text: "text-lavender" },
+  cyan: { bg: "from-cyan/30", text: "text-cyan" },
+  fuchsia: { bg: "from-fuchsia/30", text: "text-fuchsia" },
+  indigo: { bg: "from-indigo/40", text: "text-lavender" },
+};
+
+export function Games({ games }: { games: Content["games"] }) {
+  return (
+    <section aria-labelledby="games-title" className="px-5 py-20 sm:py-24">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading
+          id="games-title"
+          label={games.label}
+          title={<RichTitle value={games.title} />}
+          intro={games.intro}
+        />
+        <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {games.items.map((g, i) => {
+            const accent = ACCENTS[g.accent];
+            return (
+              <li key={i}>
+                <Reveal className="h-full">
+                  <div className="spotlight group relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-2xl border border-line bg-surface p-5 transition duration-300 hover:-translate-y-1 hover:border-lavender/40 hover:shadow-glow motion-reduce:hover:translate-y-0 sm:aspect-[4/3] lg:aspect-[3/4]">
+                    <div
+                      className={`absolute inset-0 bg-linear-to-br ${accent.bg} via-transparent to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-100`}
+                      aria-hidden="true"
+                    />
+                    <span
+                      className="pointer-events-none absolute -bottom-6 -right-2 select-none font-heading text-8xl font-bold text-fg/[0.04]"
+                      aria-hidden="true"
+                    >
+                      {g.name}
+                    </span>
+                    <div className="relative flex items-center justify-between">
+                      {g.badge ? (
+                        <span className="rounded-md border border-line bg-page/60 px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-muted">
+                          {g.badge}
+                        </span>
+                      ) : (
+                        <span />
+                      )}
+                      <Gamepad2
+                        className={`size-6 ${accent.text} transition-transform group-hover:scale-110 motion-reduce:transition-none`}
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <div className="relative">
+                      <h3 className="text-2xl font-bold sm:text-3xl">{g.name}</h3>
+                      <p className="mt-1 text-sm text-muted">{g.full}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}

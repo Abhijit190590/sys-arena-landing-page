@@ -458,7 +458,7 @@ insert into public.cms_content (key, data) values
       "visible": true
     },
     {
-      "name": "Pratiksha Sahoo",
+      "name": "Pratikhya Sahoo",
       "role": "QA Tester",
       "group": "Tech",
       "photo": "",

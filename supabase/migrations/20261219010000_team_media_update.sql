@@ -1,5 +1,5 @@
 -- Media team: rename "Shubham Prakash" to "Subha Prakash" and add "P. Sonali Patra"
--- (role left blank until confirmed). Safe to run more than once.
+-- as Photographer. Safe to run more than once.
 with m as (
   select t.e, t.ord::numeric as ord
   from public.cms_content c,
@@ -18,7 +18,7 @@ renamed as (
 added as (
   select e, ord from renamed
   union all
-  select '{"name":"P. Sonali Patra","role":"","group":"Media","photo":"","link":"","visible":true}'::jsonb,
+  select '{"name":"P. Sonali Patra","role":"Photographer","group":"Media","photo":"","link":"","visible":true}'::jsonb,
          coalesce((select max(ord) from m where e->>'group' = 'Media'), (select max(ord) from m)) + 0.5
   where not exists (select 1 from m where e->>'name' = 'P. Sonali Patra')
 )

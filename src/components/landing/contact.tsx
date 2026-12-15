@@ -1,4 +1,4 @@
-import { Mail, MessageCircle, Phone } from "lucide-react";
+import { Mail, MessageCircle } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
 import { InstagramIcon } from "@/components/landing/instagram-icon";
 import { ContactForm } from "@/components/landing/contact-form";
@@ -11,8 +11,7 @@ type Channel = { icon: ComponentType<SVGProps<SVGSVGElement>>; label: string; va
 
 export function Contact({ contact, site }: { contact: Content["contact"]; site: Content["site"] }) {
   const channels: Channel[] = [
-    { icon: Phone, label: "Call", value: site.phoneDisplay, href: site.phoneHref },
-    { icon: MessageCircle, label: "WhatsApp", value: site.phoneDisplay, href: site.whatsappHref, external: true },
+    { icon: MessageCircle, label: "WhatsApp", value: "Chat with us", href: site.whatsappHref, external: true },
   ];
   if (site.email) {
     channels.push({ icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` });

@@ -6,8 +6,9 @@ import { socialLinks } from "@/lib/social";
 const site = DEFAULT_CONTENT.site;
 
 describe("socialLinks", () => {
-  it("shows nothing until a profile is set", () => {
-    expect(socialLinks(site)).toEqual([]);
+  it("shows only Instagram by default, the one official profile that is set", () => {
+    expect(socialLinks(site).map((l) => l.key)).toEqual(["instagram"]);
+    expect(socialLinks({ ...site, instagramUrl: "" })).toEqual([]);
   });
 
   it("lists set profiles in a fixed order", () => {

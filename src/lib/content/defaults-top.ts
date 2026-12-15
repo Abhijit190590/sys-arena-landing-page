@@ -14,8 +14,8 @@ export const site: Content["site"] = {
   phoneHref: "tel:+917751061743",
   whatsappHref: "https://wa.me/917751061743",
   email: "",
-  // TODO(social): add official profile links. Each icon shows in the footer once its link is set.
-  instagramUrl: "",
+  // Each icon shows once its official link is set. Instagram is the profile linked from event.sys-arena.co.in.
+  instagramUrl: "https://www.instagram.com/sys_arena_pvt_ltd/",
   facebookUrl: "",
   xUrl: "",
   youtubeUrl: "",

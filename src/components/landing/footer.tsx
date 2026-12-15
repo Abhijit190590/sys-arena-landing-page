@@ -1,4 +1,4 @@
-import { MessageCircle, Phone } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { Logo } from "@/components/landing/logo";
 import { SOCIAL_ICONS } from "@/components/landing/social-icons";
 import type { Content } from "@/lib/content/schema";
@@ -6,7 +6,6 @@ import { socialLinks } from "@/lib/social";
 
 export function Footer({ footer, site }: { footer: Content["footer"]; site: Content["site"] }) {
   const contact = [
-    { label: "Call SYS-Arena", href: site.phoneHref, icon: Phone, external: false },
     { label: "WhatsApp SYS-Arena", href: site.whatsappHref, icon: MessageCircle, external: true },
   ];
   // Each network appears once its official link is set in site settings.

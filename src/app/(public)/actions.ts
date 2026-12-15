@@ -1,7 +1,6 @@
 "use server";
 
 import { parseEnquiry, readEnquiry, type EnquiryState } from "@/lib/enquiry";
-import { SITE } from "@/lib/site";
 import { getSupabase } from "@/lib/supabase";
 
 export async function submitEnquiry(_prev: EnquiryState, form: FormData): Promise<EnquiryState> {
@@ -14,7 +13,7 @@ export async function submitEnquiry(_prev: EnquiryState, form: FormData): Promis
     return { status: "error", message: "Please fix the fields below.", fieldErrors: parsed.fieldErrors, values };
   }
 
-  const fallback = `Something went wrong. Please call or WhatsApp us on ${SITE.phoneDisplay}.`;
+  const fallback = "Something went wrong. Please message us on WhatsApp.";
   const supabase = getSupabase();
   if (!supabase) return { status: "error", message: fallback, values };
 

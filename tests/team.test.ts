@@ -16,8 +16,8 @@ describe("team", () => {
     expect(new Set(names).size).toBe(names.length);
   });
 
-  it("shows all 15 built-in members", () => {
-    expect(visibleMembers(team)).toHaveLength(15);
+  it("shows all 16 built-in members", () => {
+    expect(visibleMembers(team)).toHaveLength(16);
   });
 
   it("hides members who are switched off or whose group was removed", () => {
@@ -26,7 +26,7 @@ describe("team", () => {
       groups: team.groups.filter((g) => g.name !== "Anchors"),
       members: team.members.map((m, i) => (i === 0 ? { ...m, visible: false } : m)),
     };
-    // 15 minus 1 hidden founder minus 3 anchors.
-    expect(visibleMembers(edited)).toHaveLength(11);
+    // 16 minus 1 hidden founder minus 3 anchors.
+    expect(visibleMembers(edited)).toHaveLength(12);
   });
 });

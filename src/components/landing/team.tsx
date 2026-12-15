@@ -52,7 +52,7 @@ export function Team({ team }: { team: Content["team"] }) {
                         <div className="relative flex flex-col items-center">
                           <MemberAvatar member={m} size="lg" />
                           <NameAndLink member={m} className="mt-5 font-heading text-xl font-semibold" />
-                          <p className="mt-1 text-lavender">{m.role}</p>
+                          {m.role ? <p className="mt-1 text-lavender">{m.role}</p> : null}
                         </div>
                       </div>
                     </Reveal>
@@ -82,7 +82,7 @@ export function Team({ team }: { team: Content["team"] }) {
                           <MemberAvatar member={m} size="md" />
                           <div className="min-w-0">
                             <NameAndLink member={m} className="font-heading text-lg font-semibold" />
-                            <p className="text-sm text-muted">{m.role}</p>
+                            {m.role ? <p className="text-sm text-muted">{m.role}</p> : null}
                           </div>
                         </div>
                       </Reveal>

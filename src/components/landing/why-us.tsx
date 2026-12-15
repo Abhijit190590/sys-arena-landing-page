@@ -6,8 +6,8 @@ import type { Content } from "@/lib/content/schema";
 
 export function WhyUs({ why }: { why: Content["why"] }) {
   return (
-    <section id="why" aria-labelledby="why-title" className="px-5 py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl">
+    <section id="why" aria-labelledby="why-title" className="px-4 py-20 sm:px-6 lg:px-8 sm:py-24">
+      <div className="mx-auto max-w-site">
         <Reveal className="mx-auto mb-12 max-w-2xl text-center">
           <SectionLabel>{why.label}</SectionLabel>
           <h2 id="why-title" className="mt-3 text-3xl font-bold sm:text-4xl">

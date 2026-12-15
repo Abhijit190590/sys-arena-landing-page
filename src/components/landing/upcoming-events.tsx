@@ -14,8 +14,8 @@ export async function UpcomingEvents({ events: copy }: { events: Content["events
   const events = await getUpcomingEvents();
 
   return (
-    <section id="events" aria-labelledby="events-title" className="border-y border-line bg-deep px-5 py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl">
+    <section id="events" aria-labelledby="events-title" className="border-y border-line bg-deep px-4 py-20 sm:px-6 lg:px-8 sm:py-24">
+      <div className="mx-auto max-w-site">
         <SectionHeading
           id="events-title"
           label={copy.label}

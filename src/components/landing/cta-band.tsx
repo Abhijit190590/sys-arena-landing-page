@@ -7,8 +7,8 @@ import { cn } from "@/lib/utils";
 
 export function CtaBand({ cta }: { cta: Content["cta"] }) {
   return (
-    <section aria-labelledby="cta-title" className="px-5 pb-20 sm:pb-28">
-      <Reveal className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl border border-line bg-surface px-6 py-14 text-center sm:px-12 sm:py-20">
+    <section aria-labelledby="cta-title" className="px-4 pb-20 sm:px-6 lg:px-8 sm:pb-28">
+      <Reveal className="relative mx-auto max-w-site overflow-hidden rounded-3xl border border-line bg-surface px-6 py-14 text-center sm:px-12 sm:py-20">
         <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden="true" />
         <div
           className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[40rem] -translate-x-1/2 rounded-full bg-violet/30 blur-3xl"

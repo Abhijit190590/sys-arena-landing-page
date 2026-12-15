@@ -23,8 +23,8 @@ export function Contact({ contact, site }: { contact: Content["contact"]; site: 
   }
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="border-t border-line bg-deep px-5 py-20 sm:py-24">
-      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2">
+    <section id="contact" aria-labelledby="contact-title" className="border-t border-line bg-deep px-4 py-20 sm:px-6 lg:px-8 sm:py-24">
+      <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-2">
         <div>
           <SectionHeading
             id="contact-title"

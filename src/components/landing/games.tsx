@@ -15,8 +15,8 @@ const ACCENTS: Record<Content["games"]["items"][number]["accent"], { bg: string;
 
 export function Games({ games }: { games: Content["games"] }) {
   return (
-    <section aria-labelledby="games-title" className="px-5 py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl">
+    <section aria-labelledby="games-title" className="px-4 py-20 sm:px-6 lg:px-8 sm:py-24">
+      <div className="mx-auto max-w-site">
         <SectionHeading
           id="games-title"
           label={games.label}

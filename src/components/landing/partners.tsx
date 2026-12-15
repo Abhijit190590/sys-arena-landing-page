@@ -10,8 +10,8 @@ import { cn } from "@/lib/utils";
 
 export function Partners({ partners }: { partners: Content["partners"] }) {
   return (
-    <section aria-labelledby="partners-title" className="border-y border-line bg-deep px-5 py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl">
+    <section aria-labelledby="partners-title" className="border-y border-line bg-deep px-4 py-20 sm:px-6 lg:px-8 sm:py-24">
+      <div className="mx-auto max-w-site">
         <SectionHeading id="partners-title" label={partners.label} title={<RichTitle value={partners.title} />} />
         <div className="grid gap-5 md:grid-cols-2">
           {partners.offers.map(({ icon, title, points }, i) => (

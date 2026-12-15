@@ -25,8 +25,8 @@ export function Team({ team }: { team: Content["team"] }) {
   const crews = team.groups.filter((g) => !g.featured);
 
   return (
-    <section id="team" aria-labelledby="team-title" className="px-5 py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl">
+    <section id="team" aria-labelledby="team-title" className="px-4 py-20 sm:px-6 lg:px-8 sm:py-28">
+      <div className="mx-auto max-w-site">
         <SectionHeading
           id="team-title"
           label={team.label}

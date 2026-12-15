@@ -7,8 +7,8 @@ import type { Content } from "@/lib/content/schema";
 
 export function Services({ services }: { services: Content["services"] }) {
   return (
-    <section id="services" aria-labelledby="services-title" className="px-5 py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl">
+    <section id="services" aria-labelledby="services-title" className="px-4 py-20 sm:px-6 lg:px-8 sm:py-24">
+      <div className="mx-auto max-w-site">
         <SectionHeading
           id="services-title"
           label={services.label}

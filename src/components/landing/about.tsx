@@ -18,8 +18,8 @@ export function About({ about, team }: { about: Content["about"]; team: Content[
   ];
 
   return (
-    <section id="about" aria-labelledby="about-title" className="px-5 py-20 sm:py-28">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
+    <section id="about" aria-labelledby="about-title" className="px-4 py-20 sm:px-6 lg:px-8 sm:py-28">
+      <div className="mx-auto grid max-w-site items-center gap-12 lg:grid-cols-2">
         <Reveal>
           <SectionLabel>{about.label}</SectionLabel>
           <h2 id="about-title" className="mt-3 text-3xl font-bold sm:text-4xl">

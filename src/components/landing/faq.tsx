@@ -11,12 +11,12 @@ import { cn } from "@/lib/utils";
 export function Faq({ faq, site }: { faq: Content["faq"]; site: Content["site"] }) {
   if (faq.items.length === 0) return null;
   return (
-    <section id="faq" aria-labelledby="faq-title" className="border-y border-line bg-deep px-5 py-20 sm:py-28">
+    <section id="faq" aria-labelledby="faq-title" className="border-y border-line bg-deep px-4 py-20 sm:px-6 lg:px-8 sm:py-28">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(faq.items)).replace(/</g, "\\u003c") }}
       />
-      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div className="mx-auto grid max-w-site gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <Reveal className="lg:sticky lg:top-28 lg:self-start">
           <SectionLabel>{faq.label}</SectionLabel>
           <h2 id="faq-title" className="mt-3 text-3xl font-bold sm:text-5xl">

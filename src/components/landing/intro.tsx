@@ -12,8 +12,8 @@ import { cn } from "@/lib/utils";
 export function Intro({ intro }: { intro: Content["intro"] }) {
   const odd = intro.points.length % 2 === 1;
   return (
-    <section id="what-is" aria-labelledby="what-is-title" className="px-5 py-20 sm:py-28">
-      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+    <section id="what-is" aria-labelledby="what-is-title" className="px-4 py-20 sm:px-6 lg:px-8 sm:py-28">
+      <div className="mx-auto grid max-w-site gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <Reveal className="lg:sticky lg:top-28 lg:self-start">
           <SectionLabel>{intro.label}</SectionLabel>
           <h2 id="what-is-title" className="mt-3 text-3xl font-bold sm:text-5xl">

@@ -7,6 +7,8 @@ const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
+      // Content width of event.sys-arena.co.in: max-w-6xl minus its lg:px-8 padding.
+      maxWidth: { site: "68rem" },
       colors: Object.fromEntries(
         [
           "page", "deep", "surface", "line", "fg", "muted", "label",

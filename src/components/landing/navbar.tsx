@@ -61,9 +61,10 @@ export function Navbar({ nav }: { nav: Content["nav"] }) {
         style={{ transform: "scaleX(0)" }}
         className="pointer-events-none absolute inset-x-0 -bottom-px h-0.5 origin-left bg-linear-to-r from-lavender via-fuchsia to-cyan"
       />
-      <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
+      {/* Full-width bar like event.sys-arena.co.in: logo at the left edge, links and actions grouped on the right. */}
+      <nav aria-label="Main" className="flex h-14 w-full items-center gap-6 px-5 sm:h-16 sm:px-8 lg:px-10 xl:px-12">
         <Logo />
-        <ul className="hidden items-center gap-7 md:flex">
+        <ul className="ml-auto hidden items-center gap-5 md:flex">
           {NAV_LINKS.map((l) => (
             <li key={`${l.href}-${l.label}`}>
               <a
@@ -81,7 +82,7 @@ export function Navbar({ nav }: { nav: Content["nav"] }) {
             </li>
           ))}
         </ul>
-        <div className="flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-2 md:ml-0">
           <ThemeToggle />
           <a href={nav.cta.href} className={cn(buttonVariants(), "hidden min-h-10 md:inline-flex")}>
             {nav.cta.label}
@@ -99,7 +100,7 @@ export function Navbar({ nav }: { nav: Content["nav"] }) {
         </div>
       </nav>
       {open ? (
-        <div id="mobile-menu" className="border-t border-line bg-page px-5 pb-5 md:hidden">
+        <div id="mobile-menu" className="border-t border-line bg-page px-5 pb-5 sm:px-8 md:hidden">
           <ul>
             {NAV_LINKS.map((l) => (
               <li key={`${l.href}-${l.label}`}>

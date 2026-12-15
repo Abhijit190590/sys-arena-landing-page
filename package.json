@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "photos": "node scripts/team-photos.mjs",
+    "predev": "node scripts/team-photos.mjs",
+    "prebuild": "node scripts/team-photos.mjs",
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",

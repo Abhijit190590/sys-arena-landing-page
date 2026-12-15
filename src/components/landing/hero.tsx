@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
-import Image from "next/image";
 import { ContentIcon } from "@/components/landing/content-icon";
 import { Countdown } from "@/components/landing/countdown";
+import { HeroScene } from "@/components/landing/hero-scene";
 import { LiveBadge } from "@/components/landing/live-badge";
 import { RichTitle } from "@/components/landing/rich-title";
 import { buttonVariants } from "@/components/ui/button";
@@ -25,22 +25,9 @@ export function Hero({ hero, next }: { hero: Content["hero"]; next?: LandingEven
 
       {/* Centered stack, aligned like the event.sys-arena.co.in hero. */}
       <div className="relative mx-auto flex max-w-6xl flex-col items-center px-4 py-16 text-center sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-        <div className="relative grid size-28 place-items-center sm:size-32" aria-hidden="true">
-          <div className="absolute inset-0 rounded-full border border-line" />
-          <div className="absolute inset-4 rounded-full bg-violet/25 blur-xl" />
-          <div className="absolute inset-0 rounded-full border-t border-cyan/60 motion-safe:animate-[spin_14s_linear_infinite]" />
-          <Image
-            src="/logo-mark.png"
-            alt=""
-            width={228}
-            height={256}
-            priority
-            sizes="(min-width: 640px) 80px, 64px"
-            className="relative w-16 drop-shadow-[0_0_24px_rgb(124_58_237_/_0.55)] sm:w-20"
-          />
-        </div>
+        <HeroScene />
         {/* Only claim "registrations open" when an event really is open. */}
-        {next && hero.badge ? <div className="mt-6"><LiveBadge>{hero.badge}</LiveBadge></div> : null}
+        {next && hero.badge ? <div className="mt-8"><LiveBadge>{hero.badge}</LiveBadge></div> : null}
         <h1 id="hero-title" className="mt-5 text-4xl font-bold leading-[1.08] sm:text-5xl lg:text-6xl">
           <RichTitle value={hero.title} />
         </h1>

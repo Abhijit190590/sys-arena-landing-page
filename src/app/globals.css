@@ -111,16 +111,97 @@
   }
 }
 
-/* Fade and slide in on scroll. Content stays visible without JavaScript or with reduced motion. */
+/* 3D tilt towards the pointer. --rx / --ry are set by <SpotlightTracker /> (hover devices only). */
+@utility tilt {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition:
+      transform 0.15s ease-out,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+    will-change: transform;
+    &:not(:hover) {
+      transition-duration: 0.5s;
+    }
+  }
+}
+
+/* Tip over and settle on scroll. Content stays visible without JavaScript or with reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal="hidden"] {
     opacity: 0;
-    translate: 0 16px;
+    transform: perspective(900px) rotateX(14deg) translateY(28px) scale(0.97);
+    transform-origin: 50% 100%;
   }
   [data-reveal] {
     transition:
-      opacity 0.6s ease,
-      translate 0.6s ease;
+      opacity 0.7s ease,
+      transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+/* Hero scene: logo and rings in real 3D, turned by the pointer through --hx / --hy. */
+.scene3d {
+  perspective: 800px;
+}
+.scene3d-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--hy, 0deg)) rotateY(var(--hx, 0deg));
+  transition: transform 0.25s ease-out;
+}
+.scene3d-ring {
+  position: absolute;
+  inset: -14%;
+  border-radius: 9999px;
+  border: 2px solid color-mix(in srgb, var(--c-lavender) 80%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--c-violet) 35%, transparent);
+  transform-style: preserve-3d;
+  /* Static tilt; the animation below spins it. */
+  transform: rotateX(var(--tx, 70deg)) rotateY(var(--ty, 0deg));
+}
+.scene3d-ring[data-ring="b"] {
+  border-color: color-mix(in srgb, var(--c-cyan) 85%, transparent);
+}
+.scene3d-ring[data-ring="c"] {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--c-fuchsia) 75%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene3d-ring {
+    animation: ring-spin 12s linear infinite;
+  }
+  .scene3d-ring[data-ring="b"] {
+    animation-duration: 18s;
+    animation-direction: reverse;
+    border-color: color-mix(in srgb, var(--c-cyan) 85%, transparent);
+  }
+  .scene3d-ring[data-ring="c"] {
+    animation-duration: 26s;
+    border-style: dashed;
+    border-color: color-mix(in srgb, var(--c-fuchsia) 75%, transparent);
+  }
+  .scene3d-float {
+    animation: float3d 6s ease-in-out infinite;
+  }
+}
+@keyframes ring-spin {
+  from {
+    transform: rotateX(var(--tx, 70deg)) rotateY(var(--ty, 0deg)) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(var(--tx, 70deg)) rotateY(var(--ty, 0deg)) rotateZ(360deg);
+  }
+}
+@keyframes float3d {
+  0%,
+  100% {
+    transform: translateZ(40px) translateY(0);
+  }
+  50% {
+    transform: translateZ(60px) translateY(-10px);
   }
 }
 

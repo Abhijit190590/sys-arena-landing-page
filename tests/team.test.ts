@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_CONTENT } from "@/lib/content/defaults";
-import { initials, visibleMembers } from "@/lib/team";
+import { initials, memberPhoto, photoSlug, visibleMembers } from "@/lib/team";
 
 const team = DEFAULT_CONTENT.team;
 
@@ -28,5 +28,23 @@ describe("team", () => {
     };
     // 16 minus 1 hidden founder minus 3 anchors.
     expect(visibleMembers(edited)).toHaveLength(12);
+  });
+});
+
+describe("team photos", () => {
+  const member = { name: "P. Sonali Patra", role: "", group: "Media", photo: "", link: "", visible: true };
+
+  it("makes file names from names", () => {
+    expect(photoSlug("P. Sonali Patra")).toBe("p-sonali-patra");
+    expect(photoSlug("  Abhijit  Dehury ")).toBe("abhijit-dehury");
+  });
+
+  it("uses the saved file, else nothing", () => {
+    expect(memberPhoto(member, { "p-sonali-patra": "/profile-picture/p-sonali-patra.jpg" })).toBe("/profile-picture/p-sonali-patra.jpg");
+    expect(memberPhoto(member, {})).toBe("");
+  });
+
+  it("prefers a photo set on the member", () => {
+    expect(memberPhoto({ ...member, photo: "/x.png" }, { "p-sonali-patra": "/y.jpg" })).toBe("/x.png");
   });
 });

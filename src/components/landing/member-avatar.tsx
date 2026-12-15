@@ -1,10 +1,11 @@
 import Image from "next/image";
-import { initials, type Member } from "@/lib/team";
+import { initials, memberPhoto, type Member } from "@/lib/team";
 import { cn } from "@/lib/utils";
 
 /** Photo in a gradient ring, or the member's initials until a photo is added. */
 export function MemberAvatar({ member, size }: { member: Member; size: "lg" | "md" }) {
   const px = size === "lg" ? 112 : 72;
+  const photo = memberPhoto(member);
   return (
     <div
       className={cn(
@@ -12,9 +13,9 @@ export function MemberAvatar({ member, size }: { member: Member; size: "lg" | "m
         size === "lg" ? "size-28" : "size-[4.5rem]",
       )}
     >
-      {member.photo ? (
+      {photo ? (
         <Image
-          src={member.photo}
+          src={photo}
           alt={`Photo of ${member.name}`}
           width={px}
           height={px}

@@ -29,7 +29,7 @@ export function Games({ games }: { games: Content["games"] }) {
             return (
               <li key={i}>
                 <Reveal className="h-full">
-                  <div className="spotlight group relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-2xl border border-line bg-surface p-5 transition duration-300 hover:-translate-y-1 hover:border-lavender/40 hover:shadow-glow motion-reduce:hover:translate-y-0 sm:aspect-[4/3] lg:aspect-[3/4]">
+                  <div className="spotlight tilt group relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-2xl border border-line bg-surface p-5 transition duration-300 hover:-translate-y-1 hover:border-lavender/40 hover:shadow-glow motion-reduce:hover:translate-y-0 sm:aspect-[4/3] lg:aspect-[3/4]">
                     <div
                       className={`absolute inset-0 bg-linear-to-br ${accent.bg} via-transparent to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-100`}
                       aria-hidden="true"

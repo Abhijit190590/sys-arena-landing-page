@@ -44,7 +44,7 @@ export function Team({ team }: { team: Content["team"] }) {
                 {people.map((m, i) => (
                   <li key={i}>
                     <Reveal className="h-full">
-                      <div className="spotlight relative h-full overflow-hidden rounded-3xl border border-line bg-surface p-8 text-center transition-shadow hover:shadow-glow">
+                      <div className="spotlight tilt relative h-full overflow-hidden rounded-3xl border border-line bg-surface p-8 text-center transition-shadow hover:shadow-glow">
                         <div
                           className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-linear-to-b from-violet/25 to-transparent"
                           aria-hidden="true"
@@ -78,7 +78,7 @@ export function Team({ team }: { team: Content["team"] }) {
                   {people.map((m, i) => (
                     <li key={i}>
                       <Reveal className="h-full">
-                        <div className="spotlight relative flex h-full items-center gap-4 overflow-hidden rounded-2xl border border-line bg-surface p-4 transition-shadow hover:shadow-glow">
+                        <div className="spotlight tilt relative flex h-full items-center gap-4 overflow-hidden rounded-2xl border border-line bg-surface p-4 transition-shadow hover:shadow-glow">
                           <MemberAvatar member={m} size="md" />
                           <div className="min-w-0">
                             <NameAndLink member={m} className="font-heading text-lg font-semibold" />

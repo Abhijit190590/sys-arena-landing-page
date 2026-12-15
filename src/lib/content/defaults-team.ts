@@ -15,7 +15,7 @@ export const team: Content["team"] = {
     { name: "Anchors", blurb: "On stage, on stream and on voice-over", featured: false },
   ],
   members: [
-    m("Abhijit Dehury", "Co-founder & CEO", "Founders"),
+    m("Abhijit Dehury", "Founder & CEO", "Founders"),
     m("Abhijit Sahoo", "Co-founder & COO", "Founders"),
     m("Abhishek Das", "Co-founder & CFO", "Founders"),
     m("Shreya Samanta", "Developer", "Tech"),

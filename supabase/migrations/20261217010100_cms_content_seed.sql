@@ -403,7 +403,7 @@ insert into public.cms_content (key, data) values
   "members": [
     {
       "name": "Abhijit Dehury",
-      "role": "Co-founder & CEO",
+      "role": "Founder & CEO",
       "group": "Founders",
       "photo": "",
       "link": "",

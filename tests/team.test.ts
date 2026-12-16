@@ -48,3 +48,12 @@ describe("team photos", () => {
     expect(memberPhoto({ ...member, photo: "/x.png" }, { "p-sonali-patra": "/y.jpg" })).toBe("/x.png");
   });
 });
+
+describe("Media team names", () => {
+  it("lists Subhaprakash Das with the initials SD", () => {
+    const m = team.members.find((x) => x.name === "Subhaprakash Das");
+    expect(m?.group).toBe("Media");
+    expect(initials("Subhaprakash Das")).toBe("SD");
+    expect(team.members.some((x) => /^Subha Prakash$|^Shubham Prakash$/.test(x.name))).toBe(false);
+  });
+});

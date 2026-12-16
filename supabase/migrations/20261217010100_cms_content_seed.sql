@@ -474,7 +474,7 @@ insert into public.cms_content (key, data) values
       "visible": true
     },
     {
-      "name": "Shubham Prakash",
+      "name": "Subhaprakash Das",
       "role": "Content Creator",
       "group": "Media",
       "photo": "",

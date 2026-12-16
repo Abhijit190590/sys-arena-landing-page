@@ -5,7 +5,7 @@ in lowercase with dashes, e.g.
 
   abhijit-dehury.jpg
   p-sonali-patra.png
-  subha-prakash.webp
+  subhaprakash-das.webp
 
 Allowed types: .jpg .jpeg .png .webp .avif
 Tip: square pictures (at least 400x400) look best; they are cropped to a circle.

@@ -24,7 +24,7 @@ export const team: Content["team"] = {
     m("Nikita Maharana", "QA Tester", "Tech"),
     m("Pratikhya Sahoo", "QA Tester", "Tech"),
     m("Shreya Prakash", "Content Creator & Social Media", "Media"),
-    m("Subha Prakash", "Content Creator", "Media"),
+    m("Subhaprakash Das", "Content Creator", "Media"),
     m("Shantanu Das", "Content Creator", "Media"),
     m("P. Sonali Patra", "Photographer", "Media"),
     m("Priyanshu Rath", "Designer & Video Editor", "Editor"),

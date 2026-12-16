@@ -12,5 +12,6 @@ export const TEAM_PHOTOS: Record<string, string> = {
   "shantanu-das": "/profile-picture/shantanu-das.jpeg",
   "shreya-prakash": "/profile-picture/shreya-prakash.jpeg",
   "shreya-samanta": "/profile-picture/shreya-samanta.jpeg",
-  "shubham-choudhury": "/profile-picture/shubham-choudhury.jpeg"
+  "shubham-choudhury": "/profile-picture/shubham-choudhury.jpeg",
+  "subhaprakash-das": "/profile-picture/subhaprakash-das.jpeg"
 };

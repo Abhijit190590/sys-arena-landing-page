@@ -9,7 +9,7 @@ pnpm dev
 pnpm lint && pnpm typecheck && pnpm test
 ```
 
-Search for `TODO(` to find what still needs real content.
+Search for `TODO(` to find what still needs real content. 
 
 ## Setup
 

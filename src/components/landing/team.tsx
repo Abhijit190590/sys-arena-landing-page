@@ -420,7 +420,12 @@ function CrewProfileFlipCard({ member }: { member: Member }) {
           <MemberAvatar member={member} size="md" />
           <span className="min-w-0">
             <span className="block break-words font-heading text-lg font-semibold leading-tight">{member.name}</span>
-            {member.role && member.name !== "Anil Kumar" ? <span className="mt-0.5 block break-words text-sm text-muted">{member.role}</span> : null}
+            {member.role ? <span className="mt-0.5 block break-words text-sm text-muted">{member.role}</span> : null}
+            {member.name === "Anil Kumar" ? (
+              <span className="mt-1 block text-[9px] leading-[11px] text-muted">
+                Visual storyteller behind the lens.
+              </span>
+            ) : null}
             <span className="mt-1 block font-mono text-[9px] uppercase tracking-wider text-lavender">Click to view profile</span>
           </span>
         </button>

@@ -5,16 +5,33 @@ export type BlockRow = { key: string; data: unknown };
 type Sections = Content["layout"]["sections"];
 
 function ensureNavigationTargets(nav: Content["nav"]): Content["nav"] {
-  return {
-    ...nav,
-    links: nav.links.filter((link) => {
+  const links = nav.links
+    .filter((link) => {
       return !["Events", "Explore Events"].includes(link.label) && link.href !== "/events" && link.href !== "#events";
-    }).map((link) => {
+    })
+    .map((link) => {
       if (link.label === "Services" || link.href === "#services") {
         return { ...link, label: "Freelance", href: "#services" };
       }
+      if (
+        ["Games", "Games We Run"].includes(link.label) ||
+        link.href === "#games" ||
+        link.href === "/#games"
+      ) {
+        return { ...link, label: "Games", href: "#games" };
+      }
       return link;
-    }),
+    })
+    .filter((link) => link.label !== "Games");
+  const freelanceIndex = links.findIndex((link) => link.href === "#services");
+  links.splice(freelanceIndex < 0 ? links.length : freelanceIndex + 1, 0, {
+    label: "Games",
+    href: "#games",
+  });
+
+  return {
+    ...nav,
+    links,
     cta: { label: "Events", href: "/events" },
   };
 }

@@ -40,6 +40,7 @@ export const nav: Content["nav"] = {
     { href: "#home", label: "Home" },
     { href: "#about", label: "About Us" },
     { href: "#services", label: "Freelance" },
+    { href: "#games", label: "Games" },
     { href: "#team", label: "Our Team" },
     { href: "#contact", label: "Contact Us" },
   ],

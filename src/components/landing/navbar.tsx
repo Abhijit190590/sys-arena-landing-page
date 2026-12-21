@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { label: "Home", href: "#home" },
   { label: "About Us", href: "#about" },
   { label: "Freelance", href: "#services" },
+  { label: "Games", href: "#games" },
   { label: "Our Team", href: "#team" },
   { label: "Contact Us", href: "#contact" },
 ] as const;
@@ -19,6 +20,7 @@ const EVENTS_NAV_LINKS = [
   { label: "Home", href: "/#home" },
   { label: "About Us", href: "/#about" },
   { label: "Freelance", href: "/#services" },
+  { label: "Games", href: "/#games" },
   { label: "Our Team", href: "/#team" },
   { label: "Contact Us", href: "/#contact" },
 ] as const;

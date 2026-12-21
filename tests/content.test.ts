@@ -26,6 +26,7 @@ describe("built-in content", () => {
       "Home",
       "About Us",
       "Freelance",
+      "Games",
       "Our Team",
       "Contact Us",
     ]);
@@ -33,6 +34,7 @@ describe("built-in content", () => {
       "#home",
       "#about",
       "#services",
+      "#games",
       "#team",
       "#contact",
     ]);
@@ -211,9 +213,11 @@ describe("mergeContent", () => {
     const staleNav = {
       ...DEFAULT_CONTENT.nav,
       links: [
-        ...DEFAULT_CONTENT.nav.links.map((link) =>
+        ...DEFAULT_CONTENT.nav.links
+          .filter((link) => link.label !== "Games")
+          .map((link) =>
           link.label === "Freelance" ? { ...link, label: "Services" } : link,
-        ),
+          ),
         { label: "Events", href: "#events" },
       ],
       cta: { label: "Explore Events", href: "https://event.sys-arena.co.in" },

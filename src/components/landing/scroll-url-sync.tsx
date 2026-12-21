@@ -14,8 +14,27 @@ export function ScrollUrlSync() {
     if (sections.length === 0) return;
 
     const intersecting = new Map<HTMLElement, IntersectionObserverEntry>();
+    let pendingHashTarget = sections.find(
+      (section) => window.location.hash === `#${section.id}`,
+    );
+    const preservePendingHashTarget = () => {
+      if (!pendingHashTarget) return false;
+      if (window.location.hash !== `#${pendingHashTarget.id}`) {
+        pendingHashTarget = undefined;
+        return false;
+      }
+
+      const targetTop = pendingHashTarget.getBoundingClientRect().top;
+      if (targetTop >= 0 && targetTop < window.innerHeight * 0.25) {
+        pendingHashTarget = undefined;
+        return false;
+      }
+      return true;
+    };
     const eventsSection = sections.find((section) => section.id === "events");
     const syncEventsHash = () => {
+      if (preservePendingHashTarget()) return;
+
       const eventsTop = eventsSection?.getBoundingClientRect().top;
       if (
         eventsTop === undefined ||
@@ -40,6 +59,8 @@ export function ScrollUrlSync() {
           else intersecting.delete(section);
         });
 
+        if (preservePendingHashTarget()) return;
+
         const current = Array.from(intersecting.values()).sort(
           (a, b) => b.intersectionRatio - a.intersectionRatio,
         )[0]?.target as HTMLElement | undefined;
@@ -62,6 +83,18 @@ export function ScrollUrlSync() {
     );
 
     sections.forEach((section) => observer.observe(section));
+    if (pendingHashTarget) {
+      const target = pendingHashTarget;
+      requestAnimationFrame(() => {
+        if (
+          pendingHashTarget === target &&
+          window.location.hash === `#${target.id}` &&
+          target.getBoundingClientRect().top >= window.innerHeight * 0.25
+        ) {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    }
     window.addEventListener("scroll", syncEventsHash, { passive: true });
     return () => {
       observer.disconnect();

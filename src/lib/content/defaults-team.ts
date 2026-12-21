@@ -54,7 +54,12 @@ export const team: Content["team"] = {
         "Performance Optimization: Improved website responsiveness, functionality, and overall user experience.",
       ].join("\n"),
     },
-    { ...m("Dibyakant Pradhan", "QA Tester", "Tech"), photo: "/profile-picture/divyakant-pradhan.jpeg", bio: "Reviews features and end-to-end flows, validates bug fixes, and supports quality checks before releases." },
+    {
+      ...m("Divyakant Pradhan", "Frontend & SEO Management", "Tech"),
+      photo: "/profile-picture/divyakant-pradhan.jpeg",
+      link: "https://www.linkedin.com/in/dibyakant-pradhan-27b625457",
+      bio: "Contributing to frontend management, SEO optimization and website quality assurance. Focused on testing, improving performance and ensuring a smooth user experience.",
+    },
     // Brand Ambassadors — Instagram links stored in `link`. Supplied photographs live in
     // public/profile-picture/. Designations remain pending confirmation (role and bio stay empty).
     { ...m("Alisha Sahoo", "", "Brand Ambassadors"), photo: "/profile-picture/alisha-sahoo.jpg", link: "https://www.instagram.com/alissshhhaa.aa/" },
@@ -62,10 +67,30 @@ export const team: Content["team"] = {
     { ...m("Sneha Pal", "", "Brand Ambassadors"), photo: "/profile-picture/sneha-pal.jpg", link: "https://www.instagram.com/_.sugar_plumm/" },
     m("Shreya Prakash", "Content Creator & Social Media", "Media"),
     m("Subhaprakash Das", "Videographer & Cinematographer", "Media"),
-    m("Shantanu Das", "Videographer", "Media"),
-    m("P. Sonali Patra", "Photographer", "Media"),
-    m("Priyanshu Rath", "Designer & Video Editor", "Editor"),
-    m("Kshitiz Kumar", "Anchor & Voice Artist", "Anchors"),
-    m("Priya Mohapatra", "Anchor & Voice Artist", "Anchors"),
+    {
+      ...m("Shantanu Das", "Visual Creator | Videographer & Photographer", "Media"),
+      bio: "Capturing moments, emotions and stories through creative visuals.",
+      link: "https://www.instagram.com/capturedbySantanu/",
+    },
+    {
+      ...m("P. Sonali Patra", "Photographer | Visual Storyteller", "Media"),
+      bio: "Capturing moments that people can feel through every frame.",
+      link: "https://www.instagram.com/phiotographor/",
+    },
+    {
+      ...m("Priyanshu Rath", "Photo Editor | Creative Visual Artist", "Editor"),
+      bio: "Turning raw moments into eye-catching visuals through creative photo and video editing.",
+      link: "https://www.instagram.com/legend__2x_134/",
+    },
+    {
+      ...m("Kshitiz Kumar Chandel", "Anchor | Event Host", "Anchors"),
+      bio: "Hosting events, engaging audiences and making every stage memorable.",
+      link: "https://www.instagram.com/i.kshitiz__/",
+    },
+    {
+      ...m("Priya Mahapatra", "Professional Anchor | Public Speaker", "Anchors"),
+      bio: "Creating memorable moments through event hosting and confident stage presentation.",
+      link: "https://www.instagram.com/priya_mahapatra_18/",
+    },
   ],
 };

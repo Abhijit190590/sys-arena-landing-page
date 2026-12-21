@@ -5,6 +5,7 @@ export const PROJECT_TYPES = [
   "Web Application",
   "UI/UX Design",
   "Custom Solution",
+  "Media & Creative Services",
   "Other",
 ] as const;
 

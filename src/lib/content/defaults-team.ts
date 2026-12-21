@@ -66,7 +66,12 @@ export const team: Content["team"] = {
     { ...m("Disha Palai", "", "Brand Ambassadors"), photo: "/profile-picture/disha-palai.jpg", link: "https://www.instagram.com/donnaa.______?dmpr=emU5c253ZHg1cHBv" },
     { ...m("Sneha Pal", "", "Brand Ambassadors"), photo: "/profile-picture/sneha-pal.jpg", link: "https://www.instagram.com/_.sugar_plumm/" },
     m("Shreya Prakash", "Content Creator & Social Media", "Media"),
-    m("Subhaprakash Das", "Videographer & Cinematographer", "Media"),
+    {
+      ...m("Anil Kumar", "Videographer", "Media"),
+      photo: "/profile-picture/subhaprakash-das.jpeg",
+      bio: "Visual storyteller behind the lens. I shoot fashion, lifestyle and moments that deserve to be remembered. Creating frames with style, emotion and confidence. Your story, captured my way.",
+      link: "https://www.instagram.com/anilkumarrr.__/",
+    },
     {
       ...m("Shantanu Das", "Visual Creator | Videographer & Photographer", "Media"),
       bio: "Capturing moments, emotions and stories through creative visuals.",

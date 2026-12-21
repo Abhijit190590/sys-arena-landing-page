@@ -12,6 +12,7 @@ const UPDATED_PROFILE_ALIASES: Record<string, string[]> = {
   "Kshitiz Kumar Chandel": ["Kshitiz Kumar", "Kshitiz"],
   "Priya Mahapatra": ["Priya Mohapatra"],
   "Divyakant Pradhan": ["Dibyakant Pradhan"],
+  "Anil Kumar": ["Subhaprakash Das"],
 };
 
 // Keep this required Founder card visible when a valid but stale CMS row omits it.
@@ -233,7 +234,6 @@ export function mergeContent(rows: BlockRow[]): { content: Content; fallbacks: B
   merged.team = ensureTechProfile(merged.team, "Subham Choudhury", ["Shubham Choudhury"]);
   merged.team = ensureTechProfile(merged.team, "Nikita Maharana");
   merged.team = ensureRole(merged.team, "Pratikhya Sahoo");
-  merged.team = ensureRole(merged.team, "Subhaprakash Das");
   merged.team = ensureRole(merged.team, "Shantanu Das");
   merged.team = ensureDishaInstagramLink(merged.team);
   merged.team = ensureUpdatedProfiles(merged.team);

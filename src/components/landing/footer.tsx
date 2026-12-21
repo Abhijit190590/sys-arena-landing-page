@@ -1,4 +1,5 @@
 import { MessageCircle } from "lucide-react";
+import { CookieSettingsButton } from "@/components/landing/cookie-consent";
 import { Logo } from "@/components/landing/logo";
 import { SOCIAL_ICONS } from "@/components/landing/social-icons";
 import type { Content } from "@/lib/content/schema";
@@ -93,7 +94,10 @@ export function Footer({
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-site flex-wrap justify-between gap-3 px-4 py-4 text-sm text-muted sm:px-6 lg:px-8">
           <p>{footer.copyright}</p>
-          <p>{footer.location}</p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <p>{footer.location}</p>
+            <CookieSettingsButton />
+          </div>
         </div>
       </div>
     </footer>

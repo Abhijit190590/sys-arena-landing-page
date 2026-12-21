@@ -280,26 +280,37 @@ describe("mergeContent", () => {
     ]);
   });
 
-  it("updates only the requested Media roles in stale valid CMS data", () => {
+  it("renames the existing Subhaprakash Das CMS card to Anil Kumar without duplicating it", () => {
     const cmsTeam = {
       ...DEFAULT_CONTENT.team,
       members: DEFAULT_CONTENT.team.members.map((member) =>
-        member.name === "Subhaprakash Das"
-          ? { ...member, role: "Content Creator" }
+        member.name === "Anil Kumar"
+          ? {
+              ...member,
+              name: "Subhaprakash Das",
+              role: "Videographer & Cinematographer",
+              bio: "Old profile",
+              link: "",
+            }
           : member,
       ),
     };
     const { content } = mergeContent([{ key: "team", data: cmsTeam }]);
 
     const before = cmsTeam.members.find((member) => member.name === "Subhaprakash Das");
-    const after = content.team.members.find((member) => member.name === "Subhaprakash Das");
-    expect(after?.role).toBe("Videographer & Cinematographer");
-    expect(after && { ...after, role: before?.role }).toEqual(before);
-    expect(content.team.members.filter(
-      (member) => member.name !== "Subhaprakash Das",
-    )).toEqual(cmsTeam.members.filter(
-      (member) => member.name !== "Subhaprakash Das",
-    ));
+    const after = content.team.members.find((member) => member.name === "Anil Kumar");
+    expect(after).toMatchObject({
+      role: "Videographer",
+      photo: "/profile-picture/subhaprakash-das.jpeg",
+      bio: "Visual storyteller behind the lens. I shoot fashion, lifestyle and moments that deserve to be remembered. Creating frames with style, emotion and confidence. Your story, captured my way.",
+      link: "https://www.instagram.com/anilkumarrr.__/",
+    });
+    expect(after?.photo).toBe(before?.photo);
+    expect(content.team.members.filter((member) => member.name === "Anil Kumar")).toHaveLength(1);
+    expect(content.team.members.some((member) => member.name === "Subhaprakash Das")).toBe(false);
+    expect(content.team.members.filter((member) => member.name !== "Anil Kumar")).toEqual(
+      cmsTeam.members.filter((member) => member.name !== "Subhaprakash Das"),
+    );
   });
 
   it("normalizes the requested team profiles by name and preserves their saved photos", () => {

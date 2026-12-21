@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Manrope, Playfair_Display } from "next/font/google";
 import type { ReactNode } from "react";
+import { CookieConsent } from "@/components/landing/cookie-consent";
 import { Preloader } from "@/components/landing/preloader";
 import { SITE } from "@/lib/site";
 import "./globals.css";
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <Preloader />
         {children}
+        <CookieConsent />
       </body>
     </html>
   );

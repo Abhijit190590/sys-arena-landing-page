@@ -182,16 +182,18 @@ describe("Founder card relocation and profiles", () => {
 
 describe("Media team names", () => {
   it("updates the requested designations without changing the existing photos", () => {
-    const subhaprakash = team.members.find((member) => member.name === "Subhaprakash Das");
+    const anil = team.members.find((member) => member.name === "Anil Kumar");
     const shantanu = team.members.find((member) => member.name === "Shantanu Das");
     const sonali = team.members.find((member) => member.name === "P. Sonali Patra");
     const priyanshu = team.members.find((member) => member.name === "Priyanshu Rath");
     const kshitiz = team.members.find((member) => member.name === "Kshitiz Kumar Chandel");
     const priya = team.members.find((member) => member.name === "Priya Mahapatra");
 
-    expect(subhaprakash?.role).toBe("Videographer & Cinematographer");
+    expect(anil?.role).toBe("Videographer");
+    expect(anil?.bio).toBe("Visual storyteller behind the lens. I shoot fashion, lifestyle and moments that deserve to be remembered. Creating frames with style, emotion and confidence. Your story, captured my way.");
+    expect(anil?.link).toBe("https://www.instagram.com/anilkumarrr.__/");
     expect(shantanu?.role).toBe("Visual Creator | Videographer & Photographer");
-    expect(memberPhoto(subhaprakash!)).toBe("/profile-picture/subhaprakash-das.jpeg");
+    expect(memberPhoto(anil!)).toBe("/profile-picture/subhaprakash-das.jpeg");
     expect(memberPhoto(shantanu!, { "shantanu-das": "/profile-picture/shantanu-das.jpeg" })).toBe("/profile-picture/shantanu-das.jpeg");
     expect(sonali?.role).toBe("Photographer | Visual Storyteller");
     expect(sonali?.bio).toBe("Capturing moments that people can feel through every frame.");
@@ -208,10 +210,11 @@ describe("Media team names", () => {
     expect(priya?.link).toBe("https://www.instagram.com/priya_mahapatra_18/");
   });
 
-  it("lists Subhaprakash Das with the initials SD", () => {
-    const m = team.members.find((x) => x.name === "Subhaprakash Das");
+  it("lists Anil Kumar once with the initials AK", () => {
+    const m = team.members.find((x) => x.name === "Anil Kumar");
     expect(m?.group).toBe("Media");
-    expect(initials("Subhaprakash Das")).toBe("SD");
-    expect(team.members.some((x) => /^Subha Prakash$|^Shubham Prakash$/.test(x.name))).toBe(false);
+    expect(team.members.filter((x) => x.name === "Anil Kumar")).toHaveLength(1);
+    expect(initials("Anil Kumar")).toBe("AK");
+    expect(team.members.some((x) => x.name === "Subhaprakash Das")).toBe(false);
   });
 });

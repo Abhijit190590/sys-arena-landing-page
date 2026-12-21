@@ -420,13 +420,15 @@ function CrewProfileFlipCard({ member }: { member: Member }) {
           <MemberAvatar member={member} size="md" />
           <span className="min-w-0">
             <span className="block break-words font-heading text-lg font-semibold leading-tight">{member.name}</span>
-            {member.role ? <span className="mt-0.5 block break-words text-sm text-muted">{member.role}</span> : null}
+            {member.role && member.name !== "Anil Kumar" ? <span className="mt-0.5 block break-words text-sm text-muted">{member.role}</span> : null}
             <span className="mt-1 block font-mono text-[9px] uppercase tracking-wider text-lavender">Click to view profile</span>
           </span>
         </button>
         <div
           aria-hidden={!flipped}
-          className={`absolute inset-0 flex flex-col overflow-hidden rounded-2xl border border-lavender/40 glass-surface p-2.5 shadow-[12px_16px_28px_rgb(0_0_0/0.24)] [backface-visibility:hidden] [transform:rotateY(180deg)] ${
+          className={`absolute inset-0 flex flex-col overflow-hidden rounded-2xl border border-lavender/40 glass-surface ${
+            member.name === "Anil Kumar" ? "p-2.5 max-[360px]:p-1" : "p-2.5"
+          } shadow-[12px_16px_28px_rgb(0_0_0/0.24)] [backface-visibility:hidden] [transform:rotateY(180deg)] ${
             flipped ? "" : "pointer-events-none"
           }`}
         >
@@ -550,7 +552,7 @@ export function Team({ team }: { team: Content["team"] }) {
                             onFlip={() => setFlippedTechMember((current) => current === m.name ? null : m.name)}
                             onActivate={() => setFlippedTechMember((current) => current === m.name ? current : null)}
                           />
-                        ) : ["P. Sonali Patra", "Shantanu Das", "Priyanshu Rath", "Kshitiz Kumar Chandel", "Priya Mahapatra"].includes(m.name) ? (
+                        ) : ["Anil Kumar", "P. Sonali Patra", "Shantanu Das", "Priyanshu Rath", "Kshitiz Kumar Chandel", "Priya Mahapatra"].includes(m.name) ? (
                           <CrewProfileFlipCard member={m} />
                         ) : group.name === "Brand Ambassadors" ? (
                           <AmbassadorCard member={m} />

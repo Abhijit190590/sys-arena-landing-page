@@ -200,8 +200,10 @@ describe("Media team names", () => {
     expect(priyanshu?.bio).toBe("Turning raw moments into eye-catching visuals through creative photo and video editing.");
     expect(priyanshu?.link).toBe("https://www.instagram.com/legend__2x_134/");
     expect(kshitiz?.role).toBe("Anchor | Event Host");
+    expect(memberPhoto(kshitiz!, {})).toBe("/profile-picture/kshitiz-kumar.jpg");
     expect(kshitiz?.link).toBe("https://www.instagram.com/i.kshitiz__/");
     expect(priya?.role).toBe("Professional Anchor | Public Speaker");
+    expect(memberPhoto(priya!, {})).toBe("/profile-picture/priya-mohapatra.jpg");
     expect(priya?.bio).toBe("Creating memorable moments through event hosting and confident stage presentation.");
     expect(priya?.link).toBe("https://www.instagram.com/priya_mahapatra_18/");
   });

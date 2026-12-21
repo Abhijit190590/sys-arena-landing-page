@@ -28,19 +28,19 @@ set data = jsonb_set(
                 jsonb_build_object('name', 'Priyanshu Rath', 'role', 'Photo Editor | Creative Visual Artist', 'group', 'Editor', 'bio', 'Turning raw moments into eye-catching visuals through creative photo and video editing.', 'link', 'https://www.instagram.com/legend__2x_134/')
               when 'Kshitiz' then
                 (e - 'name' - 'role' - 'group' - 'bio' - 'link') ||
-                jsonb_build_object('name', 'Kshitiz Kumar Chandel', 'role', 'Anchor | Event Host', 'group', 'Anchors', 'bio', 'Hosting events, engaging audiences and making every stage memorable.', 'link', 'https://www.instagram.com/i.kshitiz__/')
+                jsonb_build_object('name', 'Kshitiz Kumar Chandel', 'role', 'Anchor | Event Host', 'group', 'Anchors', 'photo', coalesce(nullif(e->>'photo', ''), '/profile-picture/kshitiz-kumar.jpg'), 'bio', 'Hosting events, engaging audiences and making every stage memorable.', 'link', 'https://www.instagram.com/i.kshitiz__/')
               when 'Kshitiz Kumar' then
                 (e - 'name' - 'role' - 'group' - 'bio' - 'link') ||
-                jsonb_build_object('name', 'Kshitiz Kumar Chandel', 'role', 'Anchor | Event Host', 'group', 'Anchors', 'bio', 'Hosting events, engaging audiences and making every stage memorable.', 'link', 'https://www.instagram.com/i.kshitiz__/')
+                jsonb_build_object('name', 'Kshitiz Kumar Chandel', 'role', 'Anchor | Event Host', 'group', 'Anchors', 'photo', coalesce(nullif(e->>'photo', ''), '/profile-picture/kshitiz-kumar.jpg'), 'bio', 'Hosting events, engaging audiences and making every stage memorable.', 'link', 'https://www.instagram.com/i.kshitiz__/')
               when 'Kshitiz Kumar Chandel' then
                 (e - 'name' - 'role' - 'group' - 'bio' - 'link') ||
-                jsonb_build_object('name', 'Kshitiz Kumar Chandel', 'role', 'Anchor | Event Host', 'group', 'Anchors', 'bio', 'Hosting events, engaging audiences and making every stage memorable.', 'link', 'https://www.instagram.com/i.kshitiz__/')
+                jsonb_build_object('name', 'Kshitiz Kumar Chandel', 'role', 'Anchor | Event Host', 'group', 'Anchors', 'photo', coalesce(nullif(e->>'photo', ''), '/profile-picture/kshitiz-kumar.jpg'), 'bio', 'Hosting events, engaging audiences and making every stage memorable.', 'link', 'https://www.instagram.com/i.kshitiz__/')
               when 'Priya Mohapatra' then
                 (e - 'name' - 'role' - 'group' - 'bio' - 'link') ||
-                jsonb_build_object('name', 'Priya Mahapatra', 'role', 'Professional Anchor | Public Speaker', 'group', 'Anchors', 'bio', 'Creating memorable moments through event hosting and confident stage presentation.', 'link', 'https://www.instagram.com/priya_mahapatra_18/')
+                jsonb_build_object('name', 'Priya Mahapatra', 'role', 'Professional Anchor | Public Speaker', 'group', 'Anchors', 'photo', coalesce(nullif(e->>'photo', ''), '/profile-picture/priya-mohapatra.jpg'), 'bio', 'Creating memorable moments through event hosting and confident stage presentation.', 'link', 'https://www.instagram.com/priya_mahapatra_18/')
               when 'Priya Mahapatra' then
                 (e - 'name' - 'role' - 'group' - 'bio' - 'link') ||
-                jsonb_build_object('name', 'Priya Mahapatra', 'role', 'Professional Anchor | Public Speaker', 'group', 'Anchors', 'bio', 'Creating memorable moments through event hosting and confident stage presentation.', 'link', 'https://www.instagram.com/priya_mahapatra_18/')
+                jsonb_build_object('name', 'Priya Mahapatra', 'role', 'Professional Anchor | Public Speaker', 'group', 'Anchors', 'photo', coalesce(nullif(e->>'photo', ''), '/profile-picture/priya-mohapatra.jpg'), 'bio', 'Creating memorable moments through event hosting and confident stage presentation.', 'link', 'https://www.instagram.com/priya_mahapatra_18/')
               when 'Dibyakant Pradhan' then
                 (e - 'name' - 'role' - 'group' - 'bio' - 'link') ||
                 jsonb_build_object('name', 'Divyakant Pradhan', 'role', 'Frontend & SEO Management', 'group', 'Tech', 'bio', 'Contributing to frontend management, SEO optimization and website quality assurance. Focused on testing, improving performance and ensuring a smooth user experience.', 'link', 'https://www.linkedin.com/in/dibyakant-pradhan-27b625457')

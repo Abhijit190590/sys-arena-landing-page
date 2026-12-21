@@ -84,11 +84,13 @@ export const team: Content["team"] = {
     },
     {
       ...m("Kshitiz Kumar Chandel", "Anchor | Event Host", "Anchors"),
+      photo: "/profile-picture/kshitiz-kumar.jpg",
       bio: "Hosting events, engaging audiences and making every stage memorable.",
       link: "https://www.instagram.com/i.kshitiz__/",
     },
     {
       ...m("Priya Mahapatra", "Professional Anchor | Public Speaker", "Anchors"),
+      photo: "/profile-picture/priya-mohapatra.jpg",
       bio: "Creating memorable moments through event hosting and confident stage presentation.",
       link: "https://www.instagram.com/priya_mahapatra_18/",
     },

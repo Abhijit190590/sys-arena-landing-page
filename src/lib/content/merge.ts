@@ -4,6 +4,51 @@ import { BLOCK_KEYS, SECTION_IDS, schemas, type BlockKey, type Content } from "@
 export type BlockRow = { key: string; data: unknown };
 type Sections = Content["layout"]["sections"];
 
+function ensureNavigationTargets(nav: Content["nav"]): Content["nav"] {
+  const links = nav.links
+    .filter((link) => {
+      return !["Events", "Explore Events"].includes(link.label) && link.href !== "/events" && link.href !== "#events";
+    })
+    .map((link) => {
+      if (link.label === "Services" || link.href === "#services") {
+        return { ...link, label: "Freelance", href: "#services" };
+      }
+      if (
+        ["Games", "Games We Run"].includes(link.label) ||
+        link.href === "#games" ||
+        link.href === "/#games"
+      ) {
+        return { ...link, label: "Games", href: "#games" };
+      }
+      return link;
+    })
+    .filter((link) => link.label !== "Games");
+  const freelanceIndex = links.findIndex((link) => link.href === "#services");
+  links.splice(freelanceIndex < 0 ? links.length : freelanceIndex + 1, 0, {
+    label: "Games",
+    href: "#games",
+  });
+
+  return {
+    ...nav,
+    links,
+    cta: { label: "Events", href: "/events" },
+  };
+}
+
+function ensureHeroTargets(hero: Content["hero"]): Content["hero"] {
+  return {
+    ...hero,
+    intro: "Where Technology Meets Competitive Gaming. Tech fests, esports, hackathons, workshops, seminars, webinars and daily online games from Odisha, open to everyone.",
+    primary: { ...hero.primary, label: "Discover Events", href: "#events" },
+    secondary: { ...hero.secondary, label: "Explore Esports", href: "#games" },
+    facts: [
+      { icon: "gamepad", text: "Daily Games: 6–10 PM IST" },
+      { icon: "wifi", text: "Online & On-Ground" },
+    ],
+  };
+}
+
 const SHREYA_NAMES = new Set(["Shreya Samantha", "Shreya Samanta"]);
 const UPDATED_PROFILE_ALIASES: Record<string, string[]> = {
   "P. Sonali Patra": ["Sonali"],
@@ -12,6 +57,7 @@ const UPDATED_PROFILE_ALIASES: Record<string, string[]> = {
   "Kshitiz Kumar Chandel": ["Kshitiz Kumar", "Kshitiz"],
   "Priya Mahapatra": ["Priya Mohapatra"],
   "Divyakant Pradhan": ["Dibyakant Pradhan"],
+  "Anil Kumar": ["Subhaprakash Das"],
 };
 
 // Keep this required Founder card visible when a valid but stale CMS row omits it.
@@ -229,11 +275,13 @@ export function mergeContent(rows: BlockRow[]): { content: Content; fallbacks: B
     }
   }
   const merged = content as Content;
+  merged.nav = ensureNavigationTargets(merged.nav);
+  merged.hero = ensureHeroTargets(merged.hero);
+  merged.services = { ...merged.services, label: "FREELANCE" };
   merged.team = ensureShreyaFounder(merged.team);
   merged.team = ensureTechProfile(merged.team, "Subham Choudhury", ["Shubham Choudhury"]);
   merged.team = ensureTechProfile(merged.team, "Nikita Maharana");
   merged.team = ensureRole(merged.team, "Pratikhya Sahoo");
-  merged.team = ensureRole(merged.team, "Subhaprakash Das");
   merged.team = ensureRole(merged.team, "Shantanu Das");
   merged.team = ensureDishaInstagramLink(merged.team);
   merged.team = ensureUpdatedProfiles(merged.team);

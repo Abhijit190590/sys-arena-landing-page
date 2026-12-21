@@ -39,24 +39,23 @@ export const nav: Content["nav"] = {
   links: [
     { href: "#home", label: "Home" },
     { href: "#about", label: "About Us" },
-    { href: "#services", label: "Services" },
-    { href: "#events", label: "Events" },
+    { href: "#services", label: "Freelance" },
+    { href: "#games", label: "Games" },
     { href: "#team", label: "Our Team" },
     { href: "#contact", label: "Contact Us" },
   ],
-  cta: { label: "Explore Events", href: EVENTS_URL },
+  cta: { label: "Events", href: "/events" },
 };
 
 export const hero: Content["hero"] = {
   badge: "Live · Registrations open",
   title: "*SYS-ARENA*",
   intro: "Where Technology Meets Competitive Gaming. Tech fests, esports, hackathons, workshops, seminars, webinars and daily online games from Odisha, open to everyone.",
-  primary: { label: "Explore Events", href: "#events" },
+  primary: { label: "Discover Events", href: "#events" },
   secondary: { label: "Explore Esports", href: "#games" },
   facts: [
-    { icon: "gamepad", text: "Online gaming" },
-    { icon: "wifi", text: "Online & on-ground" },
-    { icon: "map-pin", text: "Based in Odisha" },
+    { icon: "gamepad", text: "Daily Games: 6–10 PM IST" },
+    { icon: "wifi", text: "Online & On-Ground" },
   ],
   chips: ["Tech fests", "Esports", "Hackathons", "Workshops", "Seminars", "Webinars", "Daily game events", "Web & apps", "Content"],
 };

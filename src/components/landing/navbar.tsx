@@ -10,8 +10,8 @@ import { cn } from "@/lib/utils";
 const NAV_LINKS = [
   { label: "Home", href: "#home" },
   { label: "About Us", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Events", href: "#events" },
+  { label: "Freelance", href: "#services" },
+  { label: "Games", href: "#games" },
   { label: "Our Team", href: "#team" },
   { label: "Contact Us", href: "#contact" },
 ] as const;
@@ -19,8 +19,8 @@ const NAV_LINKS = [
 const EVENTS_NAV_LINKS = [
   { label: "Home", href: "/#home" },
   { label: "About Us", href: "/#about" },
-  { label: "Services", href: "/#services" },
-  { label: "Events", href: "/events" },
+  { label: "Freelance", href: "/#services" },
+  { label: "Games", href: "/#games" },
   { label: "Our Team", href: "/#team" },
   { label: "Contact Us", href: "/#contact" },
 ] as const;
@@ -39,7 +39,8 @@ export function Navbar({ nav, variant = "home" }: { nav: Content["nav"]; variant
     const sections =
       variant === "home"
         ? links.flatMap((link) => {
-            const section = document.querySelector<HTMLElement>(link.href);
+            if (!link.href.startsWith("#")) return [];
+            const section = document.getElementById(link.href.slice(1));
             return section ? [{ href: link.href, section }] : [];
           })
         : [];
@@ -121,10 +122,10 @@ export function Navbar({ nav, variant = "home" }: { nav: Content["nav"]; variant
             <li key={`${l.href}-${l.label}`}>
               <a
                 href={l.href}
-                aria-current={(variant === "events" ? l.href === "/events" : active === l.href) ? "true" : undefined}
+                aria-current={variant === "home" && active === l.href ? "true" : undefined}
                 className={cn(
                   "relative rounded py-1 text-sm font-medium transition-colors hover:text-lavender",
-                  (variant === "events" ? l.href === "/events" : variant === "home" && active === l.href)
+                  variant === "home" && active === l.href
                     ? "text-fg after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-gold"
                     : "text-muted",
                 )}
@@ -142,7 +143,7 @@ export function Navbar({ nav, variant = "home" }: { nav: Content["nav"]; variant
               "hidden min-h-10 md:inline-flex",
             )}
           >
-            Explore Events
+            {nav.cta.label}
           </a>
           <button
             type="button"
@@ -171,10 +172,10 @@ export function Navbar({ nav, variant = "home" }: { nav: Content["nav"]; variant
                 <a
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  aria-current={(variant === "events" ? l.href === "/events" : variant === "home" && active === l.href) ? "true" : undefined}
+                  aria-current={variant === "home" && active === l.href ? "true" : undefined}
                   className={cn(
                     "block border-b border-line py-3.5 text-base font-medium",
-                    (variant === "events" ? l.href === "/events" : variant === "home" && active === l.href) ? "text-fg" : "text-muted",
+                    variant === "home" && active === l.href ? "text-fg" : "text-muted",
                   )}
                 >
                   {l.label}
@@ -186,7 +187,7 @@ export function Navbar({ nav, variant = "home" }: { nav: Content["nav"]; variant
             href={nav.cta.href}
             className={cn(buttonVariants(), "mt-4 w-full")}
           >
-            Explore Events
+            {nav.cta.label}
           </a>
         </div>
       ) : null}

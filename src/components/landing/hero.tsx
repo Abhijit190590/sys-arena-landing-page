@@ -125,8 +125,7 @@ export function Hero({ hero }: { hero: Content["hero"] }) {
                   "min-h-12 px-7 text-base hover:-translate-y-0.5 hover:shadow-glow motion-reduce:transform-none motion-reduce:transition-none",
                 )}
               >
-                {hero.primary.label}{" "}
-                <ArrowRight className="size-4" aria-hidden="true" />
+                {hero.primary.label}
               </a>
               <a
                 href={hero.secondary.href}
@@ -136,6 +135,7 @@ export function Hero({ hero }: { hero: Content["hero"] }) {
                 )}
               >
                 {hero.secondary.label}
+                <ArrowRight className="size-4" aria-hidden="true" />
               </a>
             </div>
             <ul

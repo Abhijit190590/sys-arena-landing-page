@@ -25,8 +25,8 @@ describe("built-in content", () => {
     expect(DEFAULT_CONTENT.nav.links.map((link) => link.label)).toEqual([
       "Home",
       "About Us",
-      "Services",
-      "Events",
+      "Freelance",
+      "Games",
       "Our Team",
       "Contact Us",
     ]);
@@ -34,17 +34,29 @@ describe("built-in content", () => {
       "#home",
       "#about",
       "#services",
-      "#events",
+      "#games",
       "#team",
       "#contact",
     ]);
-    expect(DEFAULT_CONTENT.nav.cta.label).toBe("Explore Events");
-    expect(DEFAULT_CONTENT.hero.primary.label).toBe("Explore Events");
+    expect(DEFAULT_CONTENT.nav.cta).toEqual({
+      label: "Events",
+      href: "/events",
+    });
+    expect(DEFAULT_CONTENT.hero.primary).toEqual({
+      label: "Discover Events",
+      href: "#events",
+    });
     expect(DEFAULT_CONTENT.hero.secondary).toEqual({
       label: "Explore Esports",
       href: "#games",
     });
-    expect(DEFAULT_CONTENT.hero.primary.href).toBe("#events");
+    expect(DEFAULT_CONTENT.hero.intro).toBe(
+      "Where Technology Meets Competitive Gaming. Tech fests, esports, hackathons, workshops, seminars, webinars and daily online games from Odisha, open to everyone.",
+    );
+    expect(DEFAULT_CONTENT.hero.facts.map((fact) => fact.text)).toEqual([
+      "Daily Games: 6–10 PM IST",
+      "Online & On-Ground",
+    ]);
   });
 
   it("places the marquee after games and keeps a single About section", () => {
@@ -94,7 +106,7 @@ describe("built-in content", () => {
       "Planning, decoration, live coverage and hosting.",
     ]);
     expect(DEFAULT_CONTENT.services).toMatchObject({
-      label: "FREELANCE PROJECT HUB",
+      label: "FREELANCE",
       title: "Your Projects. Our People. Endless Possibilities.",
       intro: "Whether you need a digital solution or want to work on exciting projects, we're building a space that connects clients with creative developers.",
     });
@@ -197,6 +209,42 @@ describe("mergeContent", () => {
     expect(fallbacks).not.toContain("hero");
   });
 
+  it("normalizes outdated CMS navigation and landing-page CTA destinations", () => {
+    const staleNav = {
+      ...DEFAULT_CONTENT.nav,
+      links: [
+        ...DEFAULT_CONTENT.nav.links
+          .filter((link) => link.label !== "Games")
+          .map((link) =>
+          link.label === "Freelance" ? { ...link, label: "Services" } : link,
+          ),
+        { label: "Events", href: "#events" },
+      ],
+      cta: { label: "Explore Events", href: "https://event.sys-arena.co.in" },
+    };
+    const staleHero = {
+      ...DEFAULT_CONTENT.hero,
+      intro: "Old CMS description",
+      primary: { label: "Explore Freelance", href: "#services" },
+      secondary: { label: "Discover Events", href: "#events" },
+      facts: [{ icon: "map-pin", text: "Based in Odisha" }],
+    };
+    const staleServices = { ...DEFAULT_CONTENT.services, label: "Services" };
+    const { content } = mergeContent([
+      { key: "nav", data: staleNav },
+      { key: "hero", data: staleHero },
+      { key: "services", data: staleServices },
+    ]);
+
+    expect(content.nav.links).toEqual(DEFAULT_CONTENT.nav.links);
+    expect(content.nav.cta).toEqual({ label: "Events", href: "/events" });
+    expect(content.hero.primary).toEqual({ label: "Discover Events", href: "#events" });
+    expect(content.hero.secondary).toEqual({ label: "Explore Esports", href: "#games" });
+    expect(content.hero.intro).toBe(DEFAULT_CONTENT.hero.intro);
+    expect(content.hero.facts).toEqual(DEFAULT_CONTENT.hero.facts);
+    expect(content.services.label).toBe("FREELANCE");
+  });
+
   it("adds Shreya's Founder card when a valid CMS team row is missing her", () => {
     const cmsTeam = {
       ...DEFAULT_CONTENT.team,
@@ -280,26 +328,37 @@ describe("mergeContent", () => {
     ]);
   });
 
-  it("updates only the requested Media roles in stale valid CMS data", () => {
+  it("renames the existing Subhaprakash Das CMS card to Anil Kumar without duplicating it", () => {
     const cmsTeam = {
       ...DEFAULT_CONTENT.team,
       members: DEFAULT_CONTENT.team.members.map((member) =>
-        member.name === "Subhaprakash Das"
-          ? { ...member, role: "Content Creator" }
+        member.name === "Anil Kumar"
+          ? {
+              ...member,
+              name: "Subhaprakash Das",
+              role: "Videographer & Cinematographer",
+              bio: "Old profile",
+              link: "",
+            }
           : member,
       ),
     };
     const { content } = mergeContent([{ key: "team", data: cmsTeam }]);
 
     const before = cmsTeam.members.find((member) => member.name === "Subhaprakash Das");
-    const after = content.team.members.find((member) => member.name === "Subhaprakash Das");
-    expect(after?.role).toBe("Videographer & Cinematographer");
-    expect(after && { ...after, role: before?.role }).toEqual(before);
-    expect(content.team.members.filter(
-      (member) => member.name !== "Subhaprakash Das",
-    )).toEqual(cmsTeam.members.filter(
-      (member) => member.name !== "Subhaprakash Das",
-    ));
+    const after = content.team.members.find((member) => member.name === "Anil Kumar");
+    expect(after).toMatchObject({
+      role: "Videographer",
+      photo: "/profile-picture/subhaprakash-das.jpeg",
+      bio: "Visual storyteller behind the lens. I shoot fashion, lifestyle and moments that deserve to be remembered. Creating frames with style, emotion and confidence. Your story, captured my way.",
+      link: "https://www.instagram.com/anilkumarrr.__/",
+    });
+    expect(after?.photo).toBe(before?.photo);
+    expect(content.team.members.filter((member) => member.name === "Anil Kumar")).toHaveLength(1);
+    expect(content.team.members.some((member) => member.name === "Subhaprakash Das")).toBe(false);
+    expect(content.team.members.filter((member) => member.name !== "Anil Kumar")).toEqual(
+      cmsTeam.members.filter((member) => member.name !== "Subhaprakash Das"),
+    );
   });
 
   it("normalizes the requested team profiles by name and preserves their saved photos", () => {

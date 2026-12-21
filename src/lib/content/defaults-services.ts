@@ -1,7 +1,7 @@
 import type { Content } from "@/lib/content/schema";
 
 export const services: Content["services"] = {
-  label: "FREELANCE PROJECT HUB",
+  label: "FREELANCE",
   title: "Your Projects. Our People. Endless Possibilities.",
   intro: "Whether you need a digital solution or want to work on exciting projects, we're building a space that connects clients with creative developers.",
   groups: [

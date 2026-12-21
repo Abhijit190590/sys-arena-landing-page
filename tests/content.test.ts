@@ -284,27 +284,50 @@ describe("mergeContent", () => {
     const cmsTeam = {
       ...DEFAULT_CONTENT.team,
       members: DEFAULT_CONTENT.team.members.map((member) =>
-        member.name === "Subhaprakash Das" || member.name === "Shantanu Das"
+        member.name === "Subhaprakash Das"
           ? { ...member, role: "Content Creator" }
           : member,
       ),
     };
     const { content } = mergeContent([{ key: "team", data: cmsTeam }]);
 
-    for (const [name, role] of [
-      ["Subhaprakash Das", "Videographer & Cinematographer"],
-      ["Shantanu Das", "Videographer"],
-    ]) {
-      const before = cmsTeam.members.find((member) => member.name === name);
-      const after = content.team.members.find((member) => member.name === name);
-      expect(after?.role).toBe(role);
-      expect(after && { ...after, role: before?.role }).toEqual(before);
-    }
+    const before = cmsTeam.members.find((member) => member.name === "Subhaprakash Das");
+    const after = content.team.members.find((member) => member.name === "Subhaprakash Das");
+    expect(after?.role).toBe("Videographer & Cinematographer");
+    expect(after && { ...after, role: before?.role }).toEqual(before);
     expect(content.team.members.filter(
-      (member) => member.name !== "Subhaprakash Das" && member.name !== "Shantanu Das",
+      (member) => member.name !== "Subhaprakash Das",
     )).toEqual(cmsTeam.members.filter(
-      (member) => member.name !== "Subhaprakash Das" && member.name !== "Shantanu Das",
+      (member) => member.name !== "Subhaprakash Das",
     ));
+  });
+
+  it("normalizes the requested team profiles by name and preserves their saved photos", () => {
+    const aliases: Record<string, string> = {
+      "P. Sonali Patra": "Sonali",
+      "Shantanu Das": "Santanu Das",
+      "Priyanshu Rath": "Priyanshu",
+      "Kshitiz Kumar Chandel": "Kshitiz Kumar",
+      "Priya Mahapatra": "Priya Mohapatra",
+      "Divyakant Pradhan": "Dibyakant Pradhan",
+    };
+    const cmsTeam = {
+      ...DEFAULT_CONTENT.team,
+      members: DEFAULT_CONTENT.team.members.map((member) =>
+        aliases[member.name]
+          ? { ...member, name: aliases[member.name], photo: `/photos/${aliases[member.name]}.jpg`, role: "Old role", bio: "", link: "" }
+          : member,
+      ),
+    };
+    const { content } = mergeContent([{ key: "team", data: cmsTeam }]);
+
+    for (const [name, alias] of Object.entries(aliases)) {
+      const profiles = content.team.members.filter((member) => member.name === name);
+      expect(profiles).toHaveLength(1);
+      expect(profiles[0].photo).toBe(`/photos/${alias}.jpg`);
+      expect(profiles[0].role).toBe(DEFAULT_CONTENT.team.members.find((member) => member.name === name)?.role);
+    }
+    expect(content.team.members.some((member) => Object.values(aliases).includes(member.name))).toBe(false);
   });
 
   it("updates only Disha Palai's Instagram link in stale valid CMS data", () => {

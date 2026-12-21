@@ -94,7 +94,7 @@ describe("Tech team order", () => {
       "Pratikhya Sahoo",
       "Subham Choudhury",
       "Nikita Maharana",
-      "Dibyakant Pradhan",
+      "Divyakant Pradhan",
     ]);
   });
 
@@ -122,7 +122,7 @@ describe("Tech team order", () => {
 
   it("uses the existing portraits for Subham and Dibyakant", () => {
     const subham = team.members.find((m) => m.name === "Subham Choudhury");
-    const dibyakant = team.members.find((m) => m.name === "Dibyakant Pradhan");
+    const divyakant = team.members.find((m) => m.name === "Divyakant Pradhan");
 
     expect(subham?.photo).toBe("/profile-picture/shubham-choudhury.jpeg");
     expect(subham?.role).toBe("UI/UX Developer & Database Manager");
@@ -135,14 +135,17 @@ describe("Tech team order", () => {
       "Workflow Optimization: Enhanced event management, tournament, and registration workflows.",
       "Quality Assurance: Performed testing, debugging, and performance improvements.",
     ]);
-    expect(dibyakant?.photo).toBe("/profile-picture/divyakant-pradhan.jpeg");
+    expect(divyakant?.photo).toBe("/profile-picture/divyakant-pradhan.jpeg");
   });
 
   it("uses the corrected Tech Team designations", () => {
     expect(team.members.find((m) => m.name === "Pratikhya Sahoo")?.role).toBe("Backend Developer");
     expect(team.members.find((m) => m.name === "Subham Choudhury")?.role).toBe("UI/UX Developer & Database Manager");
     expect(team.members.find((m) => m.name === "Nikita Maharana")?.role).toBe("Frontend & Backend Manager");
-    expect(team.members.find((m) => m.name === "Dibyakant Pradhan")?.role).toBe("QA Tester");
+    const divyakant = team.members.find((m) => m.name === "Divyakant Pradhan");
+    expect(divyakant?.role).toBe("Frontend & SEO Management");
+    expect(divyakant?.link).toBe("https://www.linkedin.com/in/dibyakant-pradhan-27b625457");
+    expect(divyakant?.bio).toBe("Contributing to frontend management, SEO optimization and website quality assurance. Focused on testing, improving performance and ensuring a smooth user experience.");
   });
 });
 
@@ -181,11 +184,26 @@ describe("Media team names", () => {
   it("updates the requested designations without changing the existing photos", () => {
     const subhaprakash = team.members.find((member) => member.name === "Subhaprakash Das");
     const shantanu = team.members.find((member) => member.name === "Shantanu Das");
+    const sonali = team.members.find((member) => member.name === "P. Sonali Patra");
+    const priyanshu = team.members.find((member) => member.name === "Priyanshu Rath");
+    const kshitiz = team.members.find((member) => member.name === "Kshitiz Kumar Chandel");
+    const priya = team.members.find((member) => member.name === "Priya Mahapatra");
 
     expect(subhaprakash?.role).toBe("Videographer & Cinematographer");
-    expect(shantanu?.role).toBe("Videographer");
+    expect(shantanu?.role).toBe("Visual Creator | Videographer & Photographer");
     expect(memberPhoto(subhaprakash!)).toBe("/profile-picture/subhaprakash-das.jpeg");
-    expect(memberPhoto(shantanu!)).toBe("/profile-picture/shantanu-das.jpeg");
+    expect(memberPhoto(shantanu!, { "shantanu-das": "/profile-picture/shantanu-das.jpeg" })).toBe("/profile-picture/shantanu-das.jpeg");
+    expect(sonali?.role).toBe("Photographer | Visual Storyteller");
+    expect(sonali?.bio).toBe("Capturing moments that people can feel through every frame.");
+    expect(sonali?.link).toBe("https://www.instagram.com/phiotographor/");
+    expect(priyanshu?.role).toBe("Photo Editor | Creative Visual Artist");
+    expect(priyanshu?.bio).toBe("Turning raw moments into eye-catching visuals through creative photo and video editing.");
+    expect(priyanshu?.link).toBe("https://www.instagram.com/legend__2x_134/");
+    expect(kshitiz?.role).toBe("Anchor | Event Host");
+    expect(kshitiz?.link).toBe("https://www.instagram.com/i.kshitiz__/");
+    expect(priya?.role).toBe("Professional Anchor | Public Speaker");
+    expect(priya?.bio).toBe("Creating memorable moments through event hosting and confident stage presentation.");
+    expect(priya?.link).toBe("https://www.instagram.com/priya_mahapatra_18/");
   });
 
   it("lists Subhaprakash Das with the initials SD", () => {

@@ -12,6 +12,12 @@ const validInquiry = {
 };
 
 describe("project inquiry validation", () => {
+  it("offers Media & Creative Services without the removed App Development option", () => {
+    expect(PROJECT_TYPES).toContain("Media & Creative Services");
+    expect(PROJECT_TYPES).not.toContain("App Development");
+    expect(parseProjectInquiry({ ...validInquiry, projectType: "Media & Creative Services" }).ok).toBe(true);
+  });
+
   it("accepts valid details including optional empty contact and reference fields", () => {
     const result = parseProjectInquiry(validInquiry);
 

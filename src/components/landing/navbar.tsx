@@ -120,10 +120,10 @@ export function Navbar({ nav, variant = "home" }: { nav: Content["nav"]; variant
             <li key={`${l.href}-${l.label}`}>
               <a
                 href={l.href}
-                aria-current={(variant === "events" ? l.href === "/events" : active === l.href) ? "true" : undefined}
+                aria-current={variant === "home" && active === l.href ? "true" : undefined}
                 className={cn(
                   "relative rounded py-1 text-sm font-medium transition-colors hover:text-lavender",
-                  (variant === "events" ? l.href === "/events" : variant === "home" && active === l.href)
+                  variant === "home" && active === l.href
                     ? "text-fg after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-gold"
                     : "text-muted",
                 )}
@@ -170,10 +170,10 @@ export function Navbar({ nav, variant = "home" }: { nav: Content["nav"]; variant
                 <a
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  aria-current={(variant === "events" ? l.href === "/events" : variant === "home" && active === l.href) ? "true" : undefined}
+                  aria-current={variant === "home" && active === l.href ? "true" : undefined}
                   className={cn(
                     "block border-b border-line py-3.5 text-base font-medium",
-                    (variant === "events" ? l.href === "/events" : variant === "home" && active === l.href) ? "text-fg" : "text-muted",
+                    variant === "home" && active === l.href ? "text-fg" : "text-muted",
                   )}
                 >
                   {l.label}

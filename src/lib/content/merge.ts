@@ -4,6 +4,30 @@ import { BLOCK_KEYS, SECTION_IDS, schemas, type BlockKey, type Content } from "@
 export type BlockRow = { key: string; data: unknown };
 type Sections = Content["layout"]["sections"];
 
+function ensureNavigationTargets(nav: Content["nav"]): Content["nav"] {
+  return {
+    ...nav,
+    links: nav.links.map((link) => {
+      if (link.label === "Services" || link.href === "#services") {
+        return { ...link, label: "Freelance", href: "#services" };
+      }
+      if (["Events", "Explore Events"].includes(link.label) || link.href === "#events") {
+        return { ...link, label: "Events", href: "/events" };
+      }
+      return link;
+    }),
+    cta: { label: "Events", href: "/events" },
+  };
+}
+
+function ensureHeroTargets(hero: Content["hero"]): Content["hero"] {
+  return {
+    ...hero,
+    primary: { ...hero.primary, label: "Explore Freelance", href: "#services" },
+    secondary: { ...hero.secondary, label: "Discover Events", href: "#events" },
+  };
+}
+
 const SHREYA_NAMES = new Set(["Shreya Samantha", "Shreya Samanta"]);
 const UPDATED_PROFILE_ALIASES: Record<string, string[]> = {
   "P. Sonali Patra": ["Sonali"],
@@ -230,6 +254,9 @@ export function mergeContent(rows: BlockRow[]): { content: Content; fallbacks: B
     }
   }
   const merged = content as Content;
+  merged.nav = ensureNavigationTargets(merged.nav);
+  merged.hero = ensureHeroTargets(merged.hero);
+  merged.services = { ...merged.services, label: "FREELANCE" };
   merged.team = ensureShreyaFounder(merged.team);
   merged.team = ensureTechProfile(merged.team, "Subham Choudhury", ["Shubham Choudhury"]);
   merged.team = ensureTechProfile(merged.team, "Nikita Maharana");

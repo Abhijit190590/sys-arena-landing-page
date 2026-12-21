@@ -10,8 +10,8 @@ import { cn } from "@/lib/utils";
 const NAV_LINKS = [
   { label: "Home", href: "#home" },
   { label: "About Us", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Events", href: "#events" },
+  { label: "Freelance", href: "#services" },
+  { label: "Events", href: "/events" },
   { label: "Our Team", href: "#team" },
   { label: "Contact Us", href: "#contact" },
 ] as const;
@@ -19,7 +19,7 @@ const NAV_LINKS = [
 const EVENTS_NAV_LINKS = [
   { label: "Home", href: "/#home" },
   { label: "About Us", href: "/#about" },
-  { label: "Services", href: "/#services" },
+  { label: "Freelance", href: "/#services" },
   { label: "Events", href: "/events" },
   { label: "Our Team", href: "/#team" },
   { label: "Contact Us", href: "/#contact" },
@@ -39,7 +39,8 @@ export function Navbar({ nav, variant = "home" }: { nav: Content["nav"]; variant
     const sections =
       variant === "home"
         ? links.flatMap((link) => {
-            const section = document.querySelector<HTMLElement>(link.href);
+            if (!link.href.startsWith("#")) return [];
+            const section = document.getElementById(link.href.slice(1));
             return section ? [{ href: link.href, section }] : [];
           })
         : [];
@@ -142,7 +143,7 @@ export function Navbar({ nav, variant = "home" }: { nav: Content["nav"]; variant
               "hidden min-h-10 md:inline-flex",
             )}
           >
-            Explore Events
+            {nav.cta.label}
           </a>
           <button
             type="button"
@@ -186,7 +187,7 @@ export function Navbar({ nav, variant = "home" }: { nav: Content["nav"]; variant
             href={nav.cta.href}
             className={cn(buttonVariants(), "mt-4 w-full")}
           >
-            Explore Events
+            {nav.cta.label}
           </a>
         </div>
       ) : null}

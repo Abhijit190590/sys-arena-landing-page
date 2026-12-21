@@ -14,6 +14,24 @@ export function ScrollUrlSync() {
     if (sections.length === 0) return;
 
     const intersecting = new Map<HTMLElement, IntersectionObserverEntry>();
+    const eventsSection = sections.find((section) => section.id === "events");
+    const syncEventsHash = () => {
+      const eventsTop = eventsSection?.getBoundingClientRect().top;
+      if (
+        eventsTop === undefined ||
+        eventsTop < 0 ||
+        eventsTop >= window.innerHeight * 0.25 ||
+        window.location.hash === "#events"
+      ) {
+        return;
+      }
+
+      window.history.replaceState(
+        window.history.state,
+        "",
+        `${window.location.pathname}${window.location.search}#events`,
+      );
+    };
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -25,9 +43,13 @@ export function ScrollUrlSync() {
         const current = Array.from(intersecting.values()).sort(
           (a, b) => b.intersectionRatio - a.intersectionRatio,
         )[0]?.target as HTMLElement | undefined;
-        if (!current) return;
-
-        const hash = `#${current.id}`;
+        const eventsTop = eventsSection?.getBoundingClientRect().top;
+        const activeSection =
+          eventsSection && eventsTop !== undefined && eventsTop >= 0 && eventsTop < window.innerHeight * 0.25
+            ? eventsSection
+            : current;
+        if (!activeSection) return;
+        const hash = `#${activeSection.id}`;
         if (window.location.hash === hash) return;
 
         window.history.replaceState(
@@ -40,7 +62,11 @@ export function ScrollUrlSync() {
     );
 
     sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    window.addEventListener("scroll", syncEventsHash, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", syncEventsHash);
+    };
   }, []);
 
   return null;

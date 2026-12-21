@@ -25,7 +25,7 @@ describe("built-in content", () => {
     expect(DEFAULT_CONTENT.nav.links.map((link) => link.label)).toEqual([
       "Home",
       "About Us",
-      "Services",
+      "Freelance",
       "Events",
       "Our Team",
       "Contact Us",
@@ -34,17 +34,22 @@ describe("built-in content", () => {
       "#home",
       "#about",
       "#services",
-      "#events",
+      "/events",
       "#team",
       "#contact",
     ]);
-    expect(DEFAULT_CONTENT.nav.cta.label).toBe("Explore Events");
-    expect(DEFAULT_CONTENT.hero.primary.label).toBe("Explore Events");
-    expect(DEFAULT_CONTENT.hero.secondary).toEqual({
-      label: "Explore Esports",
-      href: "#games",
+    expect(DEFAULT_CONTENT.nav.cta).toEqual({
+      label: "Events",
+      href: "/events",
     });
-    expect(DEFAULT_CONTENT.hero.primary.href).toBe("#events");
+    expect(DEFAULT_CONTENT.hero.primary).toEqual({
+      label: "Explore Freelance",
+      href: "#services",
+    });
+    expect(DEFAULT_CONTENT.hero.secondary).toEqual({
+      label: "Discover Events",
+      href: "#events",
+    });
   });
 
   it("places the marquee after games and keeps a single About section", () => {
@@ -94,7 +99,7 @@ describe("built-in content", () => {
       "Planning, decoration, live coverage and hosting.",
     ]);
     expect(DEFAULT_CONTENT.services).toMatchObject({
-      label: "FREELANCE PROJECT HUB",
+      label: "FREELANCE",
       title: "Your Projects. Our People. Endless Possibilities.",
       intro: "Whether you need a digital solution or want to work on exciting projects, we're building a space that connects clients with creative developers.",
     });
@@ -195,6 +200,37 @@ describe("mergeContent", () => {
     const { content, fallbacks } = mergeContent([{ key: "hero", data: hero }]);
     expect(content.hero.badge).toBe("New badge");
     expect(fallbacks).not.toContain("hero");
+  });
+
+  it("normalizes outdated CMS navigation and landing-page CTA destinations", () => {
+    const staleNav = {
+      ...DEFAULT_CONTENT.nav,
+      links: DEFAULT_CONTENT.nav.links.map((link) =>
+        link.label === "Freelance"
+          ? { ...link, label: "Services" }
+          : link.label === "Events"
+            ? { ...link, href: "#events" }
+            : link,
+      ),
+      cta: { label: "Explore Events", href: "https://event.sys-arena.co.in" },
+    };
+    const staleHero = {
+      ...DEFAULT_CONTENT.hero,
+      primary: { label: "Explore Events", href: "#events" },
+      secondary: { label: "Explore Esports", href: "#games" },
+    };
+    const staleServices = { ...DEFAULT_CONTENT.services, label: "Services" };
+    const { content } = mergeContent([
+      { key: "nav", data: staleNav },
+      { key: "hero", data: staleHero },
+      { key: "services", data: staleServices },
+    ]);
+
+    expect(content.nav.links).toEqual(DEFAULT_CONTENT.nav.links);
+    expect(content.nav.cta).toEqual({ label: "Events", href: "/events" });
+    expect(content.hero.primary).toEqual({ label: "Explore Freelance", href: "#services" });
+    expect(content.hero.secondary).toEqual({ label: "Discover Events", href: "#events" });
+    expect(content.services.label).toBe("FREELANCE");
   });
 
   it("adds Shreya's Founder card when a valid CMS team row is missing her", () => {

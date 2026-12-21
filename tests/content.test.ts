@@ -26,7 +26,6 @@ describe("built-in content", () => {
       "Home",
       "About Us",
       "Freelance",
-      "Events",
       "Our Team",
       "Contact Us",
     ]);
@@ -34,7 +33,6 @@ describe("built-in content", () => {
       "#home",
       "#about",
       "#services",
-      "/events",
       "#team",
       "#contact",
     ]);
@@ -43,13 +41,20 @@ describe("built-in content", () => {
       href: "/events",
     });
     expect(DEFAULT_CONTENT.hero.primary).toEqual({
-      label: "Explore Freelance",
-      href: "#services",
-    });
-    expect(DEFAULT_CONTENT.hero.secondary).toEqual({
       label: "Discover Events",
       href: "#events",
     });
+    expect(DEFAULT_CONTENT.hero.secondary).toEqual({
+      label: "Explore Esports",
+      href: "#games",
+    });
+    expect(DEFAULT_CONTENT.hero.intro).toBe(
+      "Where Technology Meets Competitive Gaming. Tech fests, esports, hackathons, workshops, seminars, webinars and daily online games from Odisha, open to everyone.",
+    );
+    expect(DEFAULT_CONTENT.hero.facts.map((fact) => fact.text)).toEqual([
+      "Daily Games: 6–10 PM IST",
+      "Online & On-Ground",
+    ]);
   });
 
   it("places the marquee after games and keeps a single About section", () => {
@@ -205,19 +210,20 @@ describe("mergeContent", () => {
   it("normalizes outdated CMS navigation and landing-page CTA destinations", () => {
     const staleNav = {
       ...DEFAULT_CONTENT.nav,
-      links: DEFAULT_CONTENT.nav.links.map((link) =>
-        link.label === "Freelance"
-          ? { ...link, label: "Services" }
-          : link.label === "Events"
-            ? { ...link, href: "#events" }
-            : link,
-      ),
+      links: [
+        ...DEFAULT_CONTENT.nav.links.map((link) =>
+          link.label === "Freelance" ? { ...link, label: "Services" } : link,
+        ),
+        { label: "Events", href: "#events" },
+      ],
       cta: { label: "Explore Events", href: "https://event.sys-arena.co.in" },
     };
     const staleHero = {
       ...DEFAULT_CONTENT.hero,
-      primary: { label: "Explore Events", href: "#events" },
-      secondary: { label: "Explore Esports", href: "#games" },
+      intro: "Old CMS description",
+      primary: { label: "Explore Freelance", href: "#services" },
+      secondary: { label: "Discover Events", href: "#events" },
+      facts: [{ icon: "map-pin", text: "Based in Odisha" }],
     };
     const staleServices = { ...DEFAULT_CONTENT.services, label: "Services" };
     const { content } = mergeContent([
@@ -228,8 +234,10 @@ describe("mergeContent", () => {
 
     expect(content.nav.links).toEqual(DEFAULT_CONTENT.nav.links);
     expect(content.nav.cta).toEqual({ label: "Events", href: "/events" });
-    expect(content.hero.primary).toEqual({ label: "Explore Freelance", href: "#services" });
-    expect(content.hero.secondary).toEqual({ label: "Discover Events", href: "#events" });
+    expect(content.hero.primary).toEqual({ label: "Discover Events", href: "#events" });
+    expect(content.hero.secondary).toEqual({ label: "Explore Esports", href: "#games" });
+    expect(content.hero.intro).toBe(DEFAULT_CONTENT.hero.intro);
+    expect(content.hero.facts).toEqual(DEFAULT_CONTENT.hero.facts);
     expect(content.services.label).toBe("FREELANCE");
   });
 

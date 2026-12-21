@@ -7,12 +7,11 @@ type Sections = Content["layout"]["sections"];
 function ensureNavigationTargets(nav: Content["nav"]): Content["nav"] {
   return {
     ...nav,
-    links: nav.links.map((link) => {
+    links: nav.links.filter((link) => {
+      return !["Events", "Explore Events"].includes(link.label) && link.href !== "/events" && link.href !== "#events";
+    }).map((link) => {
       if (link.label === "Services" || link.href === "#services") {
         return { ...link, label: "Freelance", href: "#services" };
-      }
-      if (["Events", "Explore Events"].includes(link.label) || link.href === "#events") {
-        return { ...link, label: "Events", href: "/events" };
       }
       return link;
     }),
@@ -23,8 +22,13 @@ function ensureNavigationTargets(nav: Content["nav"]): Content["nav"] {
 function ensureHeroTargets(hero: Content["hero"]): Content["hero"] {
   return {
     ...hero,
-    primary: { ...hero.primary, label: "Explore Freelance", href: "#services" },
-    secondary: { ...hero.secondary, label: "Discover Events", href: "#events" },
+    intro: "Where Technology Meets Competitive Gaming. Tech fests, esports, hackathons, workshops, seminars, webinars and daily online games from Odisha, open to everyone.",
+    primary: { ...hero.primary, label: "Discover Events", href: "#events" },
+    secondary: { ...hero.secondary, label: "Explore Esports", href: "#games" },
+    facts: [
+      { icon: "gamepad", text: "Daily Games: 6–10 PM IST" },
+      { icon: "wifi", text: "Online & On-Ground" },
+    ],
   };
 }
 

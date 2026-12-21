@@ -1,0 +1,30 @@
+flowchart TD
+  Start[Landing page /]
+  Hash[Hash navigation]
+  Route[App route]
+  External[External destination]
+  Modal[Project inquiry modal]
+
+  Start -->|Home| Hash
+  Start -->|About Us| Hash
+  Start -->|Services| Hash
+  Start -->|Events| Hash
+  Start -->|Our Team| Hash
+  Start -->|Contact Us| Hash
+  Hash -->|#home| HomeSection
+  Hash -->|#about| AboutSection
+  Hash -->|#services| ServicesSection
+  Hash -->|#events| MarqueeSection
+  Hash -->|#team| TeamSection
+  Hash -->|#contact| ContactSection
+
+  Start -->|Explore Events| External
+  External -->|event.sys-arena.co.in| EventPlatform
+  Start -->|Services cards| External
+  Start -->|Final Year Projects| Route
+  Start -->|Landing Pages| Route
+  Start -->|Web Apps| Route
+  Route -->|/freelance/...| OfferPage
+  OfferPage -->|Start Project| Modal
+  Modal -->|server action| Resend
+  Start -->|Contact form| WhatsApp

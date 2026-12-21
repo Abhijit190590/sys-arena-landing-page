@@ -1,0 +1,21 @@
+flowchart TD
+  HTML[Server-rendered page shell]
+  Preloader[Preloader: 1.5s minimum + load/fonts]
+  Hydration[Client hydration]
+  HeroDynamic[Dynamic HeroScene chunk]
+  Reveal[Reveal IntersectionObserver]
+  Count[CountUp IntersectionObserver]
+  HeroIO[HeroScene IntersectionObserver]
+  URLIO[ScrollUrlSync IntersectionObserver]
+  GSAP[GSAP / ScrollTrigger]
+  Pointer[Pointer listeners]
+
+  HTML --> Preloader
+  Preloader --> Hydration
+  Hydration --> HeroDynamic
+  Hydration --> Reveal
+  Hydration --> Count
+  Hydration --> HeroIO
+  Hydration --> URLIO
+  Hydration --> GSAP
+  Hydration --> Pointer

@@ -1,0 +1,20 @@
+flowchart LR
+  Defaults[Built-in defaults]
+  Schema[Zod schemas]
+  Merge[mergeContent]
+  Supabase[Supabase cms_content]
+  Load[getContent]
+  Cache[React cache + Next fetch revalidate]
+  Metadata[generateMetadata]
+  Page[Page components]
+  Fallback[Per-block fallback]
+
+  Defaults --> Merge
+  Supabase -->|key,data rows| Load
+  Load --> Merge
+  Merge --> Schema
+  Schema -->|valid block| Cache
+  Schema -->|invalid/missing| Fallback
+  Fallback --> Defaults
+  Cache --> Metadata
+  Cache --> Page

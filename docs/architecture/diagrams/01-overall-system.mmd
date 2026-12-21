@@ -1,0 +1,25 @@
+flowchart LR
+  User[Visitor]
+  Browser[Browser / Next.js client components]
+  Vercel[Vercel deployment]
+  Next[Next.js App Router]
+  Actions[Server Actions]
+  CMS[Supabase cms_content]
+  EventsDB[Supabase event tables]
+  Admin[Service-role count queries]
+  Resend[Resend email API]
+  WhatsApp[WhatsApp click-to-chat]
+  EventSite[event.sys-arena.co.in]
+
+  User --> Browser
+  Browser --> Vercel
+  Vercel --> Next
+  Next -->|getContent / 300s revalidation| CMS
+  Next --> Actions
+  Actions -->|project inquiry email| Resend
+  Actions -->|unused enquiry insert| CMS
+  Next -->|unused UpcomingEvents path| EventsDB
+  Admin -->|counts only| EventsDB
+  Browser -->|prefilled message| WhatsApp
+  Browser -->|external navigation| EventSite
+  Next -->|static/ISR pages| Browser

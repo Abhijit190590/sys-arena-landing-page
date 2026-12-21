@@ -1,0 +1,40 @@
+flowchart TD
+  Layout[RootLayout]
+  Preloader[Preloader]
+  Home[HomePage]
+  Navbar[Navbar]
+  Main[main]
+  Footer[Footer]
+  Back[BackToTop]
+  Spotlight[SpotlightTracker]
+  Smoke[SmokeCursor]
+
+  Layout --> Preloader
+  Layout --> Home
+  Home --> Navbar
+  Home --> Main
+  Home --> Footer
+  Home --> Back
+  Home --> Spotlight
+  Home --> Smoke
+
+  Main --> Hero
+  Main --> Intro
+  Main --> Marquee
+  Main --> Services
+  Main --> Games
+  Main --> WhyUs
+  Main --> Partners
+  Main --> About
+  Main --> Team
+  Main --> Faq
+  Main --> CtaBand
+  Main --> Contact
+
+  Hero --> HeroScene
+  Services --> ProjectInquiryModalProvider
+  ProjectInquiryModalProvider --> ProjectInquiryForm
+  About --> ServicesGallery
+  Team --> MemberAvatar
+  Faq --> FaqAccordion
+  Contact --> ContactForm

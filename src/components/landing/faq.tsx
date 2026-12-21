@@ -38,7 +38,7 @@ export function Faq({ faq, site }: { faq: Content["faq"]; site: Content["site"] 
           </div>
         </Reveal>
         <Reveal>
-          <FaqAccordion items={faq.items} />
+          <FaqAccordion items={faq.items} idPrefix="faq" />
         </Reveal>
       </div>
     </section>

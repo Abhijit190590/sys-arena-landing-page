@@ -25,28 +25,36 @@ export const site: Content["site"] = {
 };
 
 export const layout: Content["layout"] = {
-  sections: SECTION_IDS.map((id) => ({ id, visible: true })),
+  // Canonical order enforced by SECTION_IDS: hero → about → services → events → games →
+  // marquee → why → partners → team → faq → cta → contact.
+  // Marquee sits after Games so About Us is immediately below the hero.
+  // intro block stays hidden; its copy feeds the About Us section cards.
+  sections: SECTION_IDS.map((id) => ({
+    id,
+    visible: id !== "intro",
+  })),
 };
 
 export const nav: Content["nav"] = {
   links: [
-    { href: "#events", label: "Events" },
+    { href: "#home", label: "Home" },
+    { href: "#about", label: "About Us" },
     { href: "#services", label: "Services" },
-    { href: "#about", label: "About" },
-    { href: "#team", label: "Team" },
-    { href: "#contact", label: "Contact" },
+    { href: "#events", label: "Events" },
+    { href: "#team", label: "Our Team" },
+    { href: "#contact", label: "Contact Us" },
   ],
-  cta: { label: "Explore events", href: EVENTS_URL },
+  cta: { label: "Explore Events", href: EVENTS_URL },
 };
 
 export const hero: Content["hero"] = {
   badge: "Live · Registrations open",
-  title: "Where Technology Meets *Competitive Gaming*",
-  intro: "Tech fests, esports, hackathons, workshops, seminars, webinars and daily online games from Odisha, open to everyone.",
-  primary: { label: "Explore events", href: EVENTS_URL },
-  secondary: { label: "Work with us", href: "#contact" },
+  title: "*SYS-ARENA*",
+  intro: "Where Technology Meets Competitive Gaming. Tech fests, esports, hackathons, workshops, seminars, webinars and daily online games from Odisha, open to everyone.",
+  primary: { label: "Explore Events", href: "#events" },
+  secondary: { label: "Explore Esports", href: "#games" },
   facts: [
-    { icon: "clock", text: "Daily games 6–10 PM IST" },
+    { icon: "gamepad", text: "Online gaming" },
     { icon: "wifi", text: "Online & on-ground" },
     { icon: "map-pin", text: "Based in Odisha" },
   ],
@@ -56,6 +64,6 @@ export const hero: Content["hero"] = {
 export const marquee: Content["marquee"] = {
   items: [
     "Esports tournaments", "COD", "BGMI", "Free Fire", "Valorant", "College tech fests", "Hackathons",
-    "Workshops", "Seminars", "Webinars", "Daily games 6–10 PM IST", "Websites & apps", "Photo, video & reels",
+    "Workshops", "Seminars", "Webinars", "Online games", "Websites & apps", "Photo, video & reels",
   ],
 };

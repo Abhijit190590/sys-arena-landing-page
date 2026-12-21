@@ -1,46 +1,41 @@
 @import "tailwindcss";
 @config "../../tailwind.config.ts";
 
-/* Brand colours. Dark is the default; the nav bar toggle sets data-theme="light" on <html>.
-   Text uses fg, muted or an accent: label is under 4.5:1 and is for decoration only.
-   tests/theme-contrast.test.ts checks both palettes. */
+/* Imperial Teal design tokens shared by every landing-page section. */
 :root {
   color-scheme: dark;
-  --c-page: #0a0b10;
-  --c-deep: #060912;
-  --c-surface: #12151e;
-  --c-line: #262a36;
-  --c-fg: #e5e7eb;
-  --c-muted: #94a3b8;
-  --c-label: #64748b;
-  --c-violet: #7c3aed;
-  --c-indigo: #6366f1;
-  --c-lavender: #a78bfa;
-  --c-fuchsia: #e879f9;
-  --c-cyan: #22d3ee;
-  --c-live: #db2777;
-  --c-live-fg: #ffffff;
-  --c-nav-shadow: rgb(0 0 0 / 0.8);
-}
-
-/* Light mode: accents are deeper so text stays at 4.5:1 or more on the light backgrounds. */
-:root[data-theme="light"] {
-  color-scheme: light;
-  --c-page: #f7f7fb;
-  --c-deep: #eef0f6;
-  --c-surface: #ffffff;
-  --c-line: #dcdfe8;
-  --c-fg: #0f172a;
-  --c-muted: #475569;
-  --c-label: #64748b;
-  --c-violet: #7c3aed;
-  --c-indigo: #4f46e5;
-  --c-lavender: #6d28d9;
-  --c-fuchsia: #a21caf;
-  --c-cyan: #0e7490;
-  --c-live: #db2777;
-  --c-live-fg: #ffffff;
-  --c-nav-shadow: rgb(15 23 42 / 0.18);
+  --brand-gradient: linear-gradient(110deg, #16877f, #65c5ae 54%, #c78d70);
+  --c-page: #071522;
+  --c-deep: #0a1b29;
+  --c-surface: #0e2634;
+  --c-elevated: #143443;
+  --c-line: rgb(112 190 177 / 0.2);
+  --c-fg: #f0f5f1;
+  --c-muted: #adbec1;
+  --c-label: #82999d;
+  --c-violet: #087c78;
+  --c-indigo: #0c6267;
+  --c-lavender: #9bd9cc;
+  --c-fuchsia: #bd796b;
+  --c-cyan: #55b9ac;
+  --c-live: #087c78;
+  --c-live-fg: #f0f5f1;
+  --c-button-fg: #f0f5f1;
+  --c-royal: #087c78;
+  --c-rose: #bd796b;
+  --c-gold: #c99570;
+  --c-warm-white: #f0f5f1;
+  --c-espresso: #050f19;
+  --c-logo-green: #178b70;
+  --c-logo-mint: #61b889;
+  --c-logo-red: #cc5364;
+  --c-taupe: #82999d;
+  --c-nav-shadow: rgb(0 0 0 / 0.36);
+  --c-scrollbar-track: #071522;
+  --c-scrollbar-thumb: #16877f;
+  --c-scrollbar-hover: #55b9ac;
+  --c-selection: #16877f;
+  --c-selection-text: #f0f5f1;
 }
 
 @layer base {
@@ -48,7 +43,23 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-page font-sans text-fg antialiased;
+    @apply font-sans text-fg antialiased;
+    overflow-x: clip;
+    background-color: var(--c-page);
+    background-image:
+      radial-gradient(ellipse at 12% 9%, rgb(18 108 105 / 0.2), transparent 34rem),
+      radial-gradient(ellipse at 88% 26%, rgb(10 75 84 / 0.18), transparent 38rem),
+      radial-gradient(ellipse at 54% 76%, rgb(11 61 74 / 0.17), transparent 42rem),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .75 0 0 0 0 .7 0 0 0 .045 0'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+    /* Scroll (not fixed) by default: fixed attachment forces full-page repaints on every scroll
+       frame and mobile browsers ignore it anyway. Fine pointer devices keep the parallax look. */
+    background-attachment: scroll;
+    background-size: auto, auto, auto, 180px 180px;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    body {
+      background-attachment: fixed;
+    }
   }
   h1,
   h2,
@@ -56,25 +67,174 @@
     @apply font-heading tracking-tight;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-4 outline-cyan;
+    @apply outline-2 outline-offset-4 outline-lavender;
   }
   section[id] {
     scroll-margin-top: 5rem;
   }
 }
 
+html {
+  background: var(--c-page);
+  scrollbar-color: var(--c-scrollbar-thumb) var(--c-scrollbar-track);
+  scrollbar-width: thin;
+}
+
+html::-webkit-scrollbar {
+  width: 10px;
+}
+
+html::-webkit-scrollbar-track {
+  background: var(--c-scrollbar-track);
+}
+
+html::-webkit-scrollbar-thumb {
+  border: 2px solid var(--c-scrollbar-track);
+  border-radius: 999px;
+  background: var(--c-scrollbar-thumb);
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: var(--c-scrollbar-hover);
+}
+
+::selection {
+  background: var(--c-selection);
+  color: var(--c-selection-text);
+}
+
 @utility text-gradient {
-  background-image: linear-gradient(90deg, var(--c-lavender), var(--c-fuchsia), var(--c-cyan));
+  background-image: var(--brand-gradient);
   background-clip: text;
   color: transparent;
 }
 
+@utility bg-brand-gradient {
+  background-image: var(--brand-gradient);
+}
+
+@utility bg-warm-gradient {
+  background-image: linear-gradient(125deg, #0d2935, #071522 52%, #123341);
+}
+
 @utility bg-grid {
   background-image:
-    linear-gradient(color-mix(in srgb, var(--c-muted) 7%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--c-muted) 7%, transparent) 1px, transparent 1px);
-  background-size: 44px 44px;
+    linear-gradient(color-mix(in srgb, var(--c-cyan) 3%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--c-cyan) 3%, transparent) 1px, transparent 1px);
+  background-size: 52px 52px;
   mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 78%);
+}
+
+@utility glass-surface {
+  background-color: var(--c-surface);
+  /* Kept modest: many stacked blurred surfaces would otherwise cost GPU time on every scroll. */
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px color-mix(in srgb, var(--c-fg) 5%, transparent);
+}
+
+.royal-footer {
+  --c-fg: #f0f5f1;
+  --c-muted: #adbec1;
+  --c-line: rgb(112 190 177 / 0.2);
+  --c-lavender: #9bd9cc;
+  --c-gold: #c99570;
+  --c-deep: #0a1b29;
+}
+
+.royal-footer .brand-accent {
+  color: #c99570;
+}
+
+.brand-mark-icon {
+  display: block;
+  width: 29px;
+  height: 32px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.brand-mark-large {
+  width: 80px;
+  height: 88px;
+}
+
+section#home::before,
+section#home::after {
+  position: absolute;
+  z-index: 0;
+  inset: -18% -12%;
+  content: "";
+  pointer-events: none;
+}
+
+section#home::before {
+  background:
+    linear-gradient(164deg, transparent 31%, rgb(23 121 115 / 0.08) 35%, rgb(91 191 174 / 0.2) 37%, rgb(8 65 78 / 0.36) 39%, transparent 44%),
+    linear-gradient(166deg, transparent 39%, rgb(193 132 102 / 0.08) 42%, rgb(213 164 129 / 0.34) 43%, rgb(11 70 82 / 0.55) 44%, rgb(31 124 117 / 0.2) 47%, transparent 52%),
+    linear-gradient(168deg, transparent 49%, rgb(7 42 57 / 0.56) 52%, rgb(88 183 167 / 0.2) 54%, rgb(182 122 101 / 0.16) 55%, transparent 60%),
+    radial-gradient(ellipse at 74% 48%, rgb(18 109 107 / 0.34), transparent 36%);
+  filter: blur(1px);
+  transform: rotate(-5deg) scale(1.05);
+  animation: metallic-drift 28s ease-in-out infinite alternate;
+}
+
+section#home::after {
+  inset: 5% -5% auto 38%;
+  height: 75%;
+  background:
+    radial-gradient(circle at 22% 35%, rgb(155 217 204 / 0.48) 0 1px, transparent 2px),
+    radial-gradient(circle at 69% 24%, rgb(211 162 126 / 0.4) 0 1px, transparent 2px),
+    radial-gradient(circle at 83% 72%, rgb(155 217 204 / 0.38) 0 1px, transparent 2px),
+    radial-gradient(circle at 42% 78%, rgb(211 162 126 / 0.32) 0 1px, transparent 2px),
+    radial-gradient(ellipse at 56% 44%, rgb(83 183 169 / 0.16), transparent 42%),
+    radial-gradient(ellipse at 78% 58%, rgb(187 119 97 / 0.12), transparent 34%);
+  filter: blur(22px);
+  animation: ambient-float 19s ease-in-out infinite alternate;
+}
+
+#about,
+#what-is,
+#why,
+#team,
+#faq {
+  background-image: radial-gradient(ellipse at 50% 40%, rgb(18 88 91 / 0.1), transparent 65%);
+}
+
+#services,
+#offers {
+  background-image:
+    radial-gradient(ellipse at 16% 50%, rgb(17 98 96 / 0.14), transparent 48%),
+    linear-gradient(180deg, rgb(9 34 46 / 0.48), rgb(7 21 34 / 0.16));
+}
+
+#events,
+#games,
+#partners {
+  background-image: radial-gradient(ellipse at 78% 46%, rgb(12 83 91 / 0.13), transparent 58%);
+}
+
+#contact {
+  background-image:
+    radial-gradient(ellipse at 82% 25%, rgb(182 117 94 / 0.1), transparent 36rem),
+    radial-gradient(ellipse at 12% 72%, rgb(17 100 96 / 0.17), transparent 34rem);
+}
+
+@keyframes metallic-drift {
+  from {
+    transform: translate3d(-1.5%, -1%, 0) rotate(-5deg) scale(1.05);
+  }
+  to {
+    transform: translate3d(1.5%, 1%, 0) rotate(-2deg) scale(1.08);
+  }
+}
+
+@keyframes ambient-float {
+  from {
+    transform: translate3d(-2%, 1%, 0) scale(0.98);
+  }
+  to {
+    transform: translate3d(2%, -1%, 0) scale(1.04);
+  }
 }
 
 /* Set for one frame by the theme toggle so the whole page changes colour at once. */
@@ -119,7 +279,10 @@
       transform 0.15s ease-out,
       border-color 0.3s ease,
       box-shadow 0.3s ease;
-    will-change: transform;
+    /* Hint only while actually tilting, so idle cards never hold a compositor layer each. */
+    &:hover {
+      will-change: transform;
+    }
     &:not(:hover) {
       transition-duration: 0.5s;
     }
@@ -140,74 +303,201 @@
   }
 }
 
-/* Hero scene: logo and rings in real 3D, turned by the pointer through --hx / --hy. */
+/* Static brand mark remains visible if WebGL or the logo texture is unavailable. */
 .scene3d {
-  perspective: 800px;
-}
-.scene3d-stage {
-  position: relative;
-  width: 100%;
-  height: 100%;
+  perspective: 1100px;
   transform-style: preserve-3d;
-  transform: rotateX(var(--hy, 0deg)) rotateY(var(--hx, 0deg));
-  transition: transform 0.25s ease-out;
 }
-.scene3d-ring {
+.hero-orbits {
   position: absolute;
-  inset: -14%;
-  border-radius: 9999px;
-  border: 2px solid color-mix(in srgb, var(--c-lavender) 80%, transparent);
-  box-shadow: 0 0 18px color-mix(in srgb, var(--c-violet) 35%, transparent);
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
   transform-style: preserve-3d;
-  /* Static tilt; the animation below spins it. */
-  transform: rotateX(var(--tx, 70deg)) rotateY(var(--ty, 0deg));
 }
-.scene3d-ring[data-ring="b"] {
-  border-color: color-mix(in srgb, var(--c-cyan) 85%, transparent);
+.hero-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px solid rgb(85 185 172 / 0.4);
+  border-radius: 50%;
+  transform-style: preserve-3d;
 }
-.scene3d-ring[data-ring="c"] {
-  border-style: dashed;
-  border-color: color-mix(in srgb, var(--c-fuchsia) 75%, transparent);
+.hero-orbit--horizontal {
+  width: 96%;
+  height: 64%;
+  transform: translate(-50%, -50%) rotateX(68deg);
 }
-@media (prefers-reduced-motion: no-preference) {
-  .scene3d-ring {
-    animation: ring-spin 12s linear infinite;
-  }
-  .scene3d-ring[data-ring="b"] {
-    animation-duration: 18s;
-    animation-direction: reverse;
-    border-color: color-mix(in srgb, var(--c-cyan) 85%, transparent);
-  }
-  .scene3d-ring[data-ring="c"] {
-    animation-duration: 26s;
-    border-style: dashed;
-    border-color: color-mix(in srgb, var(--c-fuchsia) 75%, transparent);
-  }
-  .scene3d-float {
-    animation: float3d 6s ease-in-out infinite;
-  }
+.hero-orbit--diagonal-a {
+  width: 70%;
+  height: 94%;
+  border-color: rgb(12 98 103 / 0.5);
+  transform: translate(-50%, -50%) rotateY(55deg) rotateZ(48deg);
 }
-@keyframes ring-spin {
-  from {
-    transform: rotateX(var(--tx, 70deg)) rotateY(var(--ty, 0deg)) rotateZ(0deg);
-  }
-  to {
-    transform: rotateX(var(--tx, 70deg)) rotateY(var(--ty, 0deg)) rotateZ(360deg);
-  }
+.hero-orbit--diagonal-b {
+  width: 70%;
+  height: 94%;
+  border-color: rgb(201 149 112 / 0.32);
+  transform: translate(-50%, -50%) rotateY(-55deg) rotateZ(-48deg);
 }
-@keyframes float3d {
-  0%,
-  100% {
-    transform: translateZ(40px) translateY(0);
-  }
-  50% {
-    transform: translateZ(60px) translateY(-10px);
-  }
+.hero-orbit__highlight {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 315deg,
+    rgb(201 149 112 / 0.82) 339deg 348deg,
+    transparent 360deg
+  );
+  mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+}
+.hero-logo-fallback {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: url("/logo-mark.png") center / 66% 75% no-repeat;
+  transition: opacity 0.18s ease;
+}
+.hero-logo-canvas {
+  display: block;
+  opacity: 0;
+  transition: opacity 0.18s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  section#home::before,
+  section#home::after {
+    animation: none;
+  }
+  .hero-logo-fallback,
+  .hero-logo-canvas {
+    transition: none;
+  }
+}
+
+/* Replace the desktop pointer only after the custom cursor is positioned. */
+html.smoke-cursor-enabled,
+html.smoke-cursor-enabled * {
+  cursor: none !important;
+}
+
+/* Keep Tech Team profile links' native pointer affordance while the custom cursor is active. */
+html.smoke-cursor-enabled .tech-linkedin-link,
+html.smoke-cursor-enabled .tech-linkedin-link * {
+  cursor: pointer !important;
+}
+
+.smoke-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0);
+  transform-origin: 50% 50%;
+  transition:
+    opacity 120ms ease,
+    transform 70ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+.smoke-cursor[data-visible="true"] {
+  opacity: 1;
+}
+.smoke-cursor::before {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 42% 38%,
+    color-mix(in srgb, var(--c-cyan) 48%, transparent) 0%,
+    color-mix(in srgb, var(--c-lavender) 28%, transparent) 36%,
+    color-mix(in srgb, var(--c-cyan) 12%, transparent) 58%,
+    transparent 78%
+  );
+  content: "";
+  filter: blur(4px);
+  opacity: 0.72;
+}
+.smoke-cursor-core {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 36% 32%,
+    color-mix(in srgb, var(--c-fg) 34%, transparent) 0%,
+    color-mix(in srgb, var(--c-cyan) 30%, transparent) 32%,
+    color-mix(in srgb, var(--c-deep) 36%, transparent) 68%,
+    transparent 100%
+  );
+  box-shadow: 0 0 8px color-mix(in srgb, var(--c-cyan) 26%, transparent);
+  filter: blur(1.2px);
+}
+.smoke-cursor-core::after {
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 55% 60%,
+    color-mix(in srgb, var(--c-deep) 34%, transparent),
+    transparent 78%
+  );
+  content: "";
+  filter: blur(1px);
+}
+.smoke-cursor-trail {
+  position: fixed;
+  z-index: 2147483646;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.smoke-cursor-particle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--c-lavender) 34%, transparent),
+    color-mix(in srgb, var(--c-cyan) 18%, transparent) 55%,
+    transparent
+  );
+  opacity: 0;
+  filter: blur(1.5px);
+  transform: translate(-50%, -50%) scale(0.6);
+}
+.smoke-cursor-particle[data-active="true"] {
+  animation: smoke-cursor-particle 620ms ease-out forwards;
+}
+@keyframes smoke-cursor-particle {
+  0% {
+    opacity: 0.3;
+    transform: translate(-50%, -50%) scale(0.65);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(-50% + var(--smoke-drift-x, 0px)), calc(-50% - 10px), 0) scale(1.6);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .smoke-cursor {
+    transition: none;
+  }
+  .smoke-cursor-trail {
+    display: none;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .smoke-cursor,
+  .smoke-cursor-trail {
+    display: none;
   }
 }
 

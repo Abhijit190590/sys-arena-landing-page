@@ -3,9 +3,10 @@ import type { Content } from "@/lib/content/schema";
 const EVENTS_URL = "https://event.sys-arena.co.in";
 
 export const about: Content["about"] = {
-  label: "About",
-  title: "Who *we are*",
-  body: "SYS-Arena is a team of developers, creators and anchors based in Odisha. The people who plan your event are the same people who build its website, film it and host it on stage, so nothing gets lost between teams. We started in 2026 to give players and colleges in Odisha well-run tournaments, fests, hackathons, workshops, seminars and webinars.",
+  label: "ABOUT SYS-ARENA",
+  title: "Where *Technology Meets Competitive Gaming*",
+  // Single source for the Who We Are copy; rendered once in the About section.
+  body: "SYS-Arena is a gaming and technology organisation from Odisha, bringing together developers, creators, anchors, students and gamers. We organise esports tournaments, daily online games, hackathons, tech fests, workshops, seminars and webinars, giving students one place to play, build and learn.",
   pillars: [
     { icon: "code", title: "Developers", text: "Build the event site, websites and apps." },
     { icon: "clapperboard", title: "Creators", text: "Shoot, edit and post photos, videos and reels." },
@@ -13,6 +14,8 @@ export const about: Content["about"] = {
   ],
   imageAlt: "SYS-Arena logo: where technology meets competitive gaming, since 2026",
   founded: "2026",
+  statMembers: 16,
+  statTeams: 5,
 };
 
 export const cta: Content["cta"] = {
@@ -24,8 +27,8 @@ export const cta: Content["cta"] = {
 
 export const contact: Content["contact"] = {
   label: "Contact",
-  title: "Talk to the *SYS-Arena* team",
-  intro: "Planning a fest, a tournament or a project? Tell us about it and we'll get back to you.",
+  title: "Let's *build something amazing.*",
+  intro: "Students, gamers, developers, organizers and potential collaborators—tell us what you have in mind and let's make it happen.",
   note: "Based in Odisha · Events across the state and online",
 };
 

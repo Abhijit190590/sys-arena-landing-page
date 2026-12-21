@@ -3,13 +3,13 @@ import { z } from "zod";
 /** Plain text. Wrap words in *asterisks* to show them in the brand gradient. */
 export const text = (max = 400) => z.string().trim().max(max);
 
-/** Links may only go to a page section, a web page, a phone number or an email. */
+/** Links may only go to a page section, an internal page, a web page, a phone number or an email. */
 export const href = z
   .string()
   .trim()
   .max(500)
-  .refine((v) => /^(#[\w-]*|https:\/\/[^\s]+|tel:\+?[\d]+|mailto:[^\s@]+@[^\s@]+)$/.test(v), {
-    message: "Use #section, https://…, tel:+91… or mailto:…",
+  .refine((v) => /^(#[\w-]*|\/(?!\/)[\w/-]*|https:\/\/[^\s]+|tel:\+?[\d]+|mailto:[^\s@]+@[^\s@]+)$/.test(v), {
+    message: "Use #section, /internal-page, https://…, tel:+91… or mailto:…",
   });
 
 /** Empty string means "not set": the matching link stays hidden. */

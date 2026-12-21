@@ -3,10 +3,10 @@ import type { Content } from "@/lib/content/schema";
 const EVENTS_URL = "https://event.sys-arena.co.in";
 
 export const events: Content["events"] = {
-  label: "Upcoming events",
-  title: "Find your next *match*",
-  intro: "Pick an event, build your team and register on our event site.",
-  empty: "No open events right now. Daily games for tomorrow are posted by 10:30 PM on the event site.",
+  label: "Events",
+  title: "Explore Our *Events*",
+  intro: "Explore competitions, campus events and learning opportunities.",
+  empty: "No events are open for registration right now. Visit the event site for updates.",
   stepsTitle: "Every event lives on our *event site*",
   stepsIntro: "Browse what's coming up, build your team and register at event.sys-arena.co.in.",
   stepsPrimary: { label: "See upcoming events", href: EVENTS_URL },
@@ -20,13 +20,13 @@ export const events: Content["events"] = {
 
 export const games: Content["games"] = {
   label: "Games we run",
-  title: "Every evening, *6 PM to 10 PM IST*",
-  intro: "Solo or with your squad. Tomorrow's matches are posted by 10:30 PM.",
+  title: "Games We *Run*",
+  intro: "Explore the games our community plays.",
   items: [
-    { name: "COD", full: "Call of Duty: Mobile", badge: "Daily", accent: "violet" },
-    { name: "BGMI", full: "Battlegrounds Mobile India", badge: "Daily", accent: "cyan" },
-    { name: "Free Fire", full: "Free Fire", badge: "Daily", accent: "fuchsia" },
-    { name: "Valorant", full: "Valorant", badge: "Daily", accent: "indigo" },
+    { name: "COD Mobile", full: "Call of Duty: Mobile", badge: "", accent: "violet" },
+    { name: "BGMI", full: "Battlegrounds Mobile India", badge: "", accent: "cyan" },
+    { name: "Free Fire", full: "Free Fire", badge: "", accent: "fuchsia" },
+    { name: "Valorant", full: "Valorant", badge: "", accent: "indigo" },
   ],
 };
 
@@ -37,34 +37,25 @@ export const why: Content["why"] = {
   items: [
     { title: "End to end", text: "Planning, decoration, hosting and live coverage, handled by one team." },
     { title: "Tech-first", text: "Our own event site handles listings, teams and registration, so signing up takes seconds." },
-    { title: "Online and on-ground", text: "From daily online matches to full campus fests, at whatever scale you need." },
+    { title: "Online and on-ground", text: "From online matches to full campus fests, at whatever scale you need." },
     { title: "Rooted in Odisha", text: "A local team that knows the colleges, players and communities here." },
   ],
 };
 
 export const partners: Content["partners"] = {
   label: "For colleges and brands",
-  title: "Host a fest or *sponsor a tournament*",
+  title: "Host a Fest. Power a Tournament. Partner with SYS-Arena.",
   offers: [
     {
       icon: "graduation-cap",
-      title: "For colleges",
-      points: [
-        "Host your annual tech fest with us",
-        "Run a hackathon or esports tournament on campus",
-        "Organise workshops, seminars and webinars for students",
-        "Stage, decoration, anchors and live coverage sorted",
-      ],
+      title: "For Colleges",
+      points: ["Tech fests, hackathons and campus esports tournaments."],
     },
     {
       icon: "megaphone",
-      title: "For brands",
-      points: [
-        "Sponsor a tournament and reach young players",
-        "Partner on a college fest or hackathon",
-        "Get photos, reels and social content from the event",
-      ],
+      title: "For Brands",
+      points: ["Tournament sponsorships and event partnerships."],
     },
   ],
-  cta: { label: "Get in touch", href: "#contact" },
+  cta: { label: "Get in Touch", href: "#contact" },
 };

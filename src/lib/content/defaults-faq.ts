@@ -10,12 +10,12 @@ export const faq: Content["faq"] = {
     {
       question: "What is SYS-Arena?",
       answer:
-        "SYS-Arena is a gaming and technology organisation from Odisha. We run esports tournaments, daily online games, hackathons, tech fests, workshops, seminars and webinars, and we also build websites, apps and content.",
+        "SYS-Arena is a gaming and technology organisation from Odisha. We run esports tournaments, online games, hackathons, tech fests, workshops, seminars and webinars, and we also build websites, apps and content.",
     },
     {
       question: "Why should I join SYS-Arena?",
       answer:
-        "You get well-run events in one place: compete in tournaments, play daily matches, build at hackathons and learn at workshops and talks, alongside other students who share your interests.",
+        "You get well-run events in one place: compete in tournaments, play online games, build at hackathons and learn at workshops and talks, alongside other students who share your interests.",
     },
     {
       question: "Who can become a member of SYS-Arena?",
@@ -25,7 +25,7 @@ export const faq: Content["faq"] = {
     {
       question: "What activities and events does SYS-Arena organise?",
       answer:
-        "Esports tournaments, daily COD, BGMI, Free Fire and Valorant matches from 6 PM to 10 PM IST, hackathons, college tech fests, workshops, seminars and webinars, online and on-ground.",
+        "Esports tournaments, COD Mobile, BGMI, Free Fire and Valorant gaming, hackathons, college tech fests, workshops, seminars and webinars, online and on-ground.",
     },
     {
       question: "What are the different pillars or domains of SYS-Arena?",
@@ -40,7 +40,7 @@ export const faq: Content["faq"] = {
     {
       question: "Do I need prior experience or technical skills to join?",
       answer:
-        "Most events welcome beginners, from daily matches to webinars. Each event page lists its own rules and requirements, so check it before you register.",
+        "Most events welcome beginners, from online games to webinars. Each event page lists its own rules and requirements, so check it before you register.",
     },
     {
       question: "How can I become part of the SYS-Arena team?",
@@ -50,7 +50,7 @@ export const faq: Content["faq"] = {
     {
       question: "Where can I find updates about upcoming events?",
       answer:
-        "Upcoming events are listed on this page and on event.sys-arena.co.in. Daily games for the next day are posted by 10:30 PM.",
+        "Upcoming events and current schedules are listed on this page and on event.sys-arena.co.in.",
     },
   ],
 };

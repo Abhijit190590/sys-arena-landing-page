@@ -1,11 +1,11 @@
 "use client";
 
-import { Moon, Sun } from "lucide-react";
+import { Sun, SunDim } from "lucide-react";
 import { useEffect, useState } from "react";
 import { THEME_BAR_COLOR as BAR_COLOR, THEME_STORAGE_KEY, type Theme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
-/** Switches between dark (the default) and light mode, and remembers the choice on this device. */
+/** Switches between warm ivory and soft ivory, and remembers the choice on this device. */
 export function ThemeToggle({ className }: { className?: string }) {
   // Null until mounted: the server can't know the visitor's choice, so the icon appears after hydration.
   const [theme, setTheme] = useState<Theme | null>(null);
@@ -37,19 +37,19 @@ export function ThemeToggle({ className }: { className?: string }) {
     <button
       type="button"
       onClick={toggle}
-      aria-label={toLight ? "Switch to light mode" : "Switch to dark mode"}
-      title={toLight ? "Light mode" : "Dark mode"}
+      aria-label={toLight ? "Switch to soft ivory" : "Switch to warm ivory"}
+      title={toLight ? "Soft ivory" : "Warm ivory"}
       className={cn(
-        "inline-grid size-11 place-items-center rounded-xl border border-line text-muted transition-colors hover:text-fg",
+        "inline-grid size-11 place-items-center rounded-xl bg-surface/60 text-muted transition-colors hover:bg-elevated hover:text-fg",
         className,
       )}
     >
       {theme === null ? (
         <span className="size-5" aria-hidden="true" />
-      ) : toLight ? (
+      ) : theme === "light" ? (
         <Sun className="size-5" aria-hidden="true" />
       ) : (
-        <Moon className="size-5" aria-hidden="true" />
+        <SunDim className="size-5" aria-hidden="true" />
       )}
     </button>
   );

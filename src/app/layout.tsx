@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { JetBrains_Mono, Manrope, Playfair_Display } from "next/font/google";
 import type { ReactNode } from "react";
+import { Preloader } from "@/components/landing/preloader";
 import { SITE } from "@/lib/site";
-import { THEME_BAR_COLOR, THEME_STORAGE_KEY } from "@/lib/theme";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk", display: "swap" });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const playfairDisplay = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair-display", display: "swap" });
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono", display: "swap" });
 
 const title = "SYS-Arena | Tech, Gaming & Events in Odisha";
@@ -34,21 +34,17 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: THEME_BAR_COLOR.dark,
-  colorScheme: "dark light",
+  themeColor: "#071522",
+  colorScheme: "dark",
 };
-
-// Runs before the first paint so a saved light-mode choice never flashes dark.
-const themeScript = `try{if(localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)})==="light"){document.documentElement.dataset.theme="light";var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=${JSON.stringify(THEME_BAR_COLOR.light)}}}catch(e){}`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    // The theme script changes data-theme before React loads, so the server and browser may differ here.
-    <html lang="en-IN" className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
-      <body>{children}</body>
+    <html lang="en-IN" className={`${playfairDisplay.variable} ${manrope.variable} ${jetbrainsMono.variable}`}>
+      <body>
+        <Preloader />
+        {children}
+      </body>
     </html>
   );
 }

@@ -5,7 +5,7 @@ const heading = { label: text(60), title: text(120), intro: text(400) };
 const card = z.object({ title: text(80), text: text(300) });
 
 export const SECTION_IDS = [
-  "hero", "intro", "marquee", "services", "events", "games", "why", "partners", "about", "team", "faq", "cta", "contact",
+  "hero", "about", "intro", "services", "events", "games", "marquee", "why", "partners", "team", "faq", "cta", "contact",
 ] as const;
 
 // Social profiles: empty hides the icon. Defaults keep older saved rows (without these fields) valid.
@@ -43,7 +43,7 @@ export const schemas = {
   }),
   intro: z.object({
     ...heading,
-    points: z.array(z.object({ icon, title: text(60), text: text(400) })).max(8),
+    points: z.array(z.object({ icon, title: text(60), text: text(400) })).max(12),
     cta: link,
   }),
   marquee: z.object({ items: z.array(text(40)).max(24) }),
@@ -51,7 +51,13 @@ export const schemas = {
     ...heading,
     groups: z.array(z.object({
       name: text(40),
-      items: z.array(z.object({ icon, title: text(60), text: text(300), tag: text(40) })).max(16),
+      items: z.array(z.object({
+        icon,
+        title: text(60),
+        text: text(300),
+        tag: text(40),
+        href: optionalHref.default(""),
+      })).max(16),
     })).max(4),
   }),
   events: z.object({
@@ -86,16 +92,26 @@ export const schemas = {
     pillars: z.array(z.object({ icon, title: text(40), text: text(160) })).max(6),
     imageAlt: text(200),
     founded: text(10),
+    // Published statistics. Defaults keep rows saved before these fields existed valid.
+    statMembers: z.number().int().min(0).max(999).default(16),
+    statTeams: z.number().int().min(0).max(99).default(5),
   }),
   team: z.object({
     ...heading,
-    groups: z.array(z.object({ name: text(40), blurb: text(120), featured: z.boolean() })).max(12),
+    groups: z.array(z.object({
+      name: text(40),
+      blurb: text(120),
+      featured: z.boolean(),
+      // Placeholders to render while a group's profiles are still pending.
+      pendingSlots: z.number().int().min(0).max(6).default(0),
+    })).max(12),
     members: z.array(z.object({
       name: text(80),
       role: text(80),
       group: text(40),
       photo: z.string().max(300),
       link: optionalHref,
+      bio: z.string().trim().max(1200).optional(),
       visible: z.boolean(),
     })).max(100),
   }),

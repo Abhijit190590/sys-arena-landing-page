@@ -4,9 +4,147 @@ import { BLOCK_KEYS, SECTION_IDS, schemas, type BlockKey, type Content } from "@
 export type BlockRow = { key: string; data: unknown };
 type Sections = Content["layout"]["sections"];
 
+const SHREYA_NAMES = new Set(["Shreya Samantha", "Shreya Samanta"]);
+
+// Keep this required Founder card visible when a valid but stale CMS row omits it.
+function ensureShreyaFounder(team: Content["team"]): Content["team"] {
+  const defaultShreya = DEFAULT_CONTENT.team.members.find((member) => member.name === "Shreya Samantha");
+  if (!defaultShreya) return team;
+
+  const existing = team.members.filter((member) => SHREYA_NAMES.has(member.name));
+  if (
+    existing.length === 1 &&
+    existing[0].name === defaultShreya.name &&
+    existing[0].role === defaultShreya.role &&
+    existing[0].group === "Founders" &&
+    existing[0].photo &&
+    existing[0].bio === defaultShreya.bio &&
+    existing[0].visible
+  ) {
+    return team;
+  }
+
+  const member = existing[0]
+    ? {
+        ...defaultShreya,
+        ...existing[0],
+        name: defaultShreya.name,
+        role: defaultShreya.role,
+        group: "Founders",
+        photo: existing[0].photo || defaultShreya.photo,
+        bio: defaultShreya.bio,
+        visible: true,
+      }
+    : defaultShreya;
+
+  return {
+    ...team,
+    members: [...team.members.filter((candidate) => !SHREYA_NAMES.has(candidate.name)), member],
+  };
+}
+
+function ensureTechProfile(
+  team: Content["team"],
+  name: string,
+  aliases: string[] = [],
+): Content["team"] {
+  const defaultProfile = DEFAULT_CONTENT.team.members.find((member) => member.name === name);
+  if (!defaultProfile) return team;
+
+  const names = new Set([name, ...aliases]);
+  const existing = team.members.filter((member) => names.has(member.name));
+  if (
+    existing.length === 1 &&
+    existing[0].name === defaultProfile.name &&
+    existing[0].role === defaultProfile.role &&
+    existing[0].group === "Tech" &&
+    existing[0].photo &&
+    existing[0].bio === defaultProfile.bio &&
+    existing[0].visible
+  ) {
+    return team;
+  }
+
+  const profile = existing[0]
+    ? {
+        ...defaultProfile,
+        ...existing[0],
+        name: defaultProfile.name,
+        role: defaultProfile.role,
+        group: "Tech",
+        photo: existing[0].photo || defaultProfile.photo,
+        bio: defaultProfile.bio,
+        visible: true,
+      }
+    : defaultProfile;
+  const firstExistingIndex = existing[0] ? team.members.indexOf(existing[0]) : team.members.length;
+  const members = team.members.filter((member) => !names.has(member.name));
+  const insertAt = team.members
+    .slice(0, firstExistingIndex)
+    .filter((member) => !names.has(member.name))
+    .length;
+
+  return {
+    ...team,
+    members: [...members.slice(0, insertAt), profile, ...members.slice(insertAt)],
+  };
+}
+
+function ensureRole(team: Content["team"], name: string): Content["team"] {
+  const role = DEFAULT_CONTENT.team.members.find((member) => member.name === name)?.role;
+  if (!role || team.members.every((member) => member.name !== name || member.role === role)) {
+    return team;
+  }
+
+  return {
+    ...team,
+    members: team.members.map((member) =>
+      member.name === name ? { ...member, role } : member,
+    ),
+  };
+}
+
+function ensureDishaInstagramLink(team: Content["team"]): Content["team"] {
+  const link = DEFAULT_CONTENT.team.members.find((member) => member.name === "Disha Palai")?.link;
+  if (!link || team.members.every((member) => member.name !== "Disha Palai" || member.link === link)) {
+    return team;
+  }
+
+  return {
+    ...team,
+    members: team.members.map((member) =>
+      member.name === "Disha Palai" ? { ...member, link } : member,
+    ),
+  };
+}
+
+/**
+ * Sections the navigation maps to. A layout saved while one of them was hidden (or a stale
+ * database row from before a section was added) must never make the navbar point at nothing,
+ * so these are always rendered; optional blocks stay fully CMS-controlled.
+ */
+export const ALWAYS_VISIBLE_SECTIONS = [
+  "hero", "about", "services", "events", "why", "team", "contact",
+] as const;
+
+export function sectionIsVisible(section: Sections[number]): boolean {
+  return section.visible || (ALWAYS_VISIBLE_SECTIONS as readonly string[]).includes(section.id);
+}
+
+/**
+ * Sort sections into the canonical page order defined by SECTION_IDS.
+ * This runs at render time so a stale or hand-edited database layout row
+ * can never reorder About Us, Services or Events away from their correct slots.
+ */
+export function orderSectionsCanonically(sections: Sections): Sections {
+  return [...sections].sort(
+    (a, b) => SECTION_IDS.indexOf(a.id) - SECTION_IDS.indexOf(b.id),
+  );
+}
+
 /**
  * A layout saved before a section existed doesn't list it. New sections go in at their default
- * place (straight after the section that comes before them by default) and are shown.
+ * place (straight after the section that comes before them by default) with default visibility.
  */
 export function placeNewSections(saved: Sections): Sections {
   const out = [...saved];
@@ -14,7 +152,8 @@ export function placeNewSections(saved: Sections): Sections {
     if (out.some((s) => s.id === id)) return;
     const before = SECTION_IDS.slice(0, i).reverse().find((p) => out.some((s) => s.id === p));
     const at = before ? out.findIndex((s) => s.id === before) + 1 : 0;
-    out.splice(at, 0, { id, visible: true });
+    const defaultVisibility = DEFAULT_CONTENT.layout.sections.find((section) => section.id === id)?.visible ?? true;
+    out.splice(at, 0, { id, visible: defaultVisibility });
   });
   return out;
 }
@@ -43,6 +182,13 @@ export function mergeContent(rows: BlockRow[]): { content: Content; fallbacks: B
     }
   }
   const merged = content as Content;
+  merged.team = ensureShreyaFounder(merged.team);
+  merged.team = ensureTechProfile(merged.team, "Subham Choudhury", ["Shubham Choudhury"]);
+  merged.team = ensureTechProfile(merged.team, "Nikita Maharana");
+  merged.team = ensureRole(merged.team, "Pratikhya Sahoo");
+  merged.team = ensureRole(merged.team, "Subhaprakash Das");
+  merged.team = ensureRole(merged.team, "Shantanu Das");
+  merged.team = ensureDishaInstagramLink(merged.team);
   merged.layout = { sections: placeNewSections(merged.layout.sections) };
   return { content: merged, fallbacks, invalid };
 }

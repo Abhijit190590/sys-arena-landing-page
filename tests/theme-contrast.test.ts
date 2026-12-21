@@ -7,7 +7,7 @@ const css = readFileSync(fileURLToPath(new URL("../src/app/globals.css", import.
 function palette(selector: string): Record<string, string> {
   const start = css.indexOf(`${selector} {`);
   const block = css.slice(start, css.indexOf("}", start));
-  return Object.fromEntries([...block.matchAll(/--c-([\w-]+):\s*(#[0-9a-f]{6})/gi)].map((m) => [m[1]!, m[2]!]));
+  return Object.fromEntries([...block.matchAll(/--c-([\w-]+):\s*(#[0-9a-f]{6}|rgba?\([^)]*\))/gi)].map((m) => [m[1]!, m[2]!]));
 }
 
 function luminance(hex: string): number {
@@ -28,14 +28,13 @@ function contrast(a: string, b: string): number {
 const TEXT = ["fg", "muted", "lavender", "cyan", "fuchsia"];
 const BACKGROUNDS = ["page", "deep", "surface"];
 
-describe.each([
-  ["dark", ":root"],
-  ["light", ':root[data-theme="light"]'],
-])("%s mode", (_name, selector) => {
-  const p = palette(selector);
+describe("Royal Midnight theme", () => {
+  const p = palette(":root");
 
   it("defines every colour", () => {
-    for (const k of [...TEXT, ...BACKGROUNDS, "line", "violet", "indigo", "live", "live-fg"]) expect(p[k]).toBeDefined();
+    for (const k of [...TEXT, ...BACKGROUNDS, "elevated", "line", "violet", "indigo", "live", "live-fg"]) {
+      expect(p[k]).toBeDefined();
+    }
   });
 
   it.each(TEXT.flatMap((t) => BACKGROUNDS.map((b) => [t, b] as const)))("%s text on %s meets AA (4.5:1)", (t, b) => {

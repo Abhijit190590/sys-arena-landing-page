@@ -9,10 +9,18 @@ export function BackToTop() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > window.innerHeight);
-    onScroll();
+    let frame = 0;
+    const update = () => setVisible(window.scrollY > window.innerHeight);
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   function toTop() {
@@ -29,7 +37,7 @@ export function BackToTop() {
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}
       className={cn(
-        "fixed bottom-5 right-5 z-40 grid size-12 place-items-center rounded-full border border-line bg-surface/90 text-fg shadow-nav backdrop-blur transition duration-300 hover:border-lavender/50 hover:text-lavender motion-reduce:transition-none",
+        "fixed bottom-5 right-5 z-40 grid size-12 place-items-center rounded-full bg-surface/90 text-fg shadow-nav backdrop-blur transition duration-300 hover:bg-elevated hover:text-lavender motion-reduce:transition-none",
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0",
       )}
     >

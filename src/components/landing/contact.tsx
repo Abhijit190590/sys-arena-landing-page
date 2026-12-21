@@ -1,57 +1,80 @@
 import { Mail, MessageCircle } from "lucide-react";
-import type { ComponentType, SVGProps } from "react";
-import { InstagramIcon } from "@/components/landing/instagram-icon";
+import type { ReactNode } from "react";
 import { ContactForm } from "@/components/landing/contact-form";
+import { InstagramIcon } from "@/components/landing/instagram-icon";
 import { Reveal } from "@/components/landing/reveal";
 import { RichTitle } from "@/components/landing/rich-title";
-import { SectionHeading } from "@/components/landing/section-heading";
+import { SectionLabel } from "@/components/landing/section-heading";
+import { SOCIAL_ICONS } from "@/components/landing/social-icons";
 import type { Content } from "@/lib/content/schema";
+import { socialLinks } from "@/lib/social";
 
-type Channel = { icon: ComponentType<SVGProps<SVGSVGElement>>; label: string; value: string; href: string; external?: boolean };
+type Channel = { icon: ReactNode; label: string; value: string; href: string; external?: boolean };
 
 export function Contact({ contact, site }: { contact: Content["contact"]; site: Content["site"] }) {
-  const channels: Channel[] = [
-    { icon: MessageCircle, label: "WhatsApp", value: "Chat with us", href: site.whatsappHref, external: true },
-  ];
+  const channels: Channel[] = [];
+
   if (site.email) {
-    channels.push({ icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` });
+    channels.push({ icon: <Mail className="size-5" aria-hidden="true" />, label: "Email", value: site.email, href: `mailto:${site.email}` });
   }
-  // Instagram shows once its link is set in site settings.
-  if (site.instagramUrl) {
-    channels.push({ icon: InstagramIcon, label: "Instagram", value: "Follow us", href: site.instagramUrl, external: true });
+  if (site.whatsappHref) {
+    channels.push({
+      icon: <MessageCircle className="size-5" aria-hidden="true" />,
+      label: "WhatsApp",
+      value: site.phoneDisplay || "Message us",
+      href: site.whatsappHref,
+      external: true,
+    });
+  }
+  for (const social of socialLinks(site)) {
+    const Icon = social.key === "instagram" ? InstagramIcon : SOCIAL_ICONS[social.key];
+    channels.push({
+      icon: <Icon className="size-5" aria-hidden="true" />,
+      label: social.name,
+      value: `Connect on ${social.name}`,
+      href: social.href,
+      external: true,
+    });
   }
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="border-t border-line bg-deep px-4 py-20 sm:px-6 lg:px-8 sm:py-24">
-      <div className="mx-auto grid max-w-site gap-10 lg:grid-cols-2">
-        <div>
-          <SectionHeading
-            id="contact-title"
-            label={contact.label}
-            title={<RichTitle value={contact.title} />}
-            intro={contact.intro}
-          />
-          <ul className="grid gap-3">
-            {channels.map(({ icon: Icon, label, value, href, external }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 transition-shadow hover:shadow-glow"
-                >
-                  <span className="grid size-11 place-items-center rounded-xl bg-violet/15 text-lavender">
-                    <Icon className="size-5" aria-hidden="true" />
-                  </span>
-                  <span>
-                    <span className="block font-mono text-xs uppercase tracking-wider text-muted">{label}</span>
-                    <span className="block font-heading text-lg font-semibold">{value}</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+    <section id="contact" aria-labelledby="contact-title" className="relative isolate overflow-hidden border-t border-line bg-deep px-4 py-20 sm:px-6 lg:px-8 sm:py-24">
+      <div className="pointer-events-none absolute -left-40 top-12 -z-10 size-[30rem] rounded-full bg-violet/10 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-40 bottom-0 -z-10 size-[28rem] rounded-full bg-cyan/10 blur-3xl" aria-hidden="true" />
+      <div className="mx-auto grid max-w-site items-start gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
+        <Reveal className="relative">
+          <div className="relative">
+            <SectionLabel>{contact.label}</SectionLabel>
+            <h2 id="contact-title" className="mt-3 max-w-xl text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
+              <RichTitle value={contact.title} />
+            </h2>
+            {contact.intro ? <p className="mt-5 max-w-lg text-base leading-7 text-muted sm:text-lg">{contact.intro}</p> : null}
+          </div>
+
+          {channels.length > 0 ? (
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+              {channels.map(({ icon, label, value, href, external }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="group flex min-h-20 items-center gap-4 rounded-2xl border border-line glass-surface p-4 transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-lavender/40 hover:shadow-glow motion-reduce:transform-none motion-reduce:transition-none"
+                  >
+                    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-violet/15 text-lavender transition-colors group-hover:bg-violet/25">
+                      {icon}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-mono text-xs uppercase tracking-wider text-muted">{label}</span>
+                      <span className="block break-words font-heading text-base font-semibold">{value}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : null}
           {contact.note ? <p className="mt-6 text-sm text-muted">{contact.note}</p> : null}
-        </div>
+        </Reveal>
+
         <Reveal>
           <ContactForm />
         </Reveal>

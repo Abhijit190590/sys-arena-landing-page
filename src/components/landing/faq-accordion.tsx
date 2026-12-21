@@ -7,12 +7,13 @@ import { cn } from "@/lib/utils";
 type Item = { question: string; answer: string };
 
 /**
- * One answer open at a time (the first starts open). Closed answers are collapsed, not removed,
- * so every answer is in the HTML for search engines; the FAQ section also adds FAQPage data.
+ * One answer open at a time. Answers start closed but remain in the HTML for search engines;
+ * the FAQ section also adds FAQPage data.
  */
-export function FaqAccordion({ items }: { items: Item[] }) {
-  const [open, setOpen] = useState<number | null>(0);
-  const base = useId();
+export function FaqAccordion({ items, idPrefix }: { items: Item[]; idPrefix?: string }) {
+  const [open, setOpen] = useState<number | null>(null);
+  const generatedId = useId();
+  const base = idPrefix ?? generatedId;
 
   return (
     <ul className="grid gap-3">
@@ -24,7 +25,7 @@ export function FaqAccordion({ items }: { items: Item[] }) {
           <li
             key={i}
             className={cn(
-              "spotlight relative overflow-hidden rounded-2xl border bg-surface transition-colors duration-300",
+              "spotlight relative overflow-hidden rounded-2xl border glass-surface transition-colors duration-300",
               isOpen ? "border-lavender/40 shadow-glow" : "border-line hover:border-lavender/30",
             )}
           >
@@ -45,8 +46,8 @@ export function FaqAccordion({ items }: { items: Item[] }) {
                 </span>
                 <span
                   className={cn(
-                    "grid size-8 shrink-0 place-items-center rounded-lg border transition duration-300 motion-reduce:transition-none",
-                    isOpen ? "rotate-45 border-lavender/50 bg-violet/15 text-lavender" : "border-line text-muted",
+                    "grid size-8 shrink-0 place-items-center rounded-lg transition duration-300 motion-reduce:transition-none",
+                    isOpen ? "rotate-45 bg-violet/15 text-lavender" : "bg-page/50 text-muted",
                   )}
                   aria-hidden="true"
                 >

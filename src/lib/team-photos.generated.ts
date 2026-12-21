@@ -3,8 +3,11 @@ export const TEAM_PHOTOS: Record<string, string> = {
   "abhijit-dehury": "/profile-picture/abhijit-dehury.jpeg",
   "abhijit-sahoo": "/profile-picture/abhijit-sahoo.jpeg",
   "abhishek-das": "/profile-picture/abhishek-das.jpeg",
+  "alisha-sahoo": "/profile-picture/alisha-sahoo.jpg",
+  "disha-palai": "/profile-picture/disha-palai.jpg",
   "divyakant-pradhan": "/profile-picture/divyakant-pradhan.jpeg",
   "kshitiz-kumar": "/profile-picture/kshitiz-kumar.jpg",
+  "nikita-maharana": "/profile-picture/nikita-maharana.jpeg",
   "p-sonali-patra": "/profile-picture/p-sonali-patra.jpg",
   "pratikhya-sahoo": "/profile-picture/pratikhya-sahoo.jpeg",
   "priya-mohapatra": "/profile-picture/priya-mohapatra.jpg",
@@ -13,5 +16,6 @@ export const TEAM_PHOTOS: Record<string, string> = {
   "shreya-prakash": "/profile-picture/shreya-prakash.jpeg",
   "shreya-samanta": "/profile-picture/shreya-samanta.jpeg",
   "shubham-choudhury": "/profile-picture/shubham-choudhury.jpeg",
+  "sneha-pal": "/profile-picture/sneha-pal.jpg",
   "subhaprakash-das": "/profile-picture/subhaprakash-das.jpeg"
 };

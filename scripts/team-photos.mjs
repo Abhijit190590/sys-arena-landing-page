@@ -1,6 +1,6 @@
 // Scans public/profile-picture and writes src/lib/team-photos.generated.ts,
 // mapping each member's slug (file name without extension) to its public URL.
-import { readdirSync, writeFileSync, existsSync } from "node:fs";
+import { readdirSync, statSync, writeFileSync, existsSync } from "node:fs";
 import { join, extname, basename } from "node:path";
 
 const dir = join(process.cwd(), "public", "profile-picture");
@@ -8,6 +8,7 @@ const ok = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
 const map = {};
 if (existsSync(dir)) {
   for (const f of readdirSync(dir).sort()) {
+    if (!statSync(join(dir, f)).isFile()) continue;
     const ext = extname(f).toLowerCase();
     if (!ok.has(ext)) continue;
     const slug = basename(f, extname(f)).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

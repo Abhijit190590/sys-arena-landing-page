@@ -1,30 +1,26 @@
 import type { Content } from "@/lib/content/schema";
 
 export const services: Content["services"] = {
-  label: "What we do",
-  title: "Events on the ground, *work online*",
-  intro: "From the first planning call to the last live post, one team handles it.",
+  label: "FREELANCE PROJECT HUB",
+  title: "Your Projects. Our People. Endless Possibilities.",
+  intro: "Whether you need a digital solution or want to work on exciting projects, we're building a space that connects clients with creative developers.",
   groups: [
     {
       name: "Events",
+      // "Find Your Next Match" cards: four combined categories, each linking to its event-site page.
       items: [
-        { icon: "trophy", title: "Esports tournaments", text: "Brackets, rules, rooms and results for competitive gaming, online or on-ground.", tag: "Open to everyone" },
-        { icon: "clock", title: "Daily online games", text: "COD, BGMI, Free Fire and Valorant matches every day from 6 PM to 10 PM IST.", tag: "" },
-        { icon: "graduation-cap", title: "College tech fests", text: "Planning, stage and decoration, anchors and live coverage, handled end to end.", tag: "" },
-        { icon: "code", title: "Hackathons", text: "Problem statements, judging and on-the-day coordination so teams can build something real.", tag: "" },
-        { icon: "wrench", title: "Workshops", text: "Hands-on sessions where students learn by building, on campus or online.", tag: "" },
-        { icon: "presentation", title: "Seminars", text: "Talks and panels on tech, careers and gaming, organised for colleges and communities.", tag: "" },
-        { icon: "monitor-play", title: "Webinars", text: "Live online sessions anyone can join from anywhere, with Q&A at the end.", tag: "" },
-        { icon: "party-popper", title: "Planning & decoration", text: "Themes, stage design and on-the-day coordination that make an event feel like an arena.", tag: "" },
-        { icon: "radio", title: "Live coverage & hosting", text: "Anchors on stage and creators behind the camera, covering every moment as it happens.", tag: "" },
+        { icon: "trophy", title: "Esports & Daily Games", text: "Competitive tournaments and daily online gaming.", tag: "", href: "https://event.sys-arena.co.in/esports" },
+        { icon: "graduation-cap", title: "Events & Hackathons", text: "College tech fests, hackathons and student events.", tag: "", href: "https://event.sys-arena.co.in/events" },
+        { icon: "presentation", title: "Workshops & Seminars", text: "Hands-on learning sessions and technology talks.", tag: "", href: "https://event.sys-arena.co.in/events" },
+        { icon: "party-popper", title: "Event Management", text: "Planning, decoration, live coverage and hosting.", tag: "", href: "https://event.sys-arena.co.in/community" },
       ],
     },
     {
-      name: "Digital work",
+      name: "Freelance & Digital Solutions",
       items: [
-        { icon: "laptop", title: "Websites", text: "Fast, modern sites for colleges, events and businesses, designed and built by our developers.", tag: "" },
-        { icon: "smartphone", title: "Apps", text: "Web and mobile apps, from registration portals to custom tools for your team.", tag: "" },
-        { icon: "camera", title: "Photo, video & social content", text: "Shoots, edits, reels and social media content that get your brand or event noticed.", tag: "" },
+        { icon: "graduation-cap", title: "Final Year Projects", text: "We help students shape and build their final-year project around their academic requirements and timeline.", tag: "", href: "/freelance/final-year-projects" },
+        { icon: "laptop", title: "Landing Pages", text: "Beautiful, responsive and conversion-focused landing pages for startups, products, events and personal brands.", tag: "", href: "/freelance/landing-pages" },
+        { icon: "monitor-play", title: "Web Apps", text: "Interactive web applications, dashboards and custom digital solutions.", tag: "COMING SOON", href: "/freelance/web-apps" },
       ],
     },
   ],

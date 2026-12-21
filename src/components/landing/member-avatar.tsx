@@ -9,7 +9,7 @@ export function MemberAvatar({ member, size }: { member: Member; size: "lg" | "m
   return (
     <div
       className={cn(
-        "shrink-0 rounded-full bg-linear-to-br from-lavender via-fuchsia to-cyan p-0.5",
+        "shrink-0 rounded-full bg-linear-to-br from-royal via-rose to-gold p-0.5",
         size === "lg" ? "size-28" : "size-[4.5rem]",
       )}
     >

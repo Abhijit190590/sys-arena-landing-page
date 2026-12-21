@@ -1,21 +1,45 @@
-import { Gamepad2 } from "lucide-react";
+import Image from "next/image";
 import { Reveal } from "@/components/landing/reveal";
 import { RichTitle } from "@/components/landing/rich-title";
 import { SectionHeading } from "@/components/landing/section-heading";
 import type { Content } from "@/lib/content/schema";
 
-// TODO(photos): add real event photos per game (public/games/*.webp) and render them with next/image.
-// Game publishers' logos need permission, so the tiles use text only for now.
-const ACCENTS: Record<Content["games"]["items"][number]["accent"], { bg: string; text: string }> = {
-  violet: { bg: "from-violet/40", text: "text-lavender" },
-  cyan: { bg: "from-cyan/30", text: "text-cyan" },
-  fuchsia: { bg: "from-fuchsia/30", text: "text-fuchsia" },
-  indigo: { bg: "from-indigo/40", text: "text-lavender" },
+const COD_ART = {
+  src: "/games/cod-mobile.webp",
+  alt: "A competitor focused on a large screen in a dramatic esports arena",
+  position: "center 42%",
+};
+
+const GAME_ART: Record<string, { src: string; alt: string; position: string }> = {
+  "COD Mobile": COD_ART,
+  COD: COD_ART,
+  BGMI: {
+    src: "/games/bgmi.webp",
+    alt: "Hands gripping a game controller during a competitive match",
+    position: "center 58%",
+  },
+  "Free Fire": {
+    src: "/games/free-fire.webp",
+    alt: "A crowd gathered under cinematic lights at a live gaming event",
+    position: "center 50%",
+  },
+  Valorant: {
+    src: "/games/valorant.webp",
+    alt: "A team collaborating around computers in a competitive tech setting",
+    position: "center 44%",
+  },
+};
+
+const ACCENTS: Record<Content["games"]["items"][number]["accent"], { wash: string; text: string }> = {
+  violet: { wash: "from-violet/25", text: "text-lavender" },
+  cyan: { wash: "from-cyan/20", text: "text-cyan" },
+  fuchsia: { wash: "from-fuchsia/25", text: "text-fuchsia" },
+  indigo: { wash: "from-indigo/20", text: "text-lavender" },
 };
 
 export function Games({ games }: { games: Content["games"] }) {
   return (
-    <section aria-labelledby="games-title" className="px-4 py-20 sm:px-6 lg:px-8 sm:py-24">
+    <section id="games" aria-labelledby="games-title" className="px-4 py-14 sm:px-6 lg:px-8 sm:py-16">
       <div className="mx-auto max-w-site">
         <SectionHeading
           id="games-title"
@@ -23,41 +47,32 @@ export function Games({ games }: { games: Content["games"] }) {
           title={<RichTitle value={games.title} />}
           intro={games.intro}
         />
-        <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {games.items.map((g, i) => {
-            const accent = ACCENTS[g.accent];
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {games.items.map((game) => {
+            const art = GAME_ART[game.name];
+            const accent = ACCENTS[game.accent];
+            if (!art) throw new Error(`Missing game artwork for "${game.name}".`);
+
             return (
-              <li key={i}>
-                <Reveal className="h-full">
-                  <div className="spotlight tilt group relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-2xl border border-line bg-surface p-5 transition duration-300 hover:-translate-y-1 hover:border-lavender/40 hover:shadow-glow motion-reduce:hover:translate-y-0 sm:aspect-[4/3] lg:aspect-[3/4]">
-                    <div
-                      className={`absolute inset-0 bg-linear-to-br ${accent.bg} via-transparent to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-100`}
-                      aria-hidden="true"
+              <li key={game.name}>
+                <Reveal>
+                  <article className="spotlight tilt group relative mx-auto h-[360px] w-full max-w-[320px] overflow-hidden rounded-3xl border border-line bg-surface shadow-[0_18px_48px_rgb(0_0_0/0.28)] transition-[transform,border-color,box-shadow] duration-500 hover:-translate-y-1 hover:border-gold/45 hover:shadow-[0_24px_58px_rgb(0_0_0/0.4)] motion-reduce:transform-none motion-reduce:transition-none sm:h-[400px] lg:h-[430px]">
+                    <Image
+                      src={art.src}
+                      alt={art.alt}
+                      fill
+                      sizes="(min-width: 1280px) 25vw, (min-width: 640px) 45vw, 88vw"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none"
+                      style={{ objectPosition: art.position }}
                     />
-                    <span
-                      className="pointer-events-none absolute -bottom-6 -right-2 select-none font-heading text-8xl font-bold text-fg/[0.04]"
-                      aria-hidden="true"
-                    >
-                      {g.name}
-                    </span>
-                    <div className="relative flex items-center justify-between">
-                      {g.badge ? (
-                        <span className="rounded-md border border-line bg-page/60 px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-muted">
-                          {g.badge}
-                        </span>
-                      ) : (
-                        <span />
-                      )}
-                      <Gamepad2
-                        className={`size-6 ${accent.text} transition-transform group-hover:scale-110 motion-reduce:transition-none`}
-                        aria-hidden="true"
-                      />
+                    <div className={`absolute inset-0 bg-linear-to-br ${accent.wash} via-transparent to-transparent opacity-50 transition-opacity duration-500 group-hover:opacity-75`} aria-hidden="true" />
+                    <div className="absolute inset-0 bg-linear-to-t from-deep via-deep/35 to-deep/5 transition-colors duration-500 group-hover:from-deep/95" aria-hidden="true" />
+                    <div className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6">
+                      <span className="mb-3 block h-px w-10 bg-gold/80 transition-[width] duration-500 group-hover:w-16" aria-hidden="true" />
+                      <h3 className="font-heading text-2xl font-bold leading-tight text-fg sm:text-3xl">{game.name}</h3>
+                      <p className="mt-2 text-sm leading-6 text-muted">{game.full}</p>
                     </div>
-                    <div className="relative">
-                      <h3 className="text-2xl font-bold sm:text-3xl">{g.name}</h3>
-                      <p className="mt-1 text-sm text-muted">{g.full}</p>
-                    </div>
-                  </div>
+                  </article>
                 </Reveal>
               </li>
             );

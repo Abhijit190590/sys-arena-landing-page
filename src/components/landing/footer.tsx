@@ -4,7 +4,15 @@ import { SOCIAL_ICONS } from "@/components/landing/social-icons";
 import type { Content } from "@/lib/content/schema";
 import { socialLinks } from "@/lib/social";
 
-export function Footer({ footer, site }: { footer: Content["footer"]; site: Content["site"] }) {
+export function Footer({
+  footer,
+  site,
+  variant = "home",
+}: {
+  footer: Content["footer"];
+  site: Content["site"];
+  variant?: "home" | "events" | "subpage";
+}) {
   const contact = [
     { label: "WhatsApp SYS-Arena", href: site.whatsappHref, icon: MessageCircle, external: true },
   ];
@@ -12,9 +20,9 @@ export function Footer({ footer, site }: { footer: Content["footer"]; site: Cont
   const profiles = socialLinks(site);
 
   return (
-    <footer className="border-t border-line bg-deep">
+    <footer id="footer" className="royal-footer border-t border-gold/35 bg-espresso text-warm-white">
       {/* Three equal columns and a full-width bottom bar, aligned like event.sys-arena.co.in. */}
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 sm:px-6 sm:py-12 md:grid-cols-3 lg:px-8">
+      <div className="mx-auto grid max-w-site gap-10 px-4 py-10 sm:px-6 sm:py-12 md:grid-cols-3 lg:px-8">
         <div>
           <Logo />
           {footer.blurb ? <p className="mt-3 text-sm text-muted">{footer.blurb}</p> : null}
@@ -26,7 +34,10 @@ export function Footer({ footer, site }: { footer: Content["footer"]; site: Cont
               <ul className="mt-4 grid gap-2.5 text-sm">
                 {col.links.map((l, j) => (
                   <li key={j}>
-                    <a href={l.href} className="rounded text-muted hover:text-fg">
+                    <a
+                      href={variant !== "home" && l.href.startsWith("#") ? `/${l.href}` : l.href}
+                      className="rounded text-muted hover:text-fg"
+                    >
                       {l.label}
                     </a>
                   </li>
@@ -45,7 +56,7 @@ export function Footer({ footer, site }: { footer: Content["footer"]; site: Cont
                     href={href}
                     aria-label={label}
                     {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="grid size-11 place-items-center rounded-xl border border-line text-muted transition-colors hover:border-lavender/40 hover:text-fg"
+                    className="grid size-11 place-items-center rounded-xl bg-surface/60 text-muted transition-colors hover:bg-elevated hover:text-fg"
                   >
                     <Icon className="size-5" aria-hidden="true" />
                   </a>
@@ -67,7 +78,7 @@ export function Footer({ footer, site }: { footer: Content["footer"]; site: Cont
                         rel="noopener noreferrer"
                         aria-label={`SYS-Arena on ${name} (opens in a new tab)`}
                         title={name}
-                        className="grid size-11 place-items-center rounded-xl border border-line text-muted transition hover:-translate-y-0.5 hover:border-lavender/40 hover:text-lavender motion-reduce:hover:translate-y-0"
+                        className="grid size-11 place-items-center rounded-xl bg-surface/60 text-muted transition hover:-translate-y-0.5 hover:bg-elevated hover:text-lavender motion-reduce:hover:translate-y-0"
                       >
                         <Icon className="size-5" aria-hidden="true" />
                       </a>
@@ -80,7 +91,7 @@ export function Footer({ footer, site }: { footer: Content["footer"]; site: Cont
         </div>
       </div>
       <div className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 px-4 py-4 text-sm text-muted sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-site flex-wrap justify-between gap-3 px-4 py-4 text-sm text-muted sm:px-6 lg:px-8">
           <p>{footer.copyright}</p>
           <p>{footer.location}</p>
         </div>

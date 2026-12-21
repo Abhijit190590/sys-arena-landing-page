@@ -5,6 +5,14 @@ export type BlockRow = { key: string; data: unknown };
 type Sections = Content["layout"]["sections"];
 
 const SHREYA_NAMES = new Set(["Shreya Samantha", "Shreya Samanta"]);
+const UPDATED_PROFILE_ALIASES: Record<string, string[]> = {
+  "P. Sonali Patra": ["Sonali"],
+  "Shantanu Das": ["Santanu Das"],
+  "Priyanshu Rath": ["Priyanshu"],
+  "Kshitiz Kumar Chandel": ["Kshitiz Kumar", "Kshitiz"],
+  "Priya Mahapatra": ["Priya Mohapatra"],
+  "Divyakant Pradhan": ["Dibyakant Pradhan"],
+};
 
 // Keep this required Founder card visible when a valid but stale CMS row omits it.
 function ensureShreyaFounder(team: Content["team"]): Content["team"] {
@@ -118,6 +126,45 @@ function ensureDishaInstagramLink(team: Content["team"]): Content["team"] {
   };
 }
 
+function ensureUpdatedProfiles(team: Content["team"]): Content["team"] {
+  let members = team.members;
+  let changed = false;
+
+  for (const name of Object.keys(UPDATED_PROFILE_ALIASES)) {
+    const profile = DEFAULT_CONTENT.team.members.find((member) => member.name === name);
+    if (!profile) continue;
+
+    const names = new Set([name, ...UPDATED_PROFILE_ALIASES[name]]);
+    const existing = members.filter((member) => names.has(member.name));
+    const current = existing[0];
+    const updated = {
+      ...current,
+      ...profile,
+      photo: current?.photo || profile.photo,
+    };
+    const firstExistingIndex = current ? members.indexOf(current) : members.length;
+    const retainedBefore = members.slice(0, firstExistingIndex).filter((member) => !names.has(member.name));
+    const retainedAfter = members.slice(firstExistingIndex).filter((member) => !names.has(member.name));
+
+    if (
+      existing.length !== 1 ||
+      current?.name !== updated.name ||
+      current?.role !== updated.role ||
+      current?.group !== updated.group ||
+      current?.bio !== updated.bio ||
+      current?.link !== updated.link ||
+      current?.visible !== updated.visible ||
+      current?.photo !== updated.photo
+    ) {
+      changed = true;
+    }
+
+    members = [...retainedBefore, updated, ...retainedAfter];
+  }
+
+  return changed ? { ...team, members } : team;
+}
+
 /**
  * Sections the navigation maps to. A layout saved while one of them was hidden (or a stale
  * database row from before a section was added) must never make the navbar point at nothing,
@@ -189,6 +236,7 @@ export function mergeContent(rows: BlockRow[]): { content: Content; fallbacks: B
   merged.team = ensureRole(merged.team, "Subhaprakash Das");
   merged.team = ensureRole(merged.team, "Shantanu Das");
   merged.team = ensureDishaInstagramLink(merged.team);
+  merged.team = ensureUpdatedProfiles(merged.team);
   merged.layout = { sections: placeNewSections(merged.layout.sections) };
   return { content: merged, fallbacks, invalid };
 }

@@ -27,6 +27,7 @@ const TECH_LINKEDIN_PROFILES: Record<string, string> = {
   "Nikita Maharana": "https://www.linkedin.com/in/nikita-maharana-750580361/",
   "Subham Choudhury": "https://www.linkedin.com/in/subham-choudhury-31451738b",
   "Pratikhya Sahoo": "https://www.linkedin.com/in/pratikhya-9982b0321",
+  "Divyakant Pradhan": "https://www.linkedin.com/in/dibyakant-pradhan-27b625457",
 };
 
 function NameAndLink({
@@ -86,7 +87,7 @@ function FounderCard({ member, groupBlurb }: { member: Member; groupBlurb: strin
 
   return (
     <article
-      className="group relative h-[500px] rounded-3xl [perspective:1200px] shadow-[0_0_18px_rgb(240_245_241/0.06),0_10px_28px_rgb(155_217_204/0.08)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:translate-x-1 hover:shadow-[0_0_22px_rgb(240_245_241/0.1),0_12px_34px_rgb(155_217_204/0.14)] motion-reduce:transform-none motion-reduce:transition-none"
+      className="group relative h-[390px] rounded-3xl [perspective:1200px] shadow-[0_0_18px_rgb(240_245_241/0.06),0_10px_28px_rgb(155_217_204/0.08)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:translate-x-1 hover:shadow-[0_0_22px_rgb(240_245_241/0.1),0_12px_34px_rgb(155_217_204/0.14)] motion-reduce:transform-none motion-reduce:transition-none sm:h-[500px]"
     >
       <div
         className="relative h-full w-full rounded-3xl transition-transform duration-500 [transform-style:preserve-3d] motion-reduce:transition-none"
@@ -121,9 +122,9 @@ function FounderCard({ member, groupBlurb }: { member: Member; groupBlurb: strin
             )}
             <span className="pointer-events-none absolute inset-0 bg-linear-to-t from-deep/40 via-transparent to-transparent" aria-hidden="true" />
           </span>
-          <span className="flex min-h-0 flex-1 flex-col items-center p-5 pb-7 text-center sm:p-6 sm:pb-8">
-            <span className="max-w-full break-words font-heading text-xl font-semibold sm:text-2xl">{member.name}</span>
-            {member.role ? <span className="mt-1 text-center font-medium text-lavender">{member.role}</span> : null}
+          <span className="flex min-h-0 flex-1 flex-col items-center p-3 pb-4 text-center sm:p-6 sm:pb-8">
+            <span className="max-w-full break-words font-heading text-lg font-semibold sm:text-2xl">{member.name}</span>
+            {member.role ? <span className="mt-1 text-center text-sm font-medium text-lavender sm:text-base">{member.role}</span> : null}
             {isAbhijitFounder ? (
               <span className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">SYS-ARENA</span>
             ) : null}
@@ -134,7 +135,7 @@ function FounderCard({ member, groupBlurb }: { member: Member; groupBlurb: strin
         </button>
         <div
           aria-hidden={!flipped}
-          className={`absolute inset-0 flex flex-col overflow-hidden rounded-3xl glass-surface p-5 sm:p-6 [backface-visibility:hidden] [transform:rotateY(180deg)] ${
+          className={`absolute inset-0 flex flex-col overflow-hidden rounded-3xl glass-surface p-3 sm:p-6 [backface-visibility:hidden] [transform:rotateY(180deg)] ${
             flipped ? "" : "pointer-events-none"
           }`}
         >
@@ -151,7 +152,7 @@ function FounderCard({ member, groupBlurb }: { member: Member; groupBlurb: strin
             {isAbhijitFounder ? (
               <span
                 data-founder-note
-                className="mt-3 min-h-0 flex-1 overflow-hidden text-xs leading-[18px] text-muted"
+                className="mt-3 min-h-0 flex-1 overflow-hidden text-[11px] leading-[16px] text-muted sm:text-xs sm:leading-[18px]"
               >
                 <span className="mb-1 block font-heading text-base font-semibold leading-tight text-fg">
                   {founderNote[0]}
@@ -165,7 +166,7 @@ function FounderCard({ member, groupBlurb }: { member: Member; groupBlurb: strin
                 </span>
               </span>
             ) : isAbhishekFounder ? (
-              <span className="mt-3 min-h-0 flex-1 overflow-hidden text-[11px] leading-[15px] text-muted">
+              <span className="mt-3 min-h-0 flex-1 overflow-hidden text-[10px] leading-[14px] text-muted sm:text-[11px] sm:leading-[15px]">
                 {abhishekNote.map((paragraph, index) => (
                   <span key={index} className="mb-2 block last:mb-0">
                     {paragraph}
@@ -383,6 +384,87 @@ function AmbassadorCard({ member }: { member: Member }) {
   );
 }
 
+function CrewProfileFlipCard({ member }: { member: Member }) {
+  const [flipped, setFlipped] = useState(false);
+  const [focusTarget, setFocusTarget] = useState<"front" | "back" | null>(null);
+  const frontButtonRef = useRef<HTMLButtonElement>(null);
+  const backButtonRef = useRef<HTMLButtonElement>(null);
+  const handle = member.link ? instagramHandle(member.link) : null;
+
+  useEffect(() => {
+    if (!focusTarget) return;
+    (focusTarget === "back" ? backButtonRef.current : frontButtonRef.current)?.focus();
+    setFocusTarget(null);
+  }, [focusTarget]);
+
+  const handleFlip = (next: boolean, keyboardActivation: boolean) => {
+    setFlipped(next);
+    if (keyboardActivation) setFocusTarget(next ? "back" : "front");
+  };
+
+  return (
+    <article className="relative h-[112px] w-full [perspective:1200px]">
+      <div
+        className="relative h-full w-full rounded-2xl transition-transform duration-500 [transform-style:preserve-3d] motion-reduce:transition-none"
+        style={{ transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)" }}
+      >
+        <button
+          ref={frontButtonRef}
+          type="button"
+          onClick={(event) => handleFlip(true, event.detail === 0 || window.matchMedia("(pointer: coarse)").matches)}
+          aria-label={`View details for ${member.name}`}
+          aria-hidden={flipped}
+          tabIndex={flipped ? -1 : 0}
+          className="absolute inset-0 flex w-full items-center gap-4 overflow-hidden rounded-2xl border border-line glass-surface p-4 text-left shadow-[8px_10px_22px_rgb(0_0_0/0.18)] [backface-visibility:hidden]"
+        >
+          <MemberAvatar member={member} size="md" />
+          <span className="min-w-0">
+            <span className="block break-words font-heading text-lg font-semibold leading-tight">{member.name}</span>
+            {member.role ? <span className="mt-0.5 block break-words text-sm text-muted">{member.role}</span> : null}
+            <span className="mt-1 block font-mono text-[9px] uppercase tracking-wider text-lavender">Click to view profile</span>
+          </span>
+        </button>
+        <div
+          aria-hidden={!flipped}
+          className={`absolute inset-0 flex flex-col overflow-hidden rounded-2xl border border-lavender/40 glass-surface p-2.5 shadow-[12px_16px_28px_rgb(0_0_0/0.24)] [backface-visibility:hidden] [transform:rotateY(180deg)] ${
+            flipped ? "" : "pointer-events-none"
+          }`}
+        >
+          <button
+            ref={backButtonRef}
+            type="button"
+            onClick={(event) => handleFlip(false, event.detail === 0 || window.matchMedia("(pointer: coarse)").matches)}
+            aria-label={`Show front of ${member.name}'s profile card`}
+            tabIndex={flipped ? 0 : -1}
+            className="min-h-0 flex-1 text-left"
+          >
+            <span className="block break-words font-heading text-sm font-semibold leading-tight">{member.name}</span>
+            {member.role ? <span className="mt-0.5 block text-[10px] font-semibold leading-3 text-lavender">{member.role}</span> : null}
+            {member.bio ? <span className="mt-1 block text-[9px] leading-[11px] text-muted">{member.bio}</span> : null}
+          </button>
+          <span className="flex items-center justify-between gap-2 pt-1">
+            <span className="font-mono text-[8px] uppercase tracking-wider text-lavender">Tap to return</span>
+            {member.link && handle ? (
+              <a
+                href={member.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${member.name} on Instagram (${handle}) (opens in a new tab)`}
+                tabIndex={flipped ? 0 : -1}
+                onClick={(event) => event.stopPropagation()}
+                className="inline-flex min-w-0 items-center gap-1 rounded bg-elevated/70 px-1.5 py-0.5 font-mono text-[9px] leading-3 text-lavender transition-colors hover:bg-elevated hover:text-fg"
+              >
+                <InstagramIcon className="size-3 shrink-0" aria-hidden="true" />
+                <span className="truncate">{handle}</span>
+              </a>
+            ) : null}
+          </span>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 
 export function Team({ team }: { team: Content["team"] }) {
   const [flippedTechMember, setFlippedTechMember] = useState<string | null>(null);
@@ -424,7 +506,7 @@ export function Team({ team }: { team: Content["team"] }) {
               </div>
               <ul className="grid justify-items-center gap-5 sm:grid-cols-2 xl:grid-cols-4">
                 {people.map((m, i) => (
-                  <li key={i} className="w-full max-w-[320px] xl:max-w-[300px]">
+                  <li key={i} className="w-full max-w-[260px] sm:max-w-[320px] xl:max-w-[300px]">
                     <Reveal className="h-full">
                       <FounderCard member={m} groupBlurb={group.blurb} />
                     </Reveal>
@@ -468,6 +550,8 @@ export function Team({ team }: { team: Content["team"] }) {
                             onFlip={() => setFlippedTechMember((current) => current === m.name ? null : m.name)}
                             onActivate={() => setFlippedTechMember((current) => current === m.name ? current : null)}
                           />
+                        ) : ["P. Sonali Patra", "Shantanu Das", "Priyanshu Rath", "Kshitiz Kumar Chandel", "Priya Mahapatra"].includes(m.name) ? (
+                          <CrewProfileFlipCard member={m} />
                         ) : group.name === "Brand Ambassadors" ? (
                           <AmbassadorCard member={m} />
                         ) : (

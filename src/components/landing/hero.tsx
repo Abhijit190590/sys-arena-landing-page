@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { ContentIcon } from "@/components/landing/content-icon";
 import { RichTitle } from "@/components/landing/rich-title";
 import { buttonVariants } from "@/components/ui/button";
@@ -118,7 +119,7 @@ export function Hero({ hero }: { hero: Content["hero"] }) {
               data-hero-reveal
               className="mt-5 flex w-full flex-col gap-3 sm:w-auto sm:flex-row"
             >
-              <a
+              <Link
                 href={hero.primary.href}
                 className={cn(
                   buttonVariants(),
@@ -126,8 +127,8 @@ export function Hero({ hero }: { hero: Content["hero"] }) {
                 )}
               >
                 {hero.primary.label}
-              </a>
-              <a
+              </Link>
+              <Link
                 href={hero.secondary.href}
                 className={cn(
                   buttonVariants({ variant: "outline" }),
@@ -136,7 +137,7 @@ export function Hero({ hero }: { hero: Content["hero"] }) {
               >
                 {hero.secondary.label}
                 <ArrowRight className="size-4" aria-hidden="true" />
-              </a>
+              </Link>
             </div>
             <ul
               data-hero-reveal

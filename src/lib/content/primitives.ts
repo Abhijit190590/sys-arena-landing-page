@@ -8,7 +8,7 @@ export const href = z
   .string()
   .trim()
   .max(500)
-  .refine((v) => /^(#[\w-]*|\/(?!\/)[\w/-]*|https:\/\/[^\s]+|tel:\+?[\d]+|mailto:[^\s@]+@[^\s@]+)$/.test(v), {
+  .refine((v) => /^(#[\w-]*|\/(?!\/)[\w/-]*(?:#[\w-]+)?|https:\/\/[^\s]+|tel:\+?[\d]+|mailto:[^\s@]+@[^\s@]+)$/.test(v), {
     message: "Use #section, /internal-page, https://…, tel:+91… or mailto:…",
   });
 

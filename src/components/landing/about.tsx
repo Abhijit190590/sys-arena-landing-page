@@ -5,20 +5,9 @@ import { CountUp } from "@/components/landing/count-up";
 import { Reveal } from "@/components/landing/reveal";
 import { RichTitle } from "@/components/landing/rich-title";
 import { SectionLabel } from "@/components/landing/section-heading";
-import { ServicesGallery } from "@/components/landing/services-gallery";
 import { buttonVariants } from "@/components/ui/button";
 import type { Content } from "@/lib/content/schema";
 import { cn } from "@/lib/utils";
-
-const OFFER_TITLES = [
-  "Esports Tournaments",
-  "Online Gaming",
-  "Hackathons",
-  "Technology Fests",
-  "Workshops",
-  "Seminars & Webinars",
-  "Online & On-Ground",
-];
 
 export function About({
   about,
@@ -30,11 +19,6 @@ export function About({
   const vision = intro.points.find((point) => point.title === "Our Vision");
   const purpose = intro.points.find((point) => point.title === "Our Purpose");
   const community = intro.points.find((point) => point.title === "Community & Collaboration");
-  const offerings = OFFER_TITLES.flatMap((title) => {
-    const point = intro.points.find((item) => item.title === title);
-    return point ? [point] : [];
-  });
-
   return (
     <section id="about" aria-labelledby="about-title" className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-site">
@@ -111,10 +95,6 @@ export function About({
               ))}
             </div>
           </div>
-        </div>
-
-        <div className="mt-10">
-          <ServicesGallery offerings={offerings} />
         </div>
 
         <Reveal className="mt-8 flex flex-col items-start justify-between gap-5 rounded-3xl border border-lavender/20 bg-linear-to-r from-violet/15 via-surface to-cyan/10 p-6 sm:flex-row sm:items-center sm:p-8">

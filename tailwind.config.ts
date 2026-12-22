@@ -17,9 +17,9 @@ const config: Config = {
         ].map((n) => [n, token(n)]),
       ),
       fontFamily: {
-        heading: ["var(--font-playfair-display)", "Georgia", "serif"],
-        sans: ["var(--font-manrope)", "system-ui", "sans-serif"],
-        mono: ["var(--font-jetbrains-mono)", "ui-monospace", "monospace"],
+        heading: ["var(--font-inter)", "Arial", "sans-serif"],
+        sans: ["var(--font-inter)", "Arial", "sans-serif"],
+        mono: ["var(--font-inter)", "Arial", "sans-serif"],
       },
       boxShadow: {
         glow: "0 14px 36px -16px color-mix(in srgb, var(--c-violet) 32%, transparent)",

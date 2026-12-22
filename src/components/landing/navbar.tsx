@@ -1,6 +1,7 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/landing/logo";
 import { buttonVariants } from "@/components/ui/button";
@@ -25,12 +26,21 @@ const EVENTS_NAV_LINKS = [
   { label: "Contact Us", href: "/#contact" },
 ] as const;
 
+const ROUTE_ACTIVE_HREFS: Readonly<Record<string, string>> = {
+  "/freelance/final-year-projects": "/#services",
+  "/freelance/landing-pages": "/#services",
+  "/freelance/web-apps": "/#services",
+};
+
 export function Navbar({ nav, variant = "home" }: { nav: Content["nav"]; variant?: "home" | "events" | "subpage" }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const progressRef = useRef<HTMLDivElement>(null);
   const links = variant === "home" ? NAV_LINKS : EVENTS_NAV_LINKS;
+  const pathname = usePathname();
+  const activeHref =
+    variant === "subpage" ? ROUTE_ACTIVE_HREFS[pathname] ?? null : active;
 
   useEffect(() => {
     let frame = 0;
@@ -122,10 +132,10 @@ export function Navbar({ nav, variant = "home" }: { nav: Content["nav"]; variant
             <li key={`${l.href}-${l.label}`}>
               <a
                 href={l.href}
-                aria-current={variant === "home" && active === l.href ? "true" : undefined}
+                aria-current={activeHref === l.href ? "true" : undefined}
                 className={cn(
                   "relative rounded py-1 text-sm font-medium transition-colors hover:text-lavender",
-                  variant === "home" && active === l.href
+                  activeHref === l.href
                     ? "text-fg after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-gold"
                     : "text-muted",
                 )}
@@ -172,10 +182,12 @@ export function Navbar({ nav, variant = "home" }: { nav: Content["nav"]; variant
                 <a
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  aria-current={variant === "home" && active === l.href ? "true" : undefined}
+                  aria-current={activeHref === l.href ? "true" : undefined}
                   className={cn(
-                    "block border-b border-line py-3.5 text-base font-medium",
-                    variant === "home" && active === l.href ? "text-fg" : "text-muted",
+                    "relative block border-b border-line py-3.5 text-base font-medium",
+                    activeHref === l.href
+                      ? "text-fg after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-gold"
+                      : "text-muted",
                   )}
                 >
                   {l.label}

@@ -28,7 +28,14 @@ export const team: Content["team"] = {
       ...m("Abhijit Dehury", "Founder & CEO", "Founders"),
       bio: ABHIJIT_FOUNDER_NOTE,
     },
-    m("Abhijit Sahoo", "Co-founder & COO", "Founders"),
+    {
+      ...m("Abhijit Sahoo", "Co-founder & COO", "Founders"),
+      bio: [
+        "Hi, I'm Abhijit Sahoo, Co-founder & COO of SYS-Arena",
+        "My job is to keep the arena running. I help build the platform with the founding team, plan how we work every day, and lead our Media and Editor teams, so every reel, poster and event looks as sharp as the games we host.",
+        "I'm here because I believe every gamer in India deserves a fair stage. Let's build it together.",
+      ].join("\n\n"),
+    },
     { ...m("Abhishek Das", "Co-founder & CFO", "Founders"), bio: ABHISHEK_CFO_NOTE },
     {
       ...m("Shreya Samantha", "HR (Human Resources)", "Founders"),

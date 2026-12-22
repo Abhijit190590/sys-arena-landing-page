@@ -141,7 +141,6 @@ export function ServicesGallery({ offerings }: { offerings: Offering[] }) {
                       fill
                       sizes="(min-width: 1280px) 360px, (min-width: 768px) 32vw, 82vw"
                       className={styles.image}
-                      priority={index < 2}
                     />
                     <div className={styles.overlay} />
                     <div className={styles.cardContent}>

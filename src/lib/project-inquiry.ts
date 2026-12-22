@@ -2,7 +2,6 @@ import { z } from "zod";
 
 export const PROJECT_TYPES = [
   "Website Development",
-  "Web Application",
   "UI/UX Design",
   "Custom Solution",
   "Media & Creative Services",

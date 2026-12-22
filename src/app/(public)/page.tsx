@@ -11,6 +11,7 @@ import { Games } from "@/components/landing/games";
 import { Hero } from "@/components/landing/hero";
 import { Marquee } from "@/components/landing/marquee";
 import { Navbar } from "@/components/landing/navbar";
+import { Offers } from "@/components/landing/offers";
 import { SmokeCursor } from "@/components/landing/smoke-cursor";
 import { ScrollUrlSync } from "@/components/landing/scroll-url-sync";
 import { Partners } from "@/components/landing/partners";
@@ -29,12 +30,13 @@ export const revalidate = 300;
 
 const SECTIONS: Record<Content["layout"]["sections"][number]["id"], (c: Content) => ReactNode> = {
   hero: (c) => <Hero hero={c.hero} />,
-  intro: (c) => <Intro intro={c.intro} />,
   marquee: (c) => <Marquee marquee={c.marquee} />,
-  services: (c) => <Services services={c.services} />,
-  // Keep the legacy CMS layout slot, but the animated marquee now serves existing #events links.
-  events: () => null,
+  intro: (c) => <Intro intro={c.intro} />,
   games: (c) => <Games games={c.games} />,
+  offers: (c) => <Offers intro={c.intro} />,
+  services: (c) => <Services services={c.services} />,
+  // The events layout slot remains available to CMS, while the marquee now has its own anchor.
+  events: () => null,
   why: (c) => <WhyUs why={c.why} />,
   partners: (c) => <Partners partners={c.partners} />,
   about: (c) => <About about={c.about} intro={c.intro} />,

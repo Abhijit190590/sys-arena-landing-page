@@ -14,7 +14,8 @@ const MESSAGES = [
   "Almost time to make your move!",
 ];
 
-const MIN_VISIBLE_MS = 1500;
+const MIN_VISIBLE_MS = 350;
+const PRELOADER_SEEN_KEY = "sys-arena-preloader-seen";
 
 type LoaderPhase = "loading" | "exiting" | "hidden";
 
@@ -24,6 +25,15 @@ export function Preloader() {
   const [messageIndex, setMessageIndex] = useState(0);
 
   useEffect(() => {
+    try {
+      if (window.sessionStorage.getItem(PRELOADER_SEEN_KEY)) {
+        setPhase("hidden");
+        return;
+      }
+    } catch (error) {
+      console.warn("[preloader] Could not read session state.", error);
+    }
+
     const root = document.documentElement;
     const body = document.body;
     const previousRootOverflow = root.style.overflow;
@@ -61,6 +71,11 @@ export function Preloader() {
       window.clearInterval(messageTimer);
       setProgress(100);
       setPhase("exiting");
+      try {
+        window.sessionStorage.setItem(PRELOADER_SEEN_KEY, "1");
+      } catch (error) {
+        console.warn("[preloader] Could not save session state.", error);
+      }
 
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       exitTimer = window.setTimeout(

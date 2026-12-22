@@ -32,7 +32,7 @@ function ensureNavigationTargets(nav: Content["nav"]): Content["nav"] {
   return {
     ...nav,
     links,
-    cta: { label: "Events", href: "/events" },
+    cta: { label: "Events", href: "https://event.sys-arena.co.in/home" },
   };
 }
 
@@ -40,8 +40,8 @@ function ensureHeroTargets(hero: Content["hero"]): Content["hero"] {
   return {
     ...hero,
     intro: "Where Technology Meets Competitive Gaming. Tech fests, esports, hackathons, workshops, seminars, webinars and daily online games from Odisha, open to everyone.",
-    primary: { ...hero.primary, label: "Discover Events", href: "#events" },
-    secondary: { ...hero.secondary, label: "Explore Esports", href: "#games" },
+    primary: { ...hero.primary, label: "Discover Events", href: "https://events.sys-arena.co.in/events" },
+    secondary: { ...hero.secondary, label: "Explore Esports", href: "/events#event-categories" },
     facts: [
       { icon: "gamepad", text: "Daily Games: 6–10 PM IST" },
       { icon: "wifi", text: "Online & On-Ground" },
@@ -51,6 +51,7 @@ function ensureHeroTargets(hero: Content["hero"]): Content["hero"] {
 
 const SHREYA_NAMES = new Set(["Shreya Samantha", "Shreya Samanta"]);
 const UPDATED_PROFILE_ALIASES: Record<string, string[]> = {
+  "Abhijit Sahoo": [],
   "P. Sonali Patra": ["Sonali"],
   "Shantanu Das": ["Santanu Das"],
   "Priyanshu Rath": ["Priyanshu"],
@@ -217,7 +218,7 @@ function ensureUpdatedProfiles(team: Content["team"]): Content["team"] {
  * so these are always rendered; optional blocks stay fully CMS-controlled.
  */
 export const ALWAYS_VISIBLE_SECTIONS = [
-  "hero", "about", "services", "events", "why", "team", "contact",
+  "hero", "marquee", "about", "games", "offers", "services", "events", "why", "team", "contact",
 ] as const;
 
 export function sectionIsVisible(section: Sections[number]): boolean {

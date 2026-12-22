@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/landing/footer";
 import { Navbar } from "@/components/landing/navbar";
+import { UpcomingEvents } from "@/components/landing/upcoming-events";
 import { getContent } from "@/lib/content/load";
 import { EventsExperience } from "./events-experience";
 import styles from "./events.module.css";
@@ -21,6 +22,7 @@ export default async function EventsPage() {
       <Navbar nav={content.nav} variant="events" />
       <main>
         <EventsExperience copy={content.events} services={content.services} />
+        <UpcomingEvents events={content.events} />
       </main>
       <Footer footer={content.footer} site={content.site} variant="events" />
     </div>

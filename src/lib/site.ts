@@ -8,5 +8,6 @@ export const SITE = {
   /** Built-in values, for places that can't wait for the database (manifest, error messages). */
   description: DEFAULT_CONTENT.site.description,
   eventsUrl: DEFAULT_CONTENT.site.eventsUrl,
+  reviewUrl: DEFAULT_CONTENT.site.reviewUrl,
   phoneDisplay: DEFAULT_CONTENT.site.phoneDisplay,
 };

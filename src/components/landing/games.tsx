@@ -1,8 +1,12 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/landing/reveal";
 import { RichTitle } from "@/components/landing/rich-title";
 import { SectionHeading } from "@/components/landing/section-heading";
 import type { Content } from "@/lib/content/schema";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 const COD_ART = {
   src: "/games/cod-mobile.webp",
@@ -47,6 +51,18 @@ export function Games({ games }: { games: Content["games"] }) {
           title={<RichTitle value={games.title} />}
           intro={games.intro}
         />
+        <div className="mb-5 flex justify-end">
+          <Link
+            href="https://event.sys-arena.co.in/events"
+            className="group inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm font-semibold text-cyan transition-colors hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+          >
+            Explore Events
+            <ArrowRight
+              className="size-4 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transform-none"
+              aria-hidden="true"
+            />
+          </Link>
+        </div>
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {games.items.map((game) => {
             const art = GAME_ART[game.name];
@@ -78,6 +94,18 @@ export function Games({ games }: { games: Content["games"] }) {
             );
           })}
         </ul>
+        <div className="mt-8 flex justify-center">
+          <Link
+            href="https://event.sys-arena.co.in/events"
+            className={cn(
+              buttonVariants({ variant: "outline" }),
+              "min-h-12 px-6 text-base hover:-translate-y-0.5 hover:border-gold/55 hover:bg-gold/10",
+            )}
+          >
+            See Upcoming Events
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </section>
   );

@@ -227,7 +227,7 @@
 .eventCount,
 .visualCode,
 .artCaption {
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: var(--font-inter), Arial, sans-serif;
   font-size: 10px;
   letter-spacing: 0.12em;
 }
@@ -239,7 +239,7 @@
 .heroTitle {
   max-width: 780px;
   margin: 27px 0 0;
-  font-family: var(--font-playfair-display), Georgia, serif;
+  font-family: var(--font-inter), Arial, sans-serif;
   font-size: clamp(3.1rem, 7.1vw, 6.7rem);
   font-weight: 700;
   letter-spacing: -0.075em;
@@ -313,7 +313,7 @@
   gap: 9px;
   margin-top: 53px;
   color: #adbec1;
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: var(--font-inter), Arial, sans-serif;
   font-size: 10px;
   letter-spacing: 0.12em;
   text-decoration: none;
@@ -469,7 +469,7 @@
 
 .categoryCard h2 {
   margin: 17px 0 0;
-  font-family: var(--font-playfair-display), Georgia, serif;
+  font-family: var(--font-inter), Arial, sans-serif;
   font-size: 17px;
   font-weight: 600;
 }
@@ -505,7 +505,7 @@
 
 .eventsHeading h2 {
   margin: 12px 0 0;
-  font-family: var(--font-playfair-display), Georgia, serif;
+  font-family: var(--font-inter), Arial, sans-serif;
   font-size: clamp(2rem, 4vw, 3.25rem);
   font-weight: 650;
   letter-spacing: -0.05em;
@@ -712,7 +712,7 @@
 
 .gameLabel {
   color: var(--ice);
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: var(--font-inter), Arial, sans-serif;
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.13em;
@@ -730,7 +730,7 @@
 
 .eventCard h3 {
   margin: 16px 0 0;
-  font-family: var(--font-playfair-display), Georgia, serif;
+  font-family: var(--font-inter), Arial, sans-serif;
   font-size: 19px;
   font-weight: 600;
   letter-spacing: -0.02em;

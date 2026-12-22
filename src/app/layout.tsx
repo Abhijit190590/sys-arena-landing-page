@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Manrope, Playfair_Display } from "next/font/google";
+import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
 import { CookieConsent } from "@/components/landing/cookie-consent";
 import { Preloader } from "@/components/landing/preloader";
+import { ReviewPopup } from "@/components/landing/review-popup";
+import { getContent } from "@/lib/content/load";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
-const playfairDisplay = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair-display", display: "swap" });
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
-const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono", display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 const title = "SYS-Arena | Tech, Gaming & Events in Odisha";
 
@@ -39,13 +39,16 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const content = await getContent();
+
   return (
-    <html lang="en-IN" className={`${playfairDisplay.variable} ${manrope.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en-IN" className={inter.variable}>
       <body>
         <Preloader />
         {children}
         <CookieConsent />
+        <ReviewPopup reviewUrl={content.site.reviewUrl} />
       </body>
     </html>
   );

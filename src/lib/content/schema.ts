@@ -5,7 +5,7 @@ const heading = { label: text(60), title: text(120), intro: text(400) };
 const card = z.object({ title: text(80), text: text(300) });
 
 export const SECTION_IDS = [
-  "hero", "about", "intro", "services", "events", "games", "marquee", "why", "partners", "team", "faq", "cta", "contact",
+  "hero", "marquee", "about", "intro", "games", "offers", "services", "events", "why", "partners", "team", "faq", "cta", "contact",
 ] as const;
 
 // Social profiles: empty hides the icon. Defaults keep older saved rows (without these fields) valid.
@@ -27,6 +27,7 @@ export const schemas = {
     linkedinUrl: social,
     eventsUrl: href,
     myRegistrationsUrl: href,
+    reviewUrl: optionalHref.default(""),
   }),
   layout: z.object({
     sections: z.array(z.object({ id: z.enum(SECTION_IDS), visible: z.boolean() })).max(20),

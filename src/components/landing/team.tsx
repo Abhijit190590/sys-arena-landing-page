@@ -57,6 +57,7 @@ function NameAndLink({
 
 function FounderCard({ member, groupBlurb }: { member: Member; groupBlurb: string }) {
   const isAbhijitFounder = member.name === "Abhijit Dehury" && member.role === "Founder & CEO";
+  const isAbhijitSahoo = member.name === "Abhijit Sahoo";
   const isAbhishekFounder = member.name === "Abhishek Das";
   const [flipped, setFlipped] = useState(false);
   const [focusTarget, setFocusTarget] = useState<"front" | "back" | null>(null);
@@ -67,6 +68,7 @@ function FounderCard({ member, groupBlurb }: { member: Member; groupBlurb: strin
   const founderNote = isAbhijitFounder
     ? (member.bio || ABHIJIT_FOUNDER_NOTE).split("\n\n")
     : [];
+  const abhijitSahooNote = isAbhijitSahoo ? (member.bio ?? "").split("\n\n") : [];
   const abhishekNote = isAbhishekFounder
     ? (member.bio || ABHISHEK_CFO_NOTE).split("\n\n")
     : [];
@@ -164,6 +166,14 @@ function FounderCard({ member, groupBlurb }: { member: Member; groupBlurb: strin
                 <span className="mt-1 block font-mono text-[10px] tracking-wider text-lavender">
                   {founderNoteSignature}
                 </span>
+              </span>
+            ) : isAbhijitSahoo ? (
+              <span className="mt-3 min-h-0 flex-1 overflow-hidden text-[10px] leading-[14px] text-muted sm:text-[11px] sm:leading-[15px]">
+                {abhijitSahooNote.map((paragraph, index) => (
+                  <span key={index} className="mb-2 block last:mb-0">
+                    {paragraph}
+                  </span>
+                ))}
               </span>
             ) : isAbhishekFounder ? (
               <span className="mt-3 min-h-0 flex-1 overflow-hidden text-[10px] leading-[14px] text-muted sm:text-[11px] sm:leading-[15px]">

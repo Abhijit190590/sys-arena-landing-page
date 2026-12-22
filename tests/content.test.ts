@@ -40,15 +40,15 @@ describe("built-in content", () => {
     ]);
     expect(DEFAULT_CONTENT.nav.cta).toEqual({
       label: "Events",
-      href: "/events",
+      href: "https://event.sys-arena.co.in/home",
     });
     expect(DEFAULT_CONTENT.hero.primary).toEqual({
       label: "Discover Events",
-      href: "#events",
+      href: "https://events.sys-arena.co.in/events",
     });
     expect(DEFAULT_CONTENT.hero.secondary).toEqual({
       label: "Explore Esports",
-      href: "#games",
+      href: "/events#event-categories",
     });
     expect(DEFAULT_CONTENT.hero.intro).toBe(
       "Where Technology Meets Competitive Gaming. Tech fests, esports, hackathons, workshops, seminars, webinars and daily online games from Odisha, open to everyone.",
@@ -59,26 +59,29 @@ describe("built-in content", () => {
     ]);
   });
 
-  it("places the marquee after games and keeps a single About section", () => {
+  it("places the marquee directly after hero and keeps a single About section", () => {
     const sectionIds = DEFAULT_CONTENT.layout.sections.map((section) => section.id);
-    expect(sectionIds.slice(0, 3)).toEqual(["hero", "about", "intro"]);
-    expect(sectionIds.indexOf("marquee")).toBe(sectionIds.indexOf("games") + 1);
+    expect(sectionIds.slice(0, 3)).toEqual(["hero", "marquee", "about"]);
+    expect(sectionIds.indexOf("offers")).toBe(sectionIds.indexOf("games") + 1);
     expect(sectionIds.filter((id) => id === "about")).toHaveLength(1);
     expect(DEFAULT_CONTENT.layout.sections.find((section) => section.id === "intro")?.visible).toBe(false);
     expect(DEFAULT_CONTENT.layout.sections.find((section) => section.id === "why")?.visible).toBe(true);
   });
 
-  it("scrolls Home → About Us → Services → Events → Why Choose Us → Team in order", () => {
+  it("scrolls Home → Marquee → About → Games → Offers → Services → Events in order", () => {
     const sections = DEFAULT_CONTENT.layout.sections.filter((section) => section.visible);
     const ids = sections.map((section) => section.id);
     const at = (id: (typeof ids)[number]) => ids.indexOf(id);
-    expect(at("about")).toBe(at("hero") + 1);
-    expect(at("services")).toBe(at("about") + 1);
+    expect(at("marquee")).toBe(at("hero") + 1);
+    expect(at("about")).toBe(at("marquee") + 1);
+    expect(at("games")).toBeGreaterThan(at("about"));
+    expect(at("offers")).toBe(at("games") + 1);
+    expect(at("services")).toBe(at("offers") + 1);
     expect(at("events")).toBe(at("services") + 1);
     expect(at("why")).toBeGreaterThan(at("events"));
     expect(at("team")).toBeGreaterThan(at("why"));
     expect(at("contact")).toBe(ids.length - 1);
-    for (const id of ["hero", "about", "services", "events", "why", "team", "contact"]) {
+    for (const id of ["hero", "marquee", "about", "games", "offers", "services", "events", "why", "team", "contact"]) {
       expect(sections.find((section) => section.id === id)?.visible).toBe(true);
     }
     expect(new Set(ids).size).toBe(ids.length);
@@ -124,6 +127,9 @@ describe("built-in content", () => {
     expect(JSON.stringify(digitalGroup)).not.toMatch(/Photo, video|social content|UI\/UX & Website Redesign/i);
     expect(DEFAULT_CONTENT.games.items.map(({ name }) => name)).toEqual(["COD Mobile", "BGMI", "Free Fire", "Valorant"]);
     expect(DEFAULT_CONTENT.games.items.every(({ badge }) => badge === "")).toBe(true);
+    expect(DEFAULT_CONTENT.team.members.find(({ name }) => name === "Abhijit Sahoo")?.bio).toBe(
+      "Hi, I'm Abhijit Sahoo, Co-founder & COO of SYS-Arena\n\nMy job is to keep the arena running. I help build the platform with the founding team, plan how we work every day, and lead our Media and Editor teams, so every reel, poster and event looks as sharp as the games we host.\n\nI'm here because I believe every gamer in India deserves a fair stage. Let's build it together.",
+    );
     expect(JSON.stringify(DEFAULT_CONTENT).toLowerCase()).not.toContain("10:30 pm");
   });
 
@@ -177,8 +183,8 @@ describe("placeNewSections", () => {
   it("puts sections a saved layout doesn't know at their default place", () => {
     const saved = DEFAULT_CONTENT.layout.sections.filter((s) => s.id !== "intro" && s.id !== "faq");
     const ids = placeNewSections(saved).map((s) => s.id);
-    expect(ids.slice(0, 4)).toEqual(["hero", "about", "intro", "services"]);
-    expect(ids.indexOf("marquee")).toBe(ids.indexOf("games") + 1);
+    expect(ids.slice(0, 4)).toEqual(["hero", "marquee", "about", "intro"]);
+    expect(ids.indexOf("marquee")).toBe(ids.indexOf("hero") + 1);
     expect(ids.indexOf("faq")).toBe(ids.indexOf("team") + 1);
   });
 
@@ -237,9 +243,9 @@ describe("mergeContent", () => {
     ]);
 
     expect(content.nav.links).toEqual(DEFAULT_CONTENT.nav.links);
-    expect(content.nav.cta).toEqual({ label: "Events", href: "/events" });
-    expect(content.hero.primary).toEqual({ label: "Discover Events", href: "#events" });
-    expect(content.hero.secondary).toEqual({ label: "Explore Esports", href: "#games" });
+    expect(content.nav.cta).toEqual({ label: "Events", href: "https://event.sys-arena.co.in/home" });
+    expect(content.hero.primary).toEqual({ label: "Discover Events", href: "https://events.sys-arena.co.in/events" });
+    expect(content.hero.secondary).toEqual({ label: "Explore Esports", href: "/events#event-categories" });
     expect(content.hero.intro).toBe(DEFAULT_CONTENT.hero.intro);
     expect(content.hero.facts).toEqual(DEFAULT_CONTENT.hero.facts);
     expect(content.services.label).toBe("FREELANCE");
@@ -433,8 +439,10 @@ describe("mergeContent", () => {
     for (const id of ["hero", "about", "services", "events", "why", "team", "contact"]) {
       expect(ids).toContain(id);
     }
-    expect(at("about")).toBe(at("hero") + 1);
-    expect(at("services")).toBe(at("about") + 1);
+    expect(at("marquee")).toBe(at("hero") + 1);
+    expect(at("about")).toBe(at("marquee") + 1);
+    expect(at("offers")).toBe(at("games") + 1);
+    expect(at("services")).toBe(at("offers") + 1);
     expect(at("events")).toBe(at("services") + 1);
     expect(at("why")).toBeGreaterThan(at("events"));
     expect(at("team")).toBeGreaterThan(at("why"));
@@ -444,7 +452,7 @@ describe("mergeContent", () => {
 });
 
 describe("links", () => {
-  it.each(["#team", "/freelance/final-year-projects", "https://wa.me/917751061743", "tel:+917751061743", "mailto:hi@sys-arena.co.in"])("allows %s", (v) => {
+  it.each(["#team", "/freelance/final-year-projects", "/events#event-categories", "https://wa.me/917751061743", "tel:+917751061743", "mailto:hi@sys-arena.co.in"])("allows %s", (v) => {
     expect(href.safeParse(v).success).toBe(true);
   });
   it.each(["javascript:alert(1)", "http://example.com", "data:text/html,x", "//example.com", " "])("rejects %s", (v) => {

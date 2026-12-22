@@ -26,7 +26,7 @@
 
 .eyebrow {
   color: #c99570;
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-inter), Arial, sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -36,7 +36,7 @@
 .title {
   margin-top: 0.45rem;
   color: #f0f5f1;
-  font-family: var(--font-playfair-display), Georgia, serif;
+  font-family: var(--font-inter), Arial, sans-serif;
   font-size: clamp(2.2rem, 5vw, 4.25rem);
   font-weight: 600;
   letter-spacing: -0.035em;
@@ -47,7 +47,7 @@
   flex: 0 0 auto;
   padding-bottom: 0.4rem;
   color: #adbec1;
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-inter), Arial, sans-serif;
   font-size: 0.8rem;
 }
 
@@ -159,7 +159,7 @@
   align-items: center;
   gap: 0.45rem;
   color: #d8b092;
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-inter), Arial, sans-serif;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.15em;
@@ -176,7 +176,7 @@
 .cardTitle {
   margin-top: 0.65rem;
   color: #f0f5f1;
-  font-family: var(--font-playfair-display), Georgia, serif;
+  font-family: var(--font-inter), Arial, sans-serif;
   font-size: clamp(1.65rem, 2.9vw, 2.25rem);
   font-weight: 600;
   letter-spacing: -0.025em;
@@ -188,7 +188,7 @@
   max-width: 32ch;
   margin-top: 0.65rem;
   color: rgb(240 245 241 / 0.86);
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-inter), Arial, sans-serif;
   font-size: 0.88rem;
   line-height: 1.65;
 }

@@ -22,12 +22,12 @@ export const site: Content["site"] = {
   linkedinUrl: "",
   eventsUrl: EVENTS_URL,
   myRegistrationsUrl: `${EVENTS_URL}/me/registrations`,
+  reviewUrl: "",
 };
 
 export const layout: Content["layout"] = {
-  // Canonical order enforced by SECTION_IDS: hero → about → services → events → games →
-  // marquee → why → partners → team → faq → cta → contact.
-  // Marquee sits after Games so About Us is immediately below the hero.
+  // Canonical order enforced by SECTION_IDS: hero → marquee → about → games → offers →
+  // services → events → why → partners → team → faq → cta → contact.
   // intro block stays hidden; its copy feeds the About Us section cards.
   sections: SECTION_IDS.map((id) => ({
     id,
@@ -44,15 +44,15 @@ export const nav: Content["nav"] = {
     { href: "#team", label: "Our Team" },
     { href: "#contact", label: "Contact Us" },
   ],
-  cta: { label: "Events", href: "/events" },
+  cta: { label: "Events", href: "https://event.sys-arena.co.in/home" },
 };
 
 export const hero: Content["hero"] = {
   badge: "Live · Registrations open",
   title: "*SYS-ARENA*",
   intro: "Where Technology Meets Competitive Gaming. Tech fests, esports, hackathons, workshops, seminars, webinars and daily online games from Odisha, open to everyone.",
-  primary: { label: "Discover Events", href: "#events" },
-  secondary: { label: "Explore Esports", href: "#games" },
+  primary: { label: "Discover Events", href: "https://events.sys-arena.co.in/events" },
+  secondary: { label: "Explore Esports", href: "/events#event-categories" },
   facts: [
     { icon: "gamepad", text: "Daily Games: 6–10 PM IST" },
     { icon: "wifi", text: "Online & On-Ground" },

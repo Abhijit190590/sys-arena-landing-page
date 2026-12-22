@@ -45,7 +45,9 @@ describe("Founder story", () => {
       "— Abhijit",
     ]);
     expect(abhijit?.bio?.length).toBeLessThanOrEqual(600);
-    expect(team.members.find((member) => member.name === "Abhijit Sahoo")?.bio).toBe("");
+    expect(team.members.find((member) => member.name === "Abhijit Sahoo")?.bio).toBe(
+      "Hi, I'm Abhijit Sahoo, Co-founder & COO of SYS-Arena\n\nMy job is to keep the arena running. I help build the platform with the founding team, plan how we work every day, and lead our Media and Editor teams, so every reel, poster and event looks as sharp as the games we host.\n\nI'm here because I believe every gamer in India deserves a fair stage. Let's build it together.",
+    );
     expect(team.members.find((member) => member.name === "Abhishek Das")?.role).toBe("Co-founder & CFO");
   });
 });

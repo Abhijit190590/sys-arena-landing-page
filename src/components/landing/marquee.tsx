@@ -20,7 +20,7 @@ export function Marquee({ marquee }: { marquee: Content["marquee"] }) {
   );
 
   return (
-    <section id="events" aria-label="What we run" className="mt-4 overflow-hidden border-y border-line bg-surface/60 py-5 backdrop-blur-md">
+    <section id="marquee" aria-label="What we run" className="overflow-hidden border-y border-line bg-surface/60 py-5 backdrop-blur-md">
       <div id="marquee" className="flex w-max motion-safe:animate-[marquee_45s_linear_infinite] hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]">
         {row(false)}
         <div className="flex">{row(true)}</div>

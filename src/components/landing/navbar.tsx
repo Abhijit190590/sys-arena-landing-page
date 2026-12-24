@@ -32,30 +32,28 @@ const ROUTE_ACTIVE_HREFS: Readonly<Record<string, string>> = {
   "/freelance/web-apps": "/#freelance",
 };
 
-export function Navbar({ nav, variant = "home" }: { nav: Content["nav"]; variant?: "home" | "events" | "subpage" }) {
+export function Navbar({
+  nav,
+  variant = "home",
+  activeHref: activeHrefProp,
+  onNavigate,
+}: {
+  nav: Content["nav"];
+  variant?: "home" | "events" | "subpage";
+  activeHref?: string | null;
+  onNavigate?: (href: string) => void;
+}) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState<string | null>(null);
   const progressRef = useRef<HTMLDivElement>(null);
   const links = variant === "home" ? NAV_LINKS : EVENTS_NAV_LINKS;
   const pathname = usePathname();
   const activeHref =
-    variant === "subpage" ? ROUTE_ACTIVE_HREFS[pathname] ?? null : active;
+    variant === "subpage" ? ROUTE_ACTIVE_HREFS[pathname] ?? null : activeHrefProp;
 
   useEffect(() => {
     let frame = 0;
     let resizeFrame = 0;
-    // Resolve the sections once instead of re-querying the DOM on every scroll frame.
-    const sections =
-      variant === "home"
-        ? links.flatMap((link) => {
-            const sectionId = link.href.split("#")[1];
-            if (!sectionId) return [];
-            const section = document.getElementById(sectionId);
-            return section ? [{ href: link.href, section }] : [];
-          })
-        : [];
-
     const update = () => {
       setScrolled((current) => {
         const next = window.scrollY > 8;
@@ -68,17 +66,6 @@ export function Navbar({ nav, variant = "home" }: { nav: Content["nav"]; variant
         `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`,
       );
 
-      if (sections.length === 0) return;
-      const marker = window.innerHeight * 0.35;
-      let current = sections[0]?.href ?? "/#home";
-      for (const { href, section } of sections) {
-        if (section.getBoundingClientRect().top > marker) break;
-        current = href;
-      }
-      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
-        current = sections[sections.length - 1]?.href ?? current;
-      }
-      setActive((previous) => previous === current ? previous : current);
     };
 
     const onScroll = () => {
@@ -99,7 +86,7 @@ export function Navbar({ nav, variant = "home" }: { nav: Content["nav"]; variant
       cancelAnimationFrame(frame);
       cancelAnimationFrame(resizeFrame);
     };
-  }, [links, variant]);
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -133,6 +120,7 @@ export function Navbar({ nav, variant = "home" }: { nav: Content["nav"]; variant
             <li key={`${l.href}-${l.label}`}>
               <a
                 href={l.href}
+                onClick={() => onNavigate?.(l.href)}
                 aria-current={activeHref === l.href ? "true" : undefined}
                 className={cn(
                   "relative rounded py-1 text-sm font-medium transition-colors hover:text-lavender",
@@ -182,7 +170,10 @@ export function Navbar({ nav, variant = "home" }: { nav: Content["nav"]; variant
               <li key={`${l.href}-${l.label}`}>
                 <a
                   href={l.href}
-                  onClick={() => setOpen(false)}
+                  onClick={() => {
+                    onNavigate?.(l.href);
+                    setOpen(false);
+                  }}
                   aria-current={activeHref === l.href ? "true" : undefined}
                   className={cn(
                     "relative block border-b border-line py-3.5 text-base font-medium",

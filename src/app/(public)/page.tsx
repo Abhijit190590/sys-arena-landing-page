@@ -10,10 +10,9 @@ import { Intro } from "@/components/landing/intro";
 import { Games } from "@/components/landing/games";
 import { Hero } from "@/components/landing/hero";
 import { Marquee } from "@/components/landing/marquee";
-import { Navbar } from "@/components/landing/navbar";
+import { LandingNavigation } from "@/components/landing/landing-navigation";
 import { Offers } from "@/components/landing/offers";
 import { SmokeCursor } from "@/components/landing/smoke-cursor";
-import { ScrollUrlSync } from "@/components/landing/scroll-url-sync";
 import { Partners } from "@/components/landing/partners";
 import { Services } from "@/components/landing/services";
 import { Team } from "@/components/landing/team";
@@ -84,9 +83,8 @@ export default async function HomePage() {
       >
         Skip to content
       </a>
-      <Navbar nav={content.nav} />
+      <LandingNavigation nav={content.nav} />
       <main id="main" tabIndex={-1} className="outline-none">
-        <ScrollUrlSync />
         {sections.map((s) => (
           <Fragment key={s.id}>{SECTIONS[s.id](content)}</Fragment>
         ))}

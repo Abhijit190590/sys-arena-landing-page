@@ -2,105 +2,81 @@
 
 import { useEffect } from "react";
 
-export function ScrollUrlSync() {
+const NAV_SECTION_IDS = ["home", "about", "freelance", "games", "team", "contact"] as const;
+
+type NavSectionId = (typeof NAV_SECTION_IDS)[number];
+
+function isNavSectionId(id: string): id is NavSectionId {
+  return NAV_SECTION_IDS.some((sectionId) => sectionId === id);
+}
+
+export function ScrollUrlSync({
+  onActiveSection,
+}: {
+  onActiveSection: (href: string) => void;
+}) {
   useEffect(() => {
-    const sections = Array.from(
-      document.querySelectorAll<HTMLElement>(
-        // Top-level sections only: nested ids such as the About gallery's #offers must never
-        // claim the URL hash. Only navbar-mapped sections are tracked.
-        "main > section[id], footer[id]",
-      ),
-    );
+    const sections = NAV_SECTION_IDS.flatMap((id) => {
+      const section = document.getElementById(id);
+      return section ? [{ id, section }] : [];
+    });
     if (sections.length === 0) return;
 
-    const intersecting = new Map<HTMLElement, IntersectionObserverEntry>();
-    let pendingHashTarget = sections.find(
-      (section) => window.location.hash === `#${section.id}`,
-    );
-    const preservePendingHashTarget = () => {
-      if (!pendingHashTarget) return false;
-      if (window.location.hash !== `#${pendingHashTarget.id}`) {
-        pendingHashTarget = undefined;
-        return false;
-      }
+    let frame = 0;
+    let directHashFrame = 0;
+    const scrollMargin =
+      Number.parseFloat(getComputedStyle(sections[0].section).scrollMarginTop) || 80;
+    const updateActiveSection = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        let active = sections[0];
+        for (const candidate of sections) {
+          const rect = candidate.section.getBoundingClientRect();
+          if (rect.top > scrollMargin) break;
+          if (rect.bottom > scrollMargin) active = candidate;
+        }
 
-      const targetTop = pendingHashTarget.getBoundingClientRect().top;
-      if (targetTop >= 0 && targetTop < window.innerHeight * 0.25) {
-        pendingHashTarget = undefined;
-        return false;
-      }
-      return true;
-    };
-    const eventsSection = sections.find((section) => section.id === "events");
-    const syncEventsHash = () => {
-      if (preservePendingHashTarget()) return;
-
-      const eventsTop = eventsSection?.getBoundingClientRect().top;
-      if (
-        eventsTop === undefined ||
-        eventsTop < 0 ||
-        eventsTop >= window.innerHeight * 0.25 ||
-        window.location.hash === "#events"
-      ) {
-        return;
-      }
-
-      window.history.replaceState(
-        window.history.state,
-        "",
-        `${window.location.pathname}${window.location.search}#events`,
-      );
-    };
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const section = entry.target as HTMLElement;
-          if (entry.isIntersecting) intersecting.set(section, entry);
-          else intersecting.delete(section);
-        });
-
-        if (preservePendingHashTarget()) return;
-
-        const current = Array.from(intersecting.values()).sort(
-          (a, b) => b.intersectionRatio - a.intersectionRatio,
-        )[0]?.target as HTMLElement | undefined;
-        const eventsTop = eventsSection?.getBoundingClientRect().top;
-        const activeSection =
-          eventsSection && eventsTop !== undefined && eventsTop >= 0 && eventsTop < window.innerHeight * 0.25
-            ? eventsSection
-            : current;
-        if (!activeSection) return;
-        const hash = `#${activeSection.id}`;
-        if (window.location.hash === hash) return;
-
+        const href = `/#${active.id}`;
+        onActiveSection(href);
+        if (window.location.hash === `#${active.id}`) return;
         window.history.replaceState(
           window.history.state,
           "",
-          `${window.location.pathname}${window.location.search}${hash}`,
+          `${window.location.pathname}${window.location.search}#${active.id}`,
         );
-      },
-      { rootMargin: "-45% 0px -45% 0px", threshold: [0, 0.25, 0.5] },
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      updateActiveSection,
+      { rootMargin: `-${scrollMargin}px 0px -55% 0px`, threshold: [0, 0.25, 0.5, 0.75, 1] },
     );
 
-    sections.forEach((section) => observer.observe(section));
-    if (pendingHashTarget) {
-      const target = pendingHashTarget;
-      requestAnimationFrame(() => {
+    sections.forEach(({ section }) => observer.observe(section));
+    updateActiveSection();
+
+    const hashId = window.location.hash.slice(1);
+    if (isNavSectionId(hashId)) {
+      const target = document.getElementById(hashId);
+      directHashFrame = requestAnimationFrame(() => {
+        const targetTop = target?.getBoundingClientRect().top;
         if (
-          pendingHashTarget === target &&
-          window.location.hash === `#${target.id}` &&
-          target.getBoundingClientRect().top >= window.innerHeight * 0.25
+          target &&
+          (targetTop === undefined ||
+            targetTop < scrollMargin - 1 ||
+            targetTop > scrollMargin + 1)
         ) {
           target.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       });
     }
-    window.addEventListener("scroll", syncEventsHash, { passive: true });
+
     return () => {
       observer.disconnect();
-      window.removeEventListener("scroll", syncEventsHash);
+      cancelAnimationFrame(frame);
+      cancelAnimationFrame(directHashFrame);
     };
-  }, []);
+  }, [onActiveSection]);
 
   return null;
 }

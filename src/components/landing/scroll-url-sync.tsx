@@ -59,7 +59,7 @@ export function ScrollUrlSync({
             pendingHashTarget = undefined;
           } else {
             const targetTop = pendingHashTarget.section.getBoundingClientRect().top;
-            if (targetTop < marker - 1 || targetTop > marker + 1) {
+            if (targetTop > marker + 1) {
               return;
             }
             pendingHashTarget = undefined;

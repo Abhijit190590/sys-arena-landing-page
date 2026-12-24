@@ -80,8 +80,9 @@ describe("built-in content", () => {
     expect(at("events")).toBe(at("games") + 1);
     expect(at("why")).toBeGreaterThan(at("events"));
     expect(at("team")).toBeGreaterThan(at("why"));
+    expect(at("faq")).toBe(at("team") + 1);
     expect(at("contact")).toBe(ids.length - 1);
-    for (const id of ["hero", "marquee", "about", "games", "offers", "services", "events", "why", "team", "contact"]) {
+    for (const id of ["hero", "marquee", "about", "games", "offers", "services", "events", "why", "team", "faq", "contact"]) {
       expect(sections.find((section) => section.id === id)?.visible).toBe(true);
     }
     expect(new Set(ids).size).toBe(ids.length);

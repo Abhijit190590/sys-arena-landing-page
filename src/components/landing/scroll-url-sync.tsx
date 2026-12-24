@@ -8,19 +8,20 @@ const NAV_TARGETS = [
   { id: "freelance", sectionIds: ["freelance"] },
   { id: "games", sectionIds: ["games"] },
   { id: "team", sectionIds: ["team"] },
+  { id: "faq", sectionIds: ["faq"] },
   { id: "contact", sectionIds: ["contact"] },
 ] as const;
 
-type NavSectionId = (typeof NAV_TARGETS)[number]["id"];
+export type TrackedSectionId = (typeof NAV_TARGETS)[number]["id"];
 
-function isNavSectionId(id: string): id is NavSectionId {
+function isNavSectionId(id: string): id is TrackedSectionId {
   return NAV_TARGETS.some((target) => target.id === id);
 }
 
 export function ScrollUrlSync({
   onActiveSection,
 }: {
-  onActiveSection: (href: string) => void;
+  onActiveSection: (id: TrackedSectionId) => void;
 }) {
   useEffect(() => {
     const observedSections = NAV_TARGETS.flatMap((target) =>
@@ -34,13 +35,13 @@ export function ScrollUrlSync({
     let frame = 0;
     let observer: IntersectionObserver | null = null;
     let pendingHashTarget:
-      | { id: NavSectionId; section: HTMLElement }
+      | { id: TrackedSectionId; section: HTMLElement }
       | undefined;
 
     const getScrollMarker = () =>
       Number.parseFloat(getComputedStyle(observedSections[0]).scrollMarginTop) || 80;
 
-    const replaceHash = (id: NavSectionId) => {
+    const replaceHash = (id: TrackedSectionId) => {
       if (window.location.hash === `#${id}`) return;
       window.history.replaceState(
         window.history.state,
@@ -74,8 +75,7 @@ export function ScrollUrlSync({
           active = target;
         }
 
-        const href = `/#${active.id}`;
-        onActiveSection(href);
+        onActiveSection(active.id);
         replaceHash(active.id);
       });
     };
@@ -98,7 +98,7 @@ export function ScrollUrlSync({
       if (!target) return;
 
       pendingHashTarget = { id: hashId, section: target };
-      onActiveSection(`/#${hashId}`);
+      onActiveSection(hashId);
       target.scrollIntoView({ behavior: "smooth", block: "start" });
       updateActiveSection();
     };
@@ -112,13 +112,18 @@ export function ScrollUrlSync({
     updateActiveSection();
     if (isNavSectionId(window.location.hash.slice(1))) scrollToHash();
 
-    window.addEventListener("hashchange", scrollToHash);
+    const onHashChange = () => {
+      scrollToHash();
+      updateActiveSection();
+    };
+
+    window.addEventListener("hashchange", onHashChange);
     window.addEventListener("resize", onResize);
 
     return () => {
       observer?.disconnect();
       cancelAnimationFrame(frame);
-      window.removeEventListener("hashchange", scrollToHash);
+      window.removeEventListener("hashchange", onHashChange);
       window.removeEventListener("resize", onResize);
     };
   }, [onActiveSection]);

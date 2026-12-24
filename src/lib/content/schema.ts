@@ -5,7 +5,7 @@ const heading = { label: text(60), title: text(120), intro: text(400) };
 const card = z.object({ title: text(80), text: text(300) });
 
 export const SECTION_IDS = [
-  "hero", "marquee", "about", "intro", "games", "offers", "services", "events", "why", "partners", "team", "faq", "cta", "contact",
+  "hero", "marquee", "about", "intro", "offers", "services", "games", "events", "why", "partners", "team", "faq", "cta", "contact",
 ] as const;
 
 // Social profiles: empty hides the icon. Defaults keep older saved rows (without these fields) valid.

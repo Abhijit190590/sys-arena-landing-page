@@ -62,22 +62,22 @@ describe("built-in content", () => {
   it("places the marquee directly after hero and keeps a single About section", () => {
     const sectionIds = DEFAULT_CONTENT.layout.sections.map((section) => section.id);
     expect(sectionIds.slice(0, 3)).toEqual(["hero", "marquee", "about"]);
-    expect(sectionIds.indexOf("offers")).toBe(sectionIds.indexOf("games") + 1);
+    expect(sectionIds.indexOf("offers")).toBeGreaterThan(sectionIds.indexOf("about"));
     expect(sectionIds.filter((id) => id === "about")).toHaveLength(1);
     expect(DEFAULT_CONTENT.layout.sections.find((section) => section.id === "intro")?.visible).toBe(false);
     expect(DEFAULT_CONTENT.layout.sections.find((section) => section.id === "why")?.visible).toBe(true);
   });
 
-  it("scrolls Home → Marquee → About → Games → Offers → Services → Events in order", () => {
+  it("scrolls Home → Marquee → About → Offers → Services → Games → Events in order", () => {
     const sections = DEFAULT_CONTENT.layout.sections.filter((section) => section.visible);
     const ids = sections.map((section) => section.id);
     const at = (id: (typeof ids)[number]) => ids.indexOf(id);
     expect(at("marquee")).toBe(at("hero") + 1);
     expect(at("about")).toBe(at("marquee") + 1);
-    expect(at("games")).toBeGreaterThan(at("about"));
-    expect(at("offers")).toBe(at("games") + 1);
+    expect(at("offers")).toBe(at("about") + 1);
     expect(at("services")).toBe(at("offers") + 1);
-    expect(at("events")).toBe(at("services") + 1);
+    expect(at("games")).toBe(at("services") + 1);
+    expect(at("events")).toBe(at("games") + 1);
     expect(at("why")).toBeGreaterThan(at("events"));
     expect(at("team")).toBeGreaterThan(at("why"));
     expect(at("contact")).toBe(ids.length - 1);
@@ -441,9 +441,10 @@ describe("mergeContent", () => {
     }
     expect(at("marquee")).toBe(at("hero") + 1);
     expect(at("about")).toBe(at("marquee") + 1);
-    expect(at("offers")).toBe(at("games") + 1);
+    expect(at("offers")).toBeGreaterThan(at("about"));
     expect(at("services")).toBe(at("offers") + 1);
-    expect(at("events")).toBe(at("services") + 1);
+    expect(at("games")).toBe(at("services") + 1);
+    expect(at("events")).toBe(at("games") + 1);
     expect(at("why")).toBeGreaterThan(at("events"));
     expect(at("team")).toBeGreaterThan(at("why"));
     expect(at("contact")).toBe(ids.length - 1);

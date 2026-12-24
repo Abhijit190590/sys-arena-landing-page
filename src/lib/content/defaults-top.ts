@@ -26,8 +26,8 @@ export const site: Content["site"] = {
 };
 
 export const layout: Content["layout"] = {
-  // Canonical order enforced by SECTION_IDS: hero → marquee → about → games → offers →
-  // services → events → why → partners → team → faq → cta → contact.
+  // Canonical order enforced by SECTION_IDS: hero → marquee → about → offers →
+  // services → games → events → why → partners → team → faq → cta → contact.
   // intro block stays hidden; its copy feeds the About Us section cards.
   sections: SECTION_IDS.map((id) => ({
     id,

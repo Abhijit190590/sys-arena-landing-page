@@ -37,12 +37,12 @@ export const layout: Content["layout"] = {
 
 export const nav: Content["nav"] = {
   links: [
-    { href: "#home", label: "Home" },
-    { href: "#about", label: "About Us" },
-    { href: "#services", label: "Freelance" },
-    { href: "#games", label: "Games" },
-    { href: "#team", label: "Our Team" },
-    { href: "#contact", label: "Contact Us" },
+    { href: "/#home", label: "Home" },
+    { href: "/#about", label: "About Us" },
+    { href: "/#freelance", label: "Freelance" },
+    { href: "/#games", label: "Games" },
+    { href: "/#team", label: "Our Team" },
+    { href: "/#contact", label: "Contact Us" },
   ],
   cta: { label: "Events", href: "https://event.sys-arena.co.in/home" },
 };

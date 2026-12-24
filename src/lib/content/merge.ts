@@ -10,23 +10,23 @@ function ensureNavigationTargets(nav: Content["nav"]): Content["nav"] {
       return !["Events", "Explore Events"].includes(link.label) && link.href !== "/events" && link.href !== "#events";
     })
     .map((link) => {
-      if (link.label === "Services" || link.href === "#services") {
-        return { ...link, label: "Freelance", href: "#services" };
+      if (link.label === "Services" || link.href === "#freelance" || link.href === "/#freelance") {
+        return { ...link, label: "Freelance", href: "/#freelance" };
       }
       if (
         ["Games", "Games We Run"].includes(link.label) ||
         link.href === "#games" ||
         link.href === "/#games"
       ) {
-        return { ...link, label: "Games", href: "#games" };
+        return { ...link, label: "Games", href: "/#games" };
       }
       return link;
     })
     .filter((link) => link.label !== "Games");
-  const freelanceIndex = links.findIndex((link) => link.href === "#services");
+  const freelanceIndex = links.findIndex((link) => link.href === "/#freelance");
   links.splice(freelanceIndex < 0 ? links.length : freelanceIndex + 1, 0, {
     label: "Games",
-    href: "#games",
+    href: "/#games",
   });
 
   return {

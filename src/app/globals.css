@@ -207,7 +207,7 @@ section#home::after {
   background-image: radial-gradient(ellipse at 50% 40%, rgb(18 88 91 / 0.1), transparent 65%);
 }
 
-#services,
+#freelance,
 #offers {
   background-image:
     radial-gradient(ellipse at 16% 50%, rgb(17 98 96 / 0.14), transparent 48%),

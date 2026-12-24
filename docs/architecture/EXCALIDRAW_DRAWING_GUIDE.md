@@ -97,7 +97,7 @@ Hash nodes:
 
 - `#home`
 - `#about`
-- `#services`
+- `#freelance`
 - `#events` -> marquee
 - `#team`
 - `#contact`

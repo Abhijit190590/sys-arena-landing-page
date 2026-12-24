@@ -82,8 +82,8 @@ Verified CMS mismatch:
 
 The navbar has hardcoded link arrays:
 
-- home: `#home`, `#about`, `#services`, `#events`, `#team`, `#contact`;
-- events/subpage: `/#home`, `/#about`, `/#services`, `/events`, `/#team`, `/#contact`.
+- home: `/#home`, `/#about`, `/#freelance`, `/#games`, `/#team`, `/#contact`;
+- events/subpage: `/#home`, `/#about`, `/#freelance`, `/#games`, `/#team`, `/#contact`.
 
 `nav.links` from CMS is not used. Only `nav.cta.href` is read. This means CMS changes to navbar labels/destinations do not affect navigation.
 

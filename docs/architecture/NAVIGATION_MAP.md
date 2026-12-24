@@ -7,12 +7,12 @@ This map records current source behavior. It does not describe a proposed naviga
 | UI | Source | Actual destination |
 |---|---|---|
 | Logo | `components/landing/logo.tsx` | `/` |
-| Home | `components/landing/navbar.tsx` | `#home` |
-| About Us | `navbar.tsx` | `#about` |
-| Services | `navbar.tsx` | `#services` |
-| Events | `navbar.tsx` | `#events` |
-| Our Team | `navbar.tsx` | `#team` |
-| Contact Us | `navbar.tsx` | `#contact` |
+| Home | `components/landing/navbar.tsx` | `/#home` |
+| About Us | `navbar.tsx` | `/#about` |
+| Freelance | `navbar.tsx` | `/#freelance` |
+| Games | `navbar.tsx` | `/#games` |
+| Our Team | `navbar.tsx` | `/#team` |
+| Contact Us | `navbar.tsx` | `/#contact` |
 | Navbar CTA | `navbar.tsx` | `nav.cta.href`; default `https://event.sys-arena.co.in` |
 
 The navbar uses hardcoded arrays. `nav.links` from CMS is ignored.
@@ -25,7 +25,7 @@ The navbar uses hardcoded arrays. `nav.links` from CMS is ignored.
 | `#home` | `Hero` | hero |
 | `#about` | `About` | visible and navbar-mapped |
 | `#what-is` | `Intro` | normally hidden by layout |
-| `#services` | `Services` | visible and navbar-mapped |
+| `#freelance` | `Services` | visible and navbar-mapped |
 | `#offers` | `ServicesGallery` | nested inside About |
 | `#events` | `Marquee` | actual event hash target; `SECTIONS.events` renders null |
 | `#games` | `Games` | game cards |
@@ -45,7 +45,7 @@ The navbar uses hardcoded arrays. `nav.links` from CMS is ignored.
 |---|---|---|
 | Home | `navbar.tsx` | `/#home` |
 | About Us | `navbar.tsx` | `/#about` |
-| Services | `navbar.tsx` | `/#services` |
+| Freelance | `navbar.tsx` | `/#freelance` |
 | Events | `navbar.tsx` | `/events` |
 | Our Team | `navbar.tsx` | `/#team` |
 | Contact Us | `navbar.tsx` | `/#contact` |
@@ -113,9 +113,9 @@ The `/events` route does not render event cards or fetch live events.
 
 | UI | Actual destination/behavior |
 |---|---|
-| Back to Freelance Project Hub | `/#services` |
+| Back to Freelance Project Hub | `/#freelance` |
 | Start Your Project | opens modal |
-| Explore the Project Hub | `/#services` |
+| Explore the Project Hub | `/#freelance` |
 | Web Apps CTA | no CTA; coming-soon state |
 
 ## Contact and footer

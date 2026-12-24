@@ -60,7 +60,7 @@ function ServicesContent({ services }: { services: Content["services"] }) {
   return (
     <section
       ref={sectionRef}
-      id="services"
+      id="freelance"
       aria-labelledby="services-title"
       className="relative overflow-hidden px-4 py-20 sm:px-6 lg:px-8 sm:py-24"
     >

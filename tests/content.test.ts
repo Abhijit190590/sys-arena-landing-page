@@ -31,12 +31,12 @@ describe("built-in content", () => {
       "Contact Us",
     ]);
     expect(DEFAULT_CONTENT.nav.links.map((link) => link.href)).toEqual([
-      "#home",
-      "#about",
-      "#services",
-      "#games",
-      "#team",
-      "#contact",
+      "/#home",
+      "/#about",
+      "/#freelance",
+      "/#games",
+      "/#team",
+      "/#contact",
     ]);
     expect(DEFAULT_CONTENT.nav.cta).toEqual({
       label: "Events",
@@ -231,7 +231,7 @@ describe("mergeContent", () => {
     const staleHero = {
       ...DEFAULT_CONTENT.hero,
       intro: "Old CMS description",
-      primary: { label: "Explore Freelance", href: "#services" },
+      primary: { label: "Explore Freelance", href: "#freelance" },
       secondary: { label: "Discover Events", href: "#events" },
       facts: [{ icon: "map-pin", text: "Based in Odisha" }],
     };

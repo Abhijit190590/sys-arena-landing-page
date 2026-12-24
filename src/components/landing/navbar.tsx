@@ -9,27 +9,27 @@ import type { Content } from "@/lib/content/schema";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
-  { label: "Home", href: "#home" },
-  { label: "About Us", href: "#about" },
-  { label: "Freelance", href: "#services" },
-  { label: "Games", href: "#games" },
-  { label: "Our Team", href: "#team" },
-  { label: "Contact Us", href: "#contact" },
+  { label: "Home", href: "/#home" },
+  { label: "About Us", href: "/#about" },
+  { label: "Freelance", href: "/#freelance" },
+  { label: "Games", href: "/#games" },
+  { label: "Our Team", href: "/#team" },
+  { label: "Contact Us", href: "/#contact" },
 ] as const;
 
 const EVENTS_NAV_LINKS = [
   { label: "Home", href: "/#home" },
   { label: "About Us", href: "/#about" },
-  { label: "Freelance", href: "/#services" },
+  { label: "Freelance", href: "/#freelance" },
   { label: "Games", href: "/#games" },
   { label: "Our Team", href: "/#team" },
   { label: "Contact Us", href: "/#contact" },
 ] as const;
 
 const ROUTE_ACTIVE_HREFS: Readonly<Record<string, string>> = {
-  "/freelance/final-year-projects": "/#services",
-  "/freelance/landing-pages": "/#services",
-  "/freelance/web-apps": "/#services",
+  "/freelance/final-year-projects": "/#freelance",
+  "/freelance/landing-pages": "/#freelance",
+  "/freelance/web-apps": "/#freelance",
 };
 
 export function Navbar({ nav, variant = "home" }: { nav: Content["nav"]; variant?: "home" | "events" | "subpage" }) {
@@ -49,8 +49,9 @@ export function Navbar({ nav, variant = "home" }: { nav: Content["nav"]; variant
     const sections =
       variant === "home"
         ? links.flatMap((link) => {
-            if (!link.href.startsWith("#")) return [];
-            const section = document.getElementById(link.href.slice(1));
+            const sectionId = link.href.split("#")[1];
+            if (!sectionId) return [];
+            const section = document.getElementById(sectionId);
             return section ? [{ href: link.href, section }] : [];
           })
         : [];
@@ -69,7 +70,7 @@ export function Navbar({ nav, variant = "home" }: { nav: Content["nav"]; variant
 
       if (sections.length === 0) return;
       const marker = window.innerHeight * 0.35;
-      let current = sections[0]?.href ?? "#home";
+      let current = sections[0]?.href ?? "/#home";
       for (const { href, section } of sections) {
         if (section.getBoundingClientRect().top > marker) break;
         current = href;

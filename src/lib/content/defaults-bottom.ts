@@ -40,7 +40,7 @@ export const footer: Content["footer"] = {
       links: [
         { label: "Event site", href: EVENTS_URL },
         { label: "My registrations", href: `${EVENTS_URL}/me/registrations` },
-        { label: "What we do", href: "#services" },
+        { label: "What we do", href: "#freelance" },
         { label: "Upcoming events", href: "#events" },
       ],
     },

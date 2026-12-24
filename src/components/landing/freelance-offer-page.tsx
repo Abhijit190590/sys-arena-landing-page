@@ -88,7 +88,7 @@ function OfferPageContent({ content, offer }: { content: Content; offer: OfferSl
           />
           <div className="mx-auto max-w-site">
             <Link
-              href="/#services"
+              href="/#freelance"
               className="inline-flex items-center gap-2 rounded text-sm font-medium text-muted transition-colors hover:text-cyan"
             >
               <ArrowRight className="size-4 rotate-180" aria-hidden="true" />
@@ -153,7 +153,7 @@ function OfferPageContent({ content, offer }: { content: Content; offer: OfferSl
                   </ul>
                 )}
                 <Link
-                  href="/#services"
+                  href="/#freelance"
                   className="relative mt-8 inline-flex items-center gap-2 rounded text-sm font-semibold text-cyan transition-colors hover:text-gold"
                 >
                   Explore the Project Hub <ArrowRight className="size-4" aria-hidden="true" />

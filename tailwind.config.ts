@@ -22,8 +22,8 @@ const config: Config = {
         mono: ["var(--font-sans)"],
       },
       boxShadow: {
-        glow: "0 14px 36px -16px color-mix(in srgb, var(--c-violet) 32%, transparent)",
-        button: "0 10px 30px -12px color-mix(in srgb, var(--c-violet) 38%, transparent)",
+        glow: "0 14px 34px -18px rgb(16 23 19 / 0.58)",
+        button: "0 10px 28px -14px color-mix(in srgb, var(--c-violet) 18%, transparent)",
         nav: "0 8px 30px -12px var(--c-nav-shadow)",
       },
     },

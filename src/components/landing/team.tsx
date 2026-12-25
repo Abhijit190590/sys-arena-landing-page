@@ -89,10 +89,10 @@ function FounderCard({ member, groupBlurb }: { member: Member; groupBlurb: strin
 
   return (
     <article
-      className="group relative h-[390px] rounded-3xl [perspective:1200px] shadow-[0_0_18px_rgb(240_245_241/0.06),0_10px_28px_rgb(155_217_204/0.08)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:translate-x-1 hover:shadow-[0_0_22px_rgb(240_245_241/0.1),0_12px_34px_rgb(155_217_204/0.14)] motion-reduce:transform-none motion-reduce:transition-none sm:h-[500px]"
+      className="group relative h-[390px] rounded-xl [perspective:1200px] shadow-[0_10px_28px_rgb(16_23_19/0.16)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:translate-x-1 hover:shadow-[0_12px_34px_rgb(16_23_19/0.24)] motion-reduce:transform-none motion-reduce:transition-none sm:h-[500px]"
     >
       <div
-        className="relative h-full w-full rounded-3xl transition-transform duration-500 [transform-style:preserve-3d] motion-reduce:transition-none"
+        className="relative h-full w-full rounded-xl transition-transform duration-500 [transform-style:preserve-3d] motion-reduce:transition-none"
         style={{ transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)" }}
       >
         <button
@@ -102,7 +102,7 @@ function FounderCard({ member, groupBlurb }: { member: Member; groupBlurb: strin
           aria-label={`View details for ${member.name}`}
           tabIndex={flipped ? -1 : 0}
           aria-hidden={flipped}
-          className="absolute inset-0 flex w-full flex-col overflow-hidden rounded-3xl border border-line glass-surface text-left shadow-[8px_10px_22px_rgb(0_0_0/0.18)] [backface-visibility:hidden]"
+          className="absolute inset-0 flex w-full flex-col overflow-hidden rounded-xl border border-line glass-surface text-left shadow-[8px_10px_22px_rgb(16_23_19/0.18)] [backface-visibility:hidden]"
         >
           <span className="relative block aspect-square w-full shrink-0 overflow-hidden bg-deep">
             {photo ? (
@@ -118,11 +118,11 @@ function FounderCard({ member, groupBlurb }: { member: Member; groupBlurb: strin
                 }`}
               />
             ) : (
-              <span className="grid h-full place-items-center bg-linear-to-br from-violet/20 via-surface to-cyan/10 font-heading text-5xl font-bold text-fg">
+              <span className="grid h-full place-items-center bg-surface font-heading text-5xl font-bold text-fg">
                 {initials(member.name)}
               </span>
             )}
-            <span className="pointer-events-none absolute inset-0 bg-linear-to-t from-deep/40 via-transparent to-transparent" aria-hidden="true" />
+            <span className="pointer-events-none absolute inset-0 bg-deep/30" aria-hidden="true" />
           </span>
           <span className="flex min-h-0 flex-1 flex-col items-center p-3 pb-4 text-center sm:p-6 sm:pb-8">
             <span className="max-w-full break-words font-heading text-lg font-semibold sm:text-2xl">{member.name}</span>
@@ -137,7 +137,7 @@ function FounderCard({ member, groupBlurb }: { member: Member; groupBlurb: strin
         </button>
         <div
           aria-hidden={!flipped}
-          className={`absolute inset-0 flex flex-col overflow-hidden rounded-3xl glass-surface p-3 sm:p-6 [backface-visibility:hidden] [transform:rotateY(180deg)] ${
+          className={`absolute inset-0 flex flex-col overflow-hidden rounded-xl glass-surface p-3 sm:p-6 [backface-visibility:hidden] [transform:rotateY(180deg)] ${
             flipped ? "" : "pointer-events-none"
           }`}
         >
@@ -238,13 +238,13 @@ function TechCard({
       onFocus={onActivate}
       aria-label={`${flipped ? "Show profile summary for" : "View details for"} ${member.name}`}
       aria-pressed={flipped}
-      className="group relative mx-auto h-56 w-full max-w-[360px] rounded-2xl text-left [perspective:1200px] shadow-[0_0_18px_rgb(240_245_241/0.06),0_10px_28px_rgb(155_217_204/0.08)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:translate-x-1 hover:shadow-[0_0_22px_rgb(240_245_241/0.1),0_12px_34px_rgb(155_217_204/0.14)] focus-visible:-translate-y-1 motion-reduce:transform-none motion-reduce:transition-none"
+      className="group relative mx-auto h-56 w-full max-w-[360px] rounded-lg text-left [perspective:1200px] shadow-[0_10px_28px_rgb(16_23_19/0.16)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:translate-x-1 hover:shadow-[0_12px_34px_rgb(16_23_19/0.24)] focus-visible:-translate-y-1 motion-reduce:transform-none motion-reduce:transition-none"
     >
       <span
-        className="relative block h-full w-full rounded-2xl transition-transform duration-500 [transform-style:preserve-3d] group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transition-none"
+        className="relative block h-full w-full rounded-lg transition-transform duration-500 [transform-style:preserve-3d] group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transition-none"
         style={{ transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)" }}
       >
-        <span className="absolute inset-0 flex items-center gap-3 overflow-hidden rounded-2xl border border-line glass-surface p-3 shadow-[8px_10px_22px_rgb(0_0_0/0.18)] [backface-visibility:hidden] transition-[border-color,box-shadow] group-hover:border-lavender/40 group-hover:shadow-[12px_16px_28px_rgb(0_0_0/0.24)]">
+        <span className="absolute inset-0 flex items-center gap-3 overflow-hidden rounded-lg border border-line glass-surface p-3 shadow-[8px_10px_22px_rgb(16_23_19/0.18)] [backface-visibility:hidden] transition-[border-color,box-shadow] group-hover:border-lavender/40 group-hover:shadow-[12px_16px_28px_rgb(16_23_19/0.24)]">
           <MemberAvatar member={member} size="md" />
           <span className="min-w-0">
             <span className="block break-words font-heading text-base font-semibold leading-tight">{member.name}</span>
@@ -252,7 +252,7 @@ function TechCard({
             <span className="mt-2 block font-mono text-[9px] uppercase tracking-wider text-lavender">Click to view profile</span>
           </span>
         </span>
-        <span className={`absolute inset-0 flex flex-col justify-center overflow-hidden rounded-2xl border border-lavender/40 glass-surface ${responsibilities.length > 0 ? "p-1.5" : "p-4"} shadow-[12px_16px_28px_rgb(0_0_0/0.24)] [backface-visibility:hidden] [transform:rotateY(180deg)]`}>
+        <span className={`absolute inset-0 flex flex-col justify-center overflow-hidden rounded-lg border border-lavender/40 glass-surface ${responsibilities.length > 0 ? "p-1.5" : "p-4"} shadow-[12px_16px_28px_rgb(16_23_19/0.24)] [backface-visibility:hidden] [transform:rotateY(180deg)]`}>
           <span className={`font-heading ${responsibilities.length > 0 ? "text-base leading-5" : "text-lg"} font-semibold`}>{member.name}</span>
           {responsibilities.length > 0 ? (
             <>
@@ -333,10 +333,10 @@ function TechCard({
  */
 function PendingMemberCard({ role }: { role: string }) {
   return (
-    <div className="spotlight tilt relative flex h-full items-center gap-4 overflow-hidden rounded-2xl border border-dashed border-line glass-surface p-4">
+    <div className="spotlight tilt relative flex h-full items-center gap-4 overflow-hidden rounded-lg border border-dashed border-line glass-surface p-4">
       <span
         aria-hidden="true"
-        className="grid size-[4.5rem] shrink-0 place-items-center rounded-full bg-linear-to-br from-violet/25 via-surface to-cyan/15 text-lavender"
+        className="grid size-[4.5rem] shrink-0 place-items-center rounded-full bg-surface text-lavender"
       >
         <UserRound className="size-7" aria-hidden="true" />
       </span>
@@ -367,7 +367,7 @@ function AmbassadorCard({ member }: { member: Member }) {
   const handle = instagramUrl ? instagramHandle(instagramUrl) : null;
 
   return (
-    <div className="spotlight tilt relative flex h-full items-center gap-4 overflow-hidden rounded-2xl border border-line glass-surface p-4 transition-shadow hover:shadow-glow">
+    <div className="spotlight tilt relative flex h-full items-center gap-4 overflow-hidden rounded-lg border border-line glass-surface p-4 transition-shadow hover:shadow-glow">
       <MemberAvatar member={member} size="md" />
       <div className="min-w-0 flex-1">
         <h4 className="break-words font-heading text-lg font-semibold leading-tight">
@@ -415,7 +415,7 @@ function CrewProfileFlipCard({ member }: { member: Member }) {
   return (
     <article className="relative h-[112px] w-full [perspective:1200px]">
       <div
-        className="relative h-full w-full rounded-2xl transition-transform duration-500 [transform-style:preserve-3d] motion-reduce:transition-none"
+        className="relative h-full w-full rounded-lg transition-transform duration-500 [transform-style:preserve-3d] motion-reduce:transition-none"
         style={{ transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)" }}
       >
         <button
@@ -425,7 +425,7 @@ function CrewProfileFlipCard({ member }: { member: Member }) {
           aria-label={`View details for ${member.name}`}
           aria-hidden={flipped}
           tabIndex={flipped ? -1 : 0}
-          className="absolute inset-0 flex w-full items-center gap-4 overflow-hidden rounded-2xl border border-line glass-surface p-4 text-left shadow-[8px_10px_22px_rgb(0_0_0/0.18)] [backface-visibility:hidden]"
+          className="absolute inset-0 flex w-full items-center gap-4 overflow-hidden rounded-lg border border-line glass-surface p-4 text-left shadow-[8px_10px_22px_rgb(16_23_19/0.18)] [backface-visibility:hidden]"
         >
           <MemberAvatar member={member} size="md" />
           <span className="min-w-0">
@@ -441,9 +441,9 @@ function CrewProfileFlipCard({ member }: { member: Member }) {
         </button>
         <div
           aria-hidden={!flipped}
-          className={`absolute inset-0 flex flex-col overflow-hidden rounded-2xl border border-lavender/40 glass-surface ${
+          className={`absolute inset-0 flex flex-col overflow-hidden rounded-lg border border-lavender/40 glass-surface ${
             member.name === "Anil Kumar" ? "p-2.5 max-[360px]:p-1" : "p-2.5"
-          } shadow-[12px_16px_28px_rgb(0_0_0/0.24)] [backface-visibility:hidden] [transform:rotateY(180deg)] ${
+          } shadow-[12px_16px_28px_rgb(16_23_19/0.24)] [backface-visibility:hidden] [transform:rotateY(180deg)] ${
             flipped ? "" : "pointer-events-none"
           }`}
         >
@@ -572,7 +572,7 @@ export function Team({ team }: { team: Content["team"] }) {
                         ) : group.name === "Brand Ambassadors" ? (
                           <AmbassadorCard member={m} />
                         ) : (
-                          <div className="spotlight tilt relative flex h-full items-center gap-4 overflow-hidden rounded-2xl border border-line glass-surface p-4 transition-shadow hover:shadow-glow">
+                          <div className="spotlight tilt relative flex h-full items-center gap-4 overflow-hidden rounded-lg border border-line glass-surface p-4 transition-shadow hover:shadow-glow">
                             <MemberAvatar member={m} size="md" />
                             <div className="min-w-0">
                               <NameAndLink

@@ -83,7 +83,7 @@ export function ContactForm() {
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="space-y-2 text-sm font-medium">
-          <span>Full Name <span className="text-rose-400">*</span></span>
+          <span>Full Name <span className="text-gold">*</span></span>
           <Input
             name="name"
             autoComplete="name"
@@ -95,11 +95,11 @@ export function ContactForm() {
             onChange={() => clearFieldError("name")}
             className="h-12 rounded-xl border-line bg-background/70"
           />
-          {fieldErrors.name ? <span id="contact-name-error" className="block text-xs text-rose-400">{fieldErrors.name}</span> : null}
+          {fieldErrors.name ? <span id="contact-name-error" className="block text-xs text-gold">{fieldErrors.name}</span> : null}
         </label>
 
         <label className="space-y-2 text-sm font-medium">
-          <span>Email Address <span className="text-rose-400">*</span></span>
+          <span>Email Address <span className="text-gold">*</span></span>
           <Input
             name="email"
             type="email"
@@ -112,11 +112,11 @@ export function ContactForm() {
             onChange={() => clearFieldError("email")}
             className="h-12 rounded-xl border-line bg-background/70"
           />
-          {fieldErrors.email ? <span id="contact-email-error" className="block text-xs text-rose-400">{fieldErrors.email}</span> : null}
+          {fieldErrors.email ? <span id="contact-email-error" className="block text-xs text-gold">{fieldErrors.email}</span> : null}
         </label>
 
         <label className="space-y-2 text-sm font-medium sm:col-span-2">
-          <span>Subject <span className="text-rose-400">*</span></span>
+          <span>Subject <span className="text-gold">*</span></span>
           <Input
             name="subject"
             required
@@ -128,11 +128,11 @@ export function ContactForm() {
             onChange={() => clearFieldError("subject")}
             className="h-12 rounded-xl border-line bg-background/70"
           />
-          {fieldErrors.subject ? <span id="contact-subject-error" className="block text-xs text-rose-400">{fieldErrors.subject}</span> : null}
+          {fieldErrors.subject ? <span id="contact-subject-error" className="block text-xs text-gold">{fieldErrors.subject}</span> : null}
         </label>
 
         <label className="space-y-2 text-sm font-medium sm:col-span-2">
-          <span>Message <span className="text-rose-400">*</span></span>
+          <span>Message <span className="text-gold">*</span></span>
           <Textarea
             name="message"
             required
@@ -145,7 +145,7 @@ export function ContactForm() {
             onChange={() => clearFieldError("message")}
             className="min-h-36 resize-y rounded-xl border-line bg-background/70"
           />
-          {fieldErrors.message ? <span id="contact-message-error" className="block text-xs text-rose-400">{fieldErrors.message}</span> : null}
+          {fieldErrors.message ? <span id="contact-message-error" className="block text-xs text-gold">{fieldErrors.message}</span> : null}
         </label>
       </div>
 
@@ -160,7 +160,7 @@ export function ContactForm() {
       <Button
         type="submit"
         disabled={isPreparing}
-        className="h-12 w-full rounded-xl bg-gradient-to-r from-lavender to-violet text-base font-semibold text-white shadow-[0_8px_24px_rgb(110_82_235/0.28)] hover:brightness-110 disabled:cursor-wait disabled:opacity-70 sm:w-auto sm:min-w-56"
+        className="h-12 w-full rounded-xl bg-brand-gradient text-base font-semibold text-button-fg shadow-button hover:brightness-105 disabled:cursor-wait disabled:opacity-70 sm:w-auto sm:min-w-56"
       >
         {isPreparing ? (
           <>

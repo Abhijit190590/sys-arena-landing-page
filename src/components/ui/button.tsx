@@ -8,7 +8,7 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-brand-gradient text-warm-white shadow-button transition-[filter,box-shadow,transform] hover:brightness-110",
+          "bg-brand-gradient text-button-fg shadow-button transition-[filter,box-shadow,transform] hover:brightness-105",
         outline: "bg-transparent text-lavender hover:bg-elevated",
       },
     },

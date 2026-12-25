@@ -87,7 +87,7 @@ function ServicesContent({ services }: { services: Content["services"] }) {
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {offers.map(({ icon, title, text, tag, href }) => (
                 <li key={title}>
-                  <article className="group/offer relative flex h-full min-h-44 flex-col rounded-2xl border border-line bg-page/45 p-4 transition-[transform,border-color,background-color] duration-300 hover:-translate-y-0.5 hover:border-gold/45 hover:bg-surface/90 sm:p-5">
+                  <article className="group/offer relative flex h-full min-h-44 flex-col rounded-lg border border-line bg-page/45 p-4 transition-[transform,border-color,background-color] duration-300 hover:-translate-y-0.5 hover:border-gold/45 hover:bg-surface/90 sm:p-5">
                     <div className="flex items-start justify-between gap-3">
                       <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-gold/25 bg-cyan/10 text-cyan transition-colors group-hover/offer:border-gold/50">
                         <ContentIcon name={icon} className="size-5" />
@@ -131,12 +131,8 @@ function ServicesContent({ services }: { services: Content["services"] }) {
 
           <Card
             data-hub-panel
-            className="relative flex h-full min-h-[420px] flex-col overflow-hidden border-gold/20 bg-linear-to-br from-surface/95 via-deep to-page p-6 sm:p-8"
+            className="relative flex h-full min-h-[420px] flex-col overflow-hidden border-gold/20 bg-deep p-6 sm:p-8"
           >
-            <div
-              className="pointer-events-none absolute -right-20 -top-20 size-64 rounded-full bg-cyan/10 blur-3xl"
-              aria-hidden="true"
-            />
             <div className="relative flex items-center justify-between gap-4">
               <SectionLabel>For Freelancers</SectionLabel>
               <span className="grid size-10 place-items-center rounded-full border border-gold/30 bg-gold/10 text-gold">
@@ -150,8 +146,8 @@ function ServicesContent({ services }: { services: Content["services"] }) {
               {FREELANCER_DESCRIPTION}
             </p>
 
-            <div className="relative mt-8 flex min-h-28 items-center gap-4 overflow-hidden rounded-2xl border border-gold/20 bg-page/45 px-5 py-4">
-              <span className="h-10 w-px shrink-0 bg-linear-to-b from-transparent via-gold to-transparent" aria-hidden="true" />
+            <div className="relative mt-8 flex min-h-28 items-center gap-4 overflow-hidden rounded-lg border border-gold/20 bg-page/45 px-5 py-4">
+              <span className="h-10 w-px shrink-0 bg-gold/40" aria-hidden="true" />
               <div>
                 <p className="font-mono text-[10px] font-semibold tracking-[0.2em] text-gold">
                   THE NEXT CHAPTER

@@ -39,8 +39,6 @@ export function Contact({ contact, site }: { contact: Content["contact"]; site: 
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative isolate overflow-hidden border-t border-line bg-deep px-4 py-20 sm:px-6 lg:px-8 sm:py-24">
-      <div className="pointer-events-none absolute -left-40 top-12 -z-10 size-[30rem] rounded-full bg-violet/10 blur-3xl" aria-hidden="true" />
-      <div className="pointer-events-none absolute -right-40 bottom-0 -z-10 size-[28rem] rounded-full bg-cyan/10 blur-3xl" aria-hidden="true" />
       <div className="mx-auto grid max-w-site items-start gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
         <Reveal className="relative">
           <div className="relative">
@@ -58,7 +56,7 @@ export function Contact({ contact, site }: { contact: Content["contact"]; site: 
                   <a
                     href={href}
                     {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="group flex min-h-20 items-center gap-4 rounded-2xl border border-line glass-surface p-4 transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-lavender/40 hover:shadow-glow motion-reduce:transform-none motion-reduce:transition-none"
+                    className="group flex min-h-20 items-center gap-4 rounded-lg border border-line glass-surface p-4 transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-lavender/40 hover:shadow-glow motion-reduce:transform-none motion-reduce:transition-none"
                   >
                     <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-violet/15 text-lavender transition-colors group-hover:bg-violet/25">
                       {icon}

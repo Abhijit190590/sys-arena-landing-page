@@ -81,15 +81,6 @@ export function Hero({ hero }: { hero: Content["hero"] }) {
         className="bg-grid pointer-events-none absolute inset-0"
         aria-hidden="true"
       />
-      <div
-        className="pointer-events-none absolute -left-40 -top-40 size-[32rem] rounded-full bg-violet/15 blur-3xl"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -right-40 top-20 size-[28rem] rounded-full bg-cyan/10 blur-3xl"
-        aria-hidden="true"
-      />
-
       <div className="relative z-10 mx-auto flex max-w-site flex-col px-4 py-8 sm:px-6 sm:py-10 lg:min-h-[calc(100svh-4rem)] lg:px-8 lg:py-5">
         <div className="grid flex-1 items-center gap-4 lg:grid-cols-[minmax(0,1.08fr)_minmax(320px,.92fr)]">
           <div className="max-w-2xl lg:-translate-y-5">
@@ -155,10 +146,6 @@ export function Hero({ hero }: { hero: Content["hero"] }) {
             data-hero-logo
             className="relative flex items-center justify-center"
           >
-            <div
-              className="pointer-events-none absolute size-[80%] rounded-full bg-violet/12 blur-3xl"
-              aria-hidden="true"
-            />
             <div className="transition-transform duration-300 ease-out hover:scale-[1.02] motion-reduce:transform-none motion-reduce:transition-none">
               <HeroScene />
             </div>

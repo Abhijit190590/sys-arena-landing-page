@@ -105,7 +105,7 @@ export function Navbar({
         ref={progressRef}
         aria-hidden="true"
         style={{ transform: "scaleX(0)" }}
-        className="pointer-events-none absolute inset-x-0 -bottom-px h-0.5 origin-left bg-linear-to-r from-royal via-rose to-gold"
+        className="pointer-events-none absolute inset-x-0 -bottom-px h-0.5 origin-left bg-gold"
       />
       {/* Three grid columns keep the desktop links centered independently of the side content. */}
       <nav

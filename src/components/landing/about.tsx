@@ -34,13 +34,13 @@ export function About({
 
         <div className="grid items-stretch gap-5 lg:grid-cols-[1.08fr_0.92fr]">
           <Reveal className="h-full">
-            <div className="h-full rounded-3xl border border-line glass-surface p-6 sm:p-8">
+            <div className="h-full rounded-xl border border-line glass-surface p-6 sm:p-8">
               <SectionLabel>About SYS-Arena</SectionLabel>
               <h3 className="mt-2 text-2xl font-semibold sm:text-3xl">Who We Are</h3>
 
               <ul className="mt-5 grid gap-3 sm:grid-cols-3">
                 {about.pillars.map(({ icon, title, text }) => (
-                  <li key={title} className="rounded-2xl border border-line bg-page/70 p-4">
+                  <li key={title} className="rounded-lg border border-line bg-page/70 p-4">
                     <span className="grid size-10 place-items-center rounded-xl bg-violet/15 text-lavender">
                       <ContentIcon name={icon} className="size-5" />
                     </span>
@@ -54,7 +54,7 @@ export function About({
 
           <div className="grid gap-5">
             <Reveal>
-              <div className="overflow-hidden rounded-3xl border border-line bg-deep">
+              <div className="overflow-hidden rounded-xl border border-line bg-deep">
                 <div className="bg-grid relative flex h-28 items-center justify-center sm:h-32">
                   <Image
                     src="/logo-mark.png"
@@ -82,7 +82,7 @@ export function About({
             <div className="grid gap-3 sm:grid-cols-2">
               {[vision, purpose, community].filter((point) => point !== undefined).map((point, index) => (
                 <Reveal key={point.title} className={index === 2 ? "sm:col-span-2" : ""}>
-                  <article className="h-full rounded-2xl border border-line glass-surface p-5">
+                  <article className="h-full rounded-lg border border-line glass-surface p-5">
                     <div className="flex items-center gap-3">
                       <span className="grid size-9 place-items-center rounded-lg border border-lavender/30 bg-violet/15 text-lavender">
                         <ContentIcon name={point.icon} className="size-5" />
@@ -97,7 +97,7 @@ export function About({
           </div>
         </div>
 
-        <Reveal className="mt-8 flex flex-col items-start justify-between gap-5 rounded-3xl border border-lavender/20 bg-linear-to-r from-violet/15 via-surface to-cyan/10 p-6 sm:flex-row sm:items-center sm:p-8">
+        <Reveal className="mt-8 flex flex-col items-start justify-between gap-5 rounded-xl border border-line bg-surface p-6 sm:flex-row sm:items-center sm:p-8">
           <div>
             <h3 className="text-2xl font-bold sm:text-3xl">Be part of the arena.</h3>
             <p className="mt-2 text-muted">Find your next event and join the community.</p>

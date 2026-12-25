@@ -35,10 +35,10 @@ const GAME_ART: Record<string, { src: string; alt: string; position: string }> =
 };
 
 const ACCENTS: Record<Content["games"]["items"][number]["accent"], { wash: string; text: string }> = {
-  violet: { wash: "from-violet/25", text: "text-lavender" },
-  cyan: { wash: "from-cyan/20", text: "text-cyan" },
-  fuchsia: { wash: "from-fuchsia/25", text: "text-fuchsia" },
-  indigo: { wash: "from-indigo/20", text: "text-lavender" },
+  violet: { wash: "bg-violet/12", text: "text-lavender" },
+  cyan: { wash: "bg-cyan/10", text: "text-cyan" },
+  fuchsia: { wash: "bg-fuchsia/12", text: "text-fuchsia" },
+  indigo: { wash: "bg-indigo/10", text: "text-lavender" },
 };
 
 export function Games({ games }: { games: Content["games"] }) {
@@ -72,7 +72,7 @@ export function Games({ games }: { games: Content["games"] }) {
             return (
               <li key={game.name}>
                 <Reveal>
-                  <article className="spotlight tilt group relative mx-auto h-[360px] w-full max-w-[320px] overflow-hidden rounded-3xl border border-line bg-surface shadow-[0_18px_48px_rgb(0_0_0/0.28)] transition-[transform,border-color,box-shadow] duration-500 hover:-translate-y-1 hover:border-gold/45 hover:shadow-[0_24px_58px_rgb(0_0_0/0.4)] motion-reduce:transform-none motion-reduce:transition-none sm:h-[400px] lg:h-[430px]">
+                  <article className="spotlight tilt group relative mx-auto h-[360px] w-full max-w-[320px] overflow-hidden rounded-lg border border-line bg-surface shadow-[0_18px_48px_rgb(16_23_19/0.28)] transition-[transform,border-color,box-shadow] duration-500 hover:-translate-y-1 hover:border-gold/45 hover:shadow-[0_24px_58px_rgb(16_23_19/0.4)] motion-reduce:transform-none motion-reduce:transition-none sm:h-[400px] lg:h-[430px]">
                     <Image
                       src={art.src}
                       alt={art.alt}
@@ -81,7 +81,7 @@ export function Games({ games }: { games: Content["games"] }) {
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none"
                       style={{ objectPosition: art.position }}
                     />
-                    <div className={`absolute inset-0 bg-linear-to-br ${accent.wash} via-transparent to-transparent opacity-50 transition-opacity duration-500 group-hover:opacity-75`} aria-hidden="true" />
+                    <div className={`absolute inset-0 ${accent.wash} opacity-50 transition-opacity duration-500 group-hover:opacity-75`} aria-hidden="true" />
                     <div className="absolute inset-0 bg-linear-to-t from-deep via-deep/35 to-deep/5 transition-colors duration-500 group-hover:from-deep/95" aria-hidden="true" />
                     <div className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6">
                       <span className="mb-3 block h-px w-10 bg-gold/80 transition-[width] duration-500 group-hover:w-16" aria-hidden="true" />

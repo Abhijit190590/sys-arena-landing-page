@@ -5,38 +5,38 @@
 :root {
   color-scheme: dark;
   --font-sans: Arial, Helvetica, sans-serif;
-  --brand-gradient: linear-gradient(110deg, #5268e8, #36b7cc 58%, #d6ad5b);
-  --c-page: #07090f;
-  --c-deep: #0b0f18;
-  --c-surface: #111824;
-  --c-elevated: #182230;
-  --c-line: rgb(144 160 184 / 0.18);
-  --c-fg: #f5f7fa;
-  --c-muted: #abb8c8;
-  --c-label: #7d899c;
-  --c-violet: #5268e8;
-  --c-indigo: #3e50c7;
-  --c-lavender: #aab7ff;
-  --c-fuchsia: #d9b46a;
-  --c-cyan: #72d4dd;
-  --c-live: #2db8a8;
-  --c-live-fg: #051310;
-  --c-button-fg: #f7faff;
-  --c-royal: #5268e8;
-  --c-rose: #d9b46a;
-  --c-gold: #d6ad5b;
-  --c-warm-white: #f5f7fa;
-  --c-espresso: #05070b;
-  --c-logo-green: #178b70;
-  --c-logo-mint: #61b889;
-  --c-logo-red: #cc5364;
-  --c-taupe: #8994a6;
-  --c-nav-shadow: rgb(0 0 0 / 0.36);
-  --c-scrollbar-track: #07090f;
-  --c-scrollbar-thumb: #5268e8;
-  --c-scrollbar-hover: #72d4dd;
-  --c-selection: #5268e8;
-  --c-selection-text: #f5f7fa;
+  --brand-gradient: linear-gradient(90deg, #c5f36a, #c5f36a);
+  --c-page: #101713;
+  --c-deep: #101713;
+  --c-surface: #1d3028;
+  --c-elevated: #1d3028;
+  --c-line: rgba(168, 181, 160, 0.16);
+  --c-fg: #f1efe7;
+  --c-muted: #929d94;
+  --c-label: #929d94;
+  --c-violet: #c5f36a;
+  --c-indigo: #1d3028;
+  --c-lavender: #a8b5a0;
+  --c-fuchsia: #a8b5a0;
+  --c-cyan: #a8b5a0;
+  --c-live: #c5f36a;
+  --c-live-fg: #101713;
+  --c-button-fg: #101713;
+  --c-royal: #c5f36a;
+  --c-rose: #a8b5a0;
+  --c-gold: #c5f36a;
+  --c-warm-white: #f1efe7;
+  --c-espresso: #101713;
+  --c-logo-green: #a8b5a0;
+  --c-logo-mint: #c5f36a;
+  --c-logo-red: #a8b5a0;
+  --c-taupe: #929d94;
+  --c-nav-shadow: rgb(16 23 19 / 0.52);
+  --c-scrollbar-track: #101713;
+  --c-scrollbar-thumb: #c5f36a;
+  --c-scrollbar-hover: #a8b5a0;
+  --c-selection: #c5f36a;
+  --c-selection-text: #101713;
 }
 
 @layer base {
@@ -48,20 +48,8 @@
     @apply font-sans text-fg antialiased;
     overflow-x: clip;
     background-color: var(--c-page);
-    background-image:
-      radial-gradient(ellipse at 12% 9%, rgb(82 104 232 / 0.08), transparent 34rem),
-      radial-gradient(ellipse at 88% 26%, rgb(54 183 204 / 0.06), transparent 38rem),
-      radial-gradient(ellipse at 54% 76%, rgb(62 80 199 / 0.05), transparent 42rem),
-      url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .75 0 0 0 0 .7 0 0 0 .045 0'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
-    /* Scroll (not fixed) by default: fixed attachment forces full-page repaints on every scroll
-       frame and mobile browsers ignore it anyway. Fine pointer devices keep the parallax look. */
-    background-attachment: scroll;
-    background-size: auto, auto, auto, 180px 180px;
-  }
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    body {
-      background-attachment: fixed;
-    }
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .66 0 0 0 0 .71 0 0 0 0 .63 0 0 0 .035 0'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
   }
   h1,
   h2,
@@ -122,7 +110,7 @@ html::-webkit-scrollbar-thumb:hover {
 }
 
 @utility bg-warm-gradient {
-  background-image: linear-gradient(125deg, #111824, #07090f 52%, #0b1423);
+  background-color: var(--c-deep);
 }
 
 @utility bg-grid {
@@ -135,22 +123,20 @@ html::-webkit-scrollbar-thumb:hover {
 
 @utility glass-surface {
   background-color: var(--c-surface);
-  /* Kept modest: many stacked blurred surfaces would otherwise cost GPU time on every scroll. */
-  backdrop-filter: blur(10px);
-  box-shadow: inset 0 1px color-mix(in srgb, var(--c-fg) 5%, transparent);
+  box-shadow: none;
 }
 
 .royal-footer {
-  --c-fg: #f5f7fa;
-  --c-muted: #abb8c8;
-  --c-line: rgb(144 160 184 / 0.18);
-  --c-lavender: #aab7ff;
-  --c-gold: #d6ad5b;
-  --c-deep: #0b0f18;
+  --c-fg: #f1efe7;
+  --c-muted: #929d94;
+  --c-line: rgba(168, 181, 160, 0.16);
+  --c-lavender: #a8b5a0;
+  --c-gold: #c5f36a;
+  --c-deep: #101713;
 }
 
 .royal-footer .brand-accent {
-  color: #d6ad5b;
+  color: #c5f36a;
 }
 
 .brand-mark-icon {
@@ -176,28 +162,11 @@ section#home::after {
 }
 
 section#home::before {
-  background:
-    linear-gradient(164deg, transparent 31%, rgb(82 104 232 / 0.04) 35%, rgb(82 104 232 / 0.11) 37%, rgb(62 80 199 / 0.15) 39%, transparent 44%),
-    linear-gradient(166deg, transparent 39%, rgb(214 173 91 / 0.035) 42%, rgb(214 173 91 / 0.12) 43%, rgb(54 183 204 / 0.13) 44%, rgb(82 104 232 / 0.08) 47%, transparent 52%),
-    linear-gradient(168deg, transparent 49%, rgb(7 9 15 / 0.36) 52%, rgb(54 183 204 / 0.08) 54%, rgb(214 173 91 / 0.055) 55%, transparent 60%),
-    radial-gradient(ellipse at 74% 48%, rgb(82 104 232 / 0.11), transparent 36%);
-  filter: blur(1px);
-  transform: rotate(-5deg) scale(1.05);
-  animation: metallic-drift 28s ease-in-out infinite alternate;
+  background: radial-gradient(ellipse at 76% 30%, rgb(197 243 106 / 0.045), transparent 32rem);
 }
 
 section#home::after {
-  inset: 5% -5% auto 38%;
-  height: 75%;
-  background:
-    radial-gradient(circle at 22% 35%, rgb(170 183 255 / 0.28) 0 1px, transparent 2px),
-    radial-gradient(circle at 69% 24%, rgb(214 173 91 / 0.24) 0 1px, transparent 2px),
-    radial-gradient(circle at 83% 72%, rgb(114 212 221 / 0.24) 0 1px, transparent 2px),
-    radial-gradient(circle at 42% 78%, rgb(214 173 91 / 0.18) 0 1px, transparent 2px),
-    radial-gradient(ellipse at 56% 44%, rgb(54 183 204 / 0.05), transparent 42%),
-    radial-gradient(ellipse at 78% 58%, rgb(82 104 232 / 0.05), transparent 34%);
-  filter: blur(22px);
-  animation: ambient-float 19s ease-in-out infinite alternate;
+  display: none;
 }
 
 #about,
@@ -205,44 +174,22 @@ section#home::after {
 #why,
 #team,
 #faq {
-  background-image: radial-gradient(ellipse at 50% 40%, rgb(82 104 232 / 0.04), transparent 65%);
+  background-color: var(--c-surface);
 }
 
 #freelance,
 #offers {
-  background-image:
-    radial-gradient(ellipse at 16% 50%, rgb(54 183 204 / 0.055), transparent 48%),
-    linear-gradient(180deg, rgb(17 24 36 / 0.48), rgb(7 9 15 / 0.16));
+  background-color: var(--c-surface);
 }
 
 #events,
 #games,
 #partners {
-  background-image: radial-gradient(ellipse at 78% 46%, rgb(82 104 232 / 0.05), transparent 58%);
+  background-color: var(--c-page);
 }
 
 #contact {
-  background-image:
-    radial-gradient(ellipse at 82% 25%, rgb(214 173 91 / 0.05), transparent 36rem),
-    radial-gradient(ellipse at 12% 72%, rgb(54 183 204 / 0.055), transparent 34rem);
-}
-
-@keyframes metallic-drift {
-  from {
-    transform: translate3d(-1.5%, -1%, 0) rotate(-5deg) scale(1.05);
-  }
-  to {
-    transform: translate3d(1.5%, 1%, 0) rotate(-2deg) scale(1.08);
-  }
-}
-
-@keyframes ambient-float {
-  from {
-    transform: translate3d(-2%, 1%, 0) scale(0.98);
-  }
-  to {
-    transform: translate3d(2%, -1%, 0) scale(1.04);
-  }
+  background-color: var(--c-page);
 }
 
 /* Set for one frame by the theme toggle so the whole page changes colour at once. */
@@ -327,7 +274,7 @@ section#home::after {
   position: absolute;
   top: 50%;
   left: 50%;
-  border: 1px solid rgb(114 212 221 / 0.32);
+  border: 1px solid rgb(197 243 106 / 0.22);
   border-radius: 50%;
   transform-style: preserve-3d;
 }
@@ -339,13 +286,13 @@ section#home::after {
 .hero-orbit--diagonal-a {
   width: 70%;
   height: 94%;
-  border-color: rgb(12 98 103 / 0.5);
+  border-color: rgb(168 181 160 / 0.28);
   transform: translate(-50%, -50%) rotateY(55deg) rotateZ(48deg);
 }
 .hero-orbit--diagonal-b {
   width: 70%;
   height: 94%;
-  border-color: rgb(214 173 91 / 0.24);
+  border-color: rgb(168 181 160 / 0.18);
   transform: translate(-50%, -50%) rotateY(-55deg) rotateZ(-48deg);
 }
 .hero-orbit__highlight {
@@ -355,7 +302,7 @@ section#home::after {
   background: conic-gradient(
     from 0deg,
     transparent 0deg 315deg,
-    rgb(214 173 91 / 0.72) 339deg 348deg,
+    rgb(197 243 106 / 0.55) 339deg 348deg,
     transparent 360deg
   );
   mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));

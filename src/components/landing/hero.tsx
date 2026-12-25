@@ -1,9 +1,10 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import Link from "next/link";
 import { ContentIcon } from "@/components/landing/content-icon";
 import { RichTitle } from "@/components/landing/rich-title";
@@ -18,25 +19,38 @@ const HeroScene = dynamic(
     ),
   {
     ssr: false,
-    loading: () => (
-      <div
-        className="scene3d relative aspect-square w-72 max-w-full sm:w-[360px] lg:w-[440px]"
-        role="img"
-        aria-label="SYS-ARENA logo"
-      >
-        <div className="hero-orbits" aria-hidden="true">
-          <span className="hero-orbit hero-orbit--horizontal" />
-          <span className="hero-orbit hero-orbit--diagonal-a" />
-          <span className="hero-orbit hero-orbit--diagonal-b" />
-        </div>
-        <span className="hero-logo-fallback" aria-hidden="true" />
-      </div>
-    ),
+    loading: () => <HeroFallback />,
   },
 );
 
+function HeroFallback() {
+  return (
+    <div
+      className="scene3d relative aspect-square w-72 max-w-full sm:w-[360px] lg:w-[440px]"
+      role="img"
+      aria-label="SYS-ARENA logo"
+    >
+      <div className="hero-orbits" aria-hidden="true">
+        <span className="hero-orbit hero-orbit--horizontal" />
+        <span className="hero-orbit hero-orbit--diagonal-a" />
+        <span className="hero-orbit hero-orbit--diagonal-b" />
+      </div>
+      <Image
+        src="/logo-mark.png"
+        alt=""
+        width={256}
+        height={256}
+        priority
+        className="hero-logo-fallback"
+        aria-hidden="true"
+      />
+    </div>
+  );
+}
+
 export function Hero({ hero }: { hero: Content["hero"] }) {
   const ref = useRef<HTMLElement>(null);
+  const [sceneReady, setSceneReady] = useState(false);
 
   useEffect(() => {
     if (
@@ -145,9 +159,15 @@ export function Hero({ hero }: { hero: Content["hero"] }) {
           <div
             data-hero-logo
             className="relative flex items-center justify-center"
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse") setSceneReady(true);
+            }}
+            onPointerDown={(event) => {
+              if (event.pointerType === "touch") setSceneReady(true);
+            }}
           >
             <div className="transition-transform duration-300 ease-out hover:scale-[1.02] motion-reduce:transform-none motion-reduce:transition-none">
-              <HeroScene />
+              {sceneReady ? <HeroScene /> : <HeroFallback />}
             </div>
           </div>
         </div>

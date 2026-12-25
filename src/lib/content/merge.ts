@@ -1,5 +1,6 @@
 import { DEFAULT_CONTENT } from "@/lib/content/defaults";
-import { BLOCK_KEYS, SECTION_IDS, schemas, type BlockKey, type Content } from "@/lib/content/schema";
+import { BLOCK_KEYS, SECTION_IDS, type BlockKey, type Content } from "@/lib/content/schema";
+import { schemas } from "@/lib/content/schema.server";
 
 export type BlockRow = { key: string; data: unknown };
 type Sections = Content["layout"]["sections"];

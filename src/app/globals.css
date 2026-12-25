@@ -310,8 +310,12 @@ section#home::after {
 .hero-logo-fallback {
   position: absolute;
   z-index: 1;
-  inset: 0;
-  background: url("/logo-mark.png") center / 66% 75% no-repeat;
+  top: 50%;
+  left: 50%;
+  width: 66%;
+  height: 75%;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
   transition: opacity 0.18s ease;
 }
 .hero-logo-canvas {

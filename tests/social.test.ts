@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_CONTENT } from "@/lib/content/defaults";
-import { schemas } from "@/lib/content/schema";
+import { schemas } from "@/lib/content/schema.server";
 import { socialLinks } from "@/lib/social";
 
 const site = DEFAULT_CONTENT.site;

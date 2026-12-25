@@ -1,20 +1,20 @@
 import { z } from "zod";
+import {
+  PROJECT_BUDGETS,
+  PROJECT_TYPES,
+  type ProjectInquiry,
+  type ProjectInquiryState,
+  type ProjectInquiryValues,
+} from "@/lib/project-inquiry-values";
 
-export const PROJECT_TYPES = [
-  "Website Development",
-  "UI/UX Design",
-  "Custom Solution",
-  "Media & Creative Services",
-  "Other",
-] as const;
-
-export const PROJECT_BUDGETS = [
-  "Under ₹5,000",
-  "₹5,000–₹15,000",
-  "₹15,000–₹30,000",
-  "₹30,000+",
-  "Not Decided Yet",
-] as const;
+export {
+  PROJECT_BUDGETS,
+  PROJECT_TYPES,
+  readProjectInquiry,
+  type ProjectInquiry,
+  type ProjectInquiryState,
+  type ProjectInquiryValues,
+} from "@/lib/project-inquiry-values";
 
 export const projectInquirySchema = z.object({
   fullName: z.string().trim().min(2, "Please enter your full name").max(100, "Name must be 100 characters or fewer"),
@@ -36,28 +36,6 @@ export const projectInquirySchema = z.object({
       }
     }, "Please enter a valid website URL"),
 });
-
-export type ProjectInquiry = z.infer<typeof projectInquirySchema>;
-export type ProjectInquiryValues = Record<keyof ProjectInquiry, string>;
-export type ProjectInquiryState = {
-  status: "idle" | "success" | "error";
-  message?: string;
-  fieldErrors?: Partial<Record<keyof ProjectInquiry, string>>;
-  values?: Partial<ProjectInquiryValues>;
-};
-
-export function readProjectInquiry(form: FormData): ProjectInquiryValues {
-  const get = (key: keyof ProjectInquiry) => String(form.get(key) ?? "");
-  return {
-    fullName: get("fullName"),
-    email: get("email"),
-    contactNumber: get("contactNumber"),
-    projectType: get("projectType"),
-    estimatedBudget: get("estimatedBudget"),
-    projectDescription: get("projectDescription"),
-    referenceLink: get("referenceLink"),
-  };
-}
 
 export function parseProjectInquiry(values: ProjectInquiryValues) {
   const result = projectInquirySchema.safeParse(values);

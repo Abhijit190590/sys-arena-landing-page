@@ -5,7 +5,8 @@ import { splitHighlights } from "@/lib/content/highlights";
 import { DEFAULT_CONTENT } from "@/lib/content/defaults";
 import { mergeContent, placeNewSections, sectionIsVisible } from "@/lib/content/merge";
 import { href } from "@/lib/content/primitives";
-import { BLOCK_KEYS, schemas, type BlockKey } from "@/lib/content/schema";
+import { BLOCK_KEYS, type BlockKey } from "@/lib/content/schema";
+import { schemas } from "@/lib/content/schema.server";
 import { buildSeedSql } from "@/lib/content/seed-sql";
 import { visibleMembers } from "@/lib/team";
 

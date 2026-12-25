@@ -12,7 +12,7 @@ import {
   readProjectInquiry,
   type ProjectInquiry,
   type ProjectInquiryState,
-} from "@/lib/project-inquiry";
+} from "@/lib/project-inquiry-values";
 
 const INITIAL_STATE: ProjectInquiryState = { status: "idle" };
 

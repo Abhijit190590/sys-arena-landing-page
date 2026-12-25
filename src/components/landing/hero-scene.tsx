@@ -2,13 +2,14 @@
 
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
+import Image from "next/image";
 import * as THREE from "three";
 
 /** A cursor-responsive emblem with a subtle floating motion. */
 export function HeroScene() {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const fallbackRef = useRef<HTMLSpanElement>(null);
+  const fallbackRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -202,7 +203,16 @@ export function HeroScene() {
           <span className="hero-orbit__highlight" data-orbit-highlight />
         </span>
       </div>
-      <span ref={fallbackRef} className="hero-logo-fallback" aria-hidden="true" />
+      <Image
+        ref={fallbackRef}
+        src="/logo-mark.png"
+        alt=""
+        width={256}
+        height={256}
+        priority
+        className="hero-logo-fallback"
+        aria-hidden="true"
+      />
       <canvas ref={canvasRef} className="hero-logo-canvas relative z-10 h-full w-full" aria-hidden="true" />
     </div>
   );

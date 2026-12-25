@@ -89,7 +89,7 @@ function FounderCard({ member, groupBlurb }: { member: Member; groupBlurb: strin
 
   return (
     <article
-      className="group relative h-[390px] rounded-xl [perspective:1200px] shadow-[0_10px_28px_rgb(16_23_19/0.16)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:translate-x-1 hover:shadow-[0_12px_34px_rgb(16_23_19/0.24)] motion-reduce:transform-none motion-reduce:transition-none sm:h-[500px]"
+      className="group relative h-[390px] rounded-xl [perspective:1200px] shadow-[0_10px_28px_rgb(10_8_13/0.16)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:translate-x-1 hover:shadow-[0_12px_34px_rgb(10_8_13/0.24)] motion-reduce:transform-none motion-reduce:transition-none sm:h-[500px]"
     >
       <div
         className="relative h-full w-full rounded-xl transition-transform duration-500 [transform-style:preserve-3d] motion-reduce:transition-none"
@@ -102,7 +102,7 @@ function FounderCard({ member, groupBlurb }: { member: Member; groupBlurb: strin
           aria-label={`View details for ${member.name}`}
           tabIndex={flipped ? -1 : 0}
           aria-hidden={flipped}
-          className="absolute inset-0 flex w-full flex-col overflow-hidden rounded-xl border border-line glass-surface text-left shadow-[8px_10px_22px_rgb(16_23_19/0.18)] [backface-visibility:hidden]"
+          className="absolute inset-0 flex w-full flex-col overflow-hidden rounded-xl border border-line glass-surface text-left shadow-[8px_10px_22px_rgb(10_8_13/0.18)] [backface-visibility:hidden]"
         >
           <span className="relative block aspect-square w-full shrink-0 overflow-hidden bg-deep">
             {photo ? (
@@ -238,13 +238,13 @@ function TechCard({
       onFocus={onActivate}
       aria-label={`${flipped ? "Show profile summary for" : "View details for"} ${member.name}`}
       aria-pressed={flipped}
-      className="group relative mx-auto h-56 w-full max-w-[360px] rounded-lg text-left [perspective:1200px] shadow-[0_10px_28px_rgb(16_23_19/0.16)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:translate-x-1 hover:shadow-[0_12px_34px_rgb(16_23_19/0.24)] focus-visible:-translate-y-1 motion-reduce:transform-none motion-reduce:transition-none"
+      className="group relative mx-auto h-56 w-full max-w-[360px] rounded-lg text-left [perspective:1200px] shadow-[0_10px_28px_rgb(10_8_13/0.16)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:translate-x-1 hover:shadow-[0_12px_34px_rgb(10_8_13/0.24)] focus-visible:-translate-y-1 motion-reduce:transform-none motion-reduce:transition-none"
     >
       <span
         className="relative block h-full w-full rounded-lg transition-transform duration-500 [transform-style:preserve-3d] group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transition-none"
         style={{ transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)" }}
       >
-        <span className="absolute inset-0 flex items-center gap-3 overflow-hidden rounded-lg border border-line glass-surface p-3 shadow-[8px_10px_22px_rgb(16_23_19/0.18)] [backface-visibility:hidden] transition-[border-color,box-shadow] group-hover:border-lavender/40 group-hover:shadow-[12px_16px_28px_rgb(16_23_19/0.24)]">
+        <span className="absolute inset-0 flex items-center gap-3 overflow-hidden rounded-lg border border-line glass-surface p-3 shadow-[8px_10px_22px_rgb(10_8_13/0.18)] [backface-visibility:hidden] transition-[border-color,box-shadow] group-hover:border-lavender/40 group-hover:shadow-[12px_16px_28px_rgb(10_8_13/0.24)]">
           <MemberAvatar member={member} size="md" />
           <span className="min-w-0">
             <span className="block break-words font-heading text-base font-semibold leading-tight">{member.name}</span>
@@ -252,7 +252,7 @@ function TechCard({
             <span className="mt-2 block font-mono text-[9px] uppercase tracking-wider text-lavender">Click to view profile</span>
           </span>
         </span>
-        <span className={`absolute inset-0 flex flex-col justify-center overflow-hidden rounded-lg border border-lavender/40 glass-surface ${responsibilities.length > 0 ? "p-1.5" : "p-4"} shadow-[12px_16px_28px_rgb(16_23_19/0.24)] [backface-visibility:hidden] [transform:rotateY(180deg)]`}>
+        <span className={`absolute inset-0 flex flex-col justify-center overflow-hidden rounded-lg border border-lavender/40 glass-surface ${responsibilities.length > 0 ? "p-1.5" : "p-4"} shadow-[12px_16px_28px_rgb(10_8_13/0.24)] [backface-visibility:hidden] [transform:rotateY(180deg)]`}>
           <span className={`font-heading ${responsibilities.length > 0 ? "text-base leading-5" : "text-lg"} font-semibold`}>{member.name}</span>
           {responsibilities.length > 0 ? (
             <>
@@ -425,7 +425,7 @@ function CrewProfileFlipCard({ member }: { member: Member }) {
           aria-label={`View details for ${member.name}`}
           aria-hidden={flipped}
           tabIndex={flipped ? -1 : 0}
-          className="absolute inset-0 flex w-full items-center gap-4 overflow-hidden rounded-lg border border-line glass-surface p-4 text-left shadow-[8px_10px_22px_rgb(16_23_19/0.18)] [backface-visibility:hidden]"
+          className="absolute inset-0 flex w-full items-center gap-4 overflow-hidden rounded-lg border border-line glass-surface p-4 text-left shadow-[8px_10px_22px_rgb(10_8_13/0.18)] [backface-visibility:hidden]"
         >
           <MemberAvatar member={member} size="md" />
           <span className="min-w-0">
@@ -443,7 +443,7 @@ function CrewProfileFlipCard({ member }: { member: Member }) {
           aria-hidden={!flipped}
           className={`absolute inset-0 flex flex-col overflow-hidden rounded-lg border border-lavender/40 glass-surface ${
             member.name === "Anil Kumar" ? "p-2.5 max-[360px]:p-1" : "p-2.5"
-          } shadow-[12px_16px_28px_rgb(16_23_19/0.24)] [backface-visibility:hidden] [transform:rotateY(180deg)] ${
+          } shadow-[12px_16px_28px_rgb(10_8_13/0.24)] [backface-visibility:hidden] [transform:rotateY(180deg)] ${
             flipped ? "" : "pointer-events-none"
           }`}
         >

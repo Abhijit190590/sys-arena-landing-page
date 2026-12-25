@@ -2,8 +2,6 @@
 
 import { ArrowRight, Clock3 } from "lucide-react";
 import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ContentIcon } from "@/components/landing/content-icon";
 import { RichTitle } from "@/components/landing/rich-title";
 import { SectionHeading, SectionLabel } from "@/components/landing/section-heading";
@@ -36,25 +34,39 @@ function ServicesContent({ services }: { services: Content["services"] }) {
     const section = sectionRef.current;
     if (!section) return;
 
-    gsap.registerPlugin(ScrollTrigger);
-    const media = gsap.matchMedia();
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      const panels = gsap.utils.toArray<HTMLElement>("[data-hub-panel]", section);
-      gsap.fromTo(
-        panels,
-        { autoAlpha: 0, y: 24 },
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.75,
-          stagger: 0.13,
-          ease: "power2.out",
-          scrollTrigger: { trigger: section, start: "top 76%", once: true },
-        },
-      );
-    });
+    let active = true;
+    let media: ReturnType<typeof import("gsap")["gsap"]["matchMedia"]> | undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      observer.disconnect();
+      void Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ gsap }, { ScrollTrigger }]) => {
+        if (!active) return;
+        gsap.registerPlugin(ScrollTrigger);
+        media = gsap.matchMedia();
+        media.add("(prefers-reduced-motion: no-preference)", () => {
+          const panels = gsap.utils.toArray<HTMLElement>("[data-hub-panel]", section);
+          gsap.fromTo(
+            panels,
+            { autoAlpha: 0, y: 24 },
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.75,
+              stagger: 0.13,
+              ease: "power2.out",
+              scrollTrigger: { trigger: section, start: "top 76%", once: true },
+            },
+          );
+        });
+      });
+    }, { rootMargin: "200px" });
+    observer.observe(section);
 
-    return () => media.revert();
+    return () => {
+      active = false;
+      observer.disconnect();
+      media?.revert();
+    };
   }, []);
 
   return (

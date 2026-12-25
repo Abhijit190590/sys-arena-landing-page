@@ -72,7 +72,7 @@ export function Games({ games }: { games: Content["games"] }) {
             return (
               <li key={game.name}>
                 <Reveal>
-                  <article className="spotlight tilt group relative mx-auto h-[360px] w-full max-w-[320px] overflow-hidden rounded-lg border border-line bg-surface shadow-[0_18px_48px_rgb(16_23_19/0.28)] transition-[transform,border-color,box-shadow] duration-500 hover:-translate-y-1 hover:border-gold/45 hover:shadow-[0_24px_58px_rgb(16_23_19/0.4)] motion-reduce:transform-none motion-reduce:transition-none sm:h-[400px] lg:h-[430px]">
+                  <article className="spotlight tilt group relative mx-auto h-[360px] w-full max-w-[320px] overflow-hidden rounded-lg border border-line bg-surface shadow-[0_18px_48px_rgb(10_8_13/0.28)] transition-[transform,border-color,box-shadow] duration-500 hover:-translate-y-1 hover:border-gold/45 hover:shadow-[0_24px_58px_rgb(10_8_13/0.4)] motion-reduce:transform-none motion-reduce:transition-none sm:h-[400px] lg:h-[430px]">
                     <Image
                       src={art.src}
                       alt={art.alt}

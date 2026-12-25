@@ -280,7 +280,7 @@
   bottom: max(22px, env(safe-area-inset-bottom));
   left: 20px;
   margin: 0;
-  color: rgb(173 190 193 / 58%);
+  color: color-mix(in srgb, var(--c-muted) 58%, transparent);
   font-size: 8px;
   text-align: center;
 }

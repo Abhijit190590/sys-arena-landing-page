@@ -1,8 +1,7 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
+import { useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
@@ -49,44 +48,10 @@ function HeroFallback() {
 }
 
 export function Hero({ hero }: { hero: Content["hero"] }) {
-  const ref = useRef<HTMLElement>(null);
   const [sceneReady, setSceneReady] = useState(false);
-
-  useEffect(() => {
-    if (
-      !ref.current ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
-    const ctx = gsap.context(() => {
-      const reveal = gsap.utils.toArray<HTMLElement>("[data-hero-reveal]");
-      gsap.set(reveal, { y: 18, opacity: 0 });
-      gsap.to(reveal, {
-        y: 0,
-        opacity: 1,
-        duration: 0.75,
-        stagger: 0.09,
-        ease: "power3.out",
-      });
-      gsap.fromTo(
-        "[data-hero-logo]",
-        { opacity: 0, scale: 0.92, x: 24 },
-        {
-          opacity: 1,
-          scale: 1,
-          x: 0,
-          duration: 1,
-          delay: 0.12,
-          ease: "power3.out",
-        },
-      );
-    }, ref);
-    return () => ctx.revert();
-  }, []);
 
   return (
     <section
-      ref={ref}
       id="home"
       aria-labelledby="hero-title"
       className="relative min-h-[calc(100svh-4rem)] overflow-hidden bg-deep sm:min-h-[calc(100svh-4rem)]"

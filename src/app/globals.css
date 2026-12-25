@@ -5,38 +5,38 @@
 :root {
   color-scheme: dark;
   --font-sans: Arial, Helvetica, sans-serif;
-  --brand-gradient: linear-gradient(90deg, #c5f36a, #c5f36a);
-  --c-page: #101713;
-  --c-deep: #101713;
-  --c-surface: #1d3028;
-  --c-elevated: #1d3028;
-  --c-line: rgba(168, 181, 160, 0.16);
+  --brand-gradient: linear-gradient(110deg, #8b45ff, #0afdfb);
+  --c-page: #0a080d;
+  --c-deep: #0a080d;
+  --c-surface: #15101e;
+  --c-elevated: #20172d;
+  --c-line: rgba(139, 69, 255, 0.18);
   --c-fg: #f1efe7;
-  --c-muted: #929d94;
-  --c-label: #929d94;
-  --c-violet: #c5f36a;
-  --c-indigo: #1d3028;
-  --c-lavender: #a8b5a0;
-  --c-fuchsia: #a8b5a0;
-  --c-cyan: #a8b5a0;
-  --c-live: #c5f36a;
-  --c-live-fg: #101713;
-  --c-button-fg: #101713;
-  --c-royal: #c5f36a;
-  --c-rose: #a8b5a0;
-  --c-gold: #c5f36a;
+  --c-muted: #a9a5b5;
+  --c-label: #a9a5b5;
+  --c-violet: #8b45ff;
+  --c-indigo: #5e2bc7;
+  --c-lavender: #b89aff;
+  --c-fuchsia: #d946ef;
+  --c-cyan: #0afdfb;
+  --c-live: #0afdfb;
+  --c-live-fg: #0a080d;
+  --c-button-fg: #0a080d;
+  --c-royal: #8b45ff;
+  --c-rose: #d946ef;
+  --c-gold: #0afdfb;
   --c-warm-white: #f1efe7;
-  --c-espresso: #101713;
-  --c-logo-green: #a8b5a0;
-  --c-logo-mint: #c5f36a;
-  --c-logo-red: #a8b5a0;
-  --c-taupe: #929d94;
-  --c-nav-shadow: rgb(16 23 19 / 0.52);
-  --c-scrollbar-track: #101713;
-  --c-scrollbar-thumb: #c5f36a;
-  --c-scrollbar-hover: #a8b5a0;
-  --c-selection: #c5f36a;
-  --c-selection-text: #101713;
+  --c-espresso: #0a080d;
+  --c-logo-green: #b89aff;
+  --c-logo-mint: #0afdfb;
+  --c-logo-red: #d946ef;
+  --c-taupe: #a9a5b5;
+  --c-nav-shadow: rgb(10 8 13 / 0.52);
+  --c-scrollbar-track: #0a080d;
+  --c-scrollbar-thumb: #8b45ff;
+  --c-scrollbar-hover: #0afdfb;
+  --c-selection: #8b45ff;
+  --c-selection-text: #0a080d;
 }
 
 @layer base {
@@ -128,15 +128,15 @@ html::-webkit-scrollbar-thumb:hover {
 
 .royal-footer {
   --c-fg: #f1efe7;
-  --c-muted: #929d94;
-  --c-line: rgba(168, 181, 160, 0.16);
-  --c-lavender: #a8b5a0;
-  --c-gold: #c5f36a;
-  --c-deep: #101713;
+  --c-muted: #a9a5b5;
+  --c-line: rgba(139, 69, 255, 0.18);
+  --c-lavender: #b89aff;
+  --c-gold: #0afdfb;
+  --c-deep: #0a080d;
 }
 
 .royal-footer .brand-accent {
-  color: #c5f36a;
+  color: #0afdfb;
 }
 
 .brand-mark-icon {
@@ -162,7 +162,7 @@ section#home::after {
 }
 
 section#home::before {
-  background: radial-gradient(ellipse at 76% 30%, rgb(197 243 106 / 0.045), transparent 32rem);
+  background: radial-gradient(ellipse at 76% 30%, rgb(139 69 255 / 0.06), transparent 32rem);
 }
 
 section#home::after {
@@ -246,10 +246,30 @@ section#home::after {
 
 /* Tip over and settle on scroll. Content stays visible without JavaScript or with reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
+  [data-hero-reveal] {
+    animation: hero-reveal 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  [data-hero-reveal]:nth-child(2) { animation-delay: 90ms; }
+  [data-hero-reveal]:nth-child(3) { animation-delay: 180ms; }
+  [data-hero-reveal]:nth-child(4) { animation-delay: 270ms; }
+  [data-hero-reveal]:nth-child(5) { animation-delay: 360ms; }
+  [data-hero-logo] {
+    animation: hero-logo 1s cubic-bezier(0.2, 0.7, 0.2, 1) 120ms both;
+  }
   [data-reveal="hidden"] {
     opacity: 0;
     transform: perspective(900px) rotateX(14deg) translateY(28px) scale(0.97);
     transform-origin: 50% 100%;
+  }
+
+  @keyframes hero-reveal {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes hero-logo {
+    from { opacity: 0; transform: translate3d(24px, 0, 0) scale(0.92); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
   }
   [data-reveal] {
     transition:
@@ -274,7 +294,7 @@ section#home::after {
   position: absolute;
   top: 50%;
   left: 50%;
-  border: 1px solid rgb(197 243 106 / 0.22);
+  border: 1px solid rgb(10 253 251 / 0.22);
   border-radius: 50%;
   transform-style: preserve-3d;
 }
@@ -286,13 +306,13 @@ section#home::after {
 .hero-orbit--diagonal-a {
   width: 70%;
   height: 94%;
-  border-color: rgb(168 181 160 / 0.28);
+  border-color: rgb(139 69 255 / 0.28);
   transform: translate(-50%, -50%) rotateY(55deg) rotateZ(48deg);
 }
 .hero-orbit--diagonal-b {
   width: 70%;
   height: 94%;
-  border-color: rgb(168 181 160 / 0.18);
+  border-color: rgb(217 70 239 / 0.18);
   transform: translate(-50%, -50%) rotateY(-55deg) rotateZ(-48deg);
 }
 .hero-orbit__highlight {
@@ -302,7 +322,7 @@ section#home::after {
   background: conic-gradient(
     from 0deg,
     transparent 0deg 315deg,
-    rgb(197 243 106 / 0.55) 339deg 348deg,
+    rgb(10 253 251 / 0.55) 339deg 348deg,
     transparent 360deg
   );
   mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));

@@ -2,8 +2,6 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { eventCategoryHref } from "@/lib/event-category-link";
 import type { Content } from "@/lib/content/schema";
 import styles from "./services-gallery.module.css";
@@ -52,62 +50,76 @@ export function ServicesGallery({ offerings }: { offerings: Offering[] }) {
     const track = trackRef.current;
     if (!section || !stage || !track) return;
 
-    gsap.registerPlugin(ScrollTrigger);
-    const cards = Array.from(track.querySelectorAll<HTMLElement>("[data-gallery-card]"));
-    const media = gsap.matchMedia();
+    let active = true;
+    let media: ReturnType<typeof import("gsap")["gsap"]["matchMedia"]> | undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      observer.disconnect();
+      void Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ gsap }, { ScrollTrigger }]) => {
+        if (!active) return;
+        gsap.registerPlugin(ScrollTrigger);
+        const cards = Array.from(track.querySelectorAll<HTMLElement>("[data-gallery-card]"));
+        media = gsap.matchMedia();
 
-    media.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
-      stage.dataset.enhanced = "true";
-      const getDistance = () => Math.max(0, track.scrollWidth - stage.clientWidth);
+        media.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+          stage.dataset.enhanced = "true";
+          const getDistance = () => Math.max(0, track.scrollWidth - stage.clientWidth);
 
-      const updateArc = () => {
-        const x = Number(gsap.getProperty(track, "x")) || 0;
-        const stageWidth = stage.clientWidth;
+          const updateArc = () => {
+            const x = Number(gsap.getProperty(track, "x")) || 0;
+            const stageWidth = stage.clientWidth;
 
-        cards.forEach((card) => {
-          const center = card.offsetLeft + card.offsetWidth / 2 + x;
-          const position = Math.max(-1.5, Math.min(1.5, (center - stageWidth / 2) / (stageWidth / 2)));
-          const distance = Math.min(1, Math.abs(position));
+            cards.forEach((card) => {
+              const center = card.offsetLeft + card.offsetWidth / 2 + x;
+              const position = Math.max(-1.5, Math.min(1.5, (center - stageWidth / 2) / (stageWidth / 2)));
+              const distance = Math.min(1, Math.abs(position));
 
-          gsap.set(card, {
-            y: (1 - Math.cos(distance * 1.05)) * 88,
-            rotationY: -position * 11,
-            rotationZ: position * 1.8,
-            scale: 1 - distance * 0.13,
-            zIndex: 20 - Math.round(distance * 10),
-            transformPerspective: 1100,
+              gsap.set(card, {
+                y: (1 - Math.cos(distance * 1.05)) * 88,
+                rotationY: -position * 11,
+                rotationZ: position * 1.8,
+                scale: 1 - distance * 0.13,
+                zIndex: 20 - Math.round(distance * 10),
+                transformPerspective: 1100,
+              });
+            });
+          };
+
+          const tween = gsap.to(track, {
+            x: () => -getDistance(),
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              pin: section,
+              start: "top top",
+              end: () => `+=${getDistance()}`,
+              scrub: 1,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+              onRefresh: updateArc,
+            },
+            onUpdate: updateArc,
           });
+
+          const refresh = () => ScrollTrigger.refresh();
+          window.addEventListener("resize", refresh, { passive: true });
+          ScrollTrigger.refresh();
+
+          return () => {
+            window.removeEventListener("resize", refresh);
+            tween.scrollTrigger?.kill();
+            delete stage.dataset.enhanced;
+          };
         });
-      };
-
-      const tween = gsap.to(track, {
-        x: () => -getDistance(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: section,
-          pin: section,
-          start: "top top",
-          end: () => `+=${getDistance()}`,
-          scrub: 1,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          onRefresh: updateArc,
-        },
-        onUpdate: updateArc,
       });
+    }, { rootMargin: "200px" });
+    observer.observe(section);
 
-      const refresh = () => ScrollTrigger.refresh();
-      window.addEventListener("resize", refresh, { passive: true });
-      ScrollTrigger.refresh();
-
-      return () => {
-        window.removeEventListener("resize", refresh);
-        tween.scrollTrigger?.kill();
-        delete stage.dataset.enhanced;
-      };
-    });
-
-    return () => media.revert();
+    return () => {
+      active = false;
+      observer.disconnect();
+      media?.revert();
+    };
   }, []);
 
   return (

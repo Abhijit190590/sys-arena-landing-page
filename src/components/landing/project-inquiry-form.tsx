@@ -114,7 +114,7 @@ export function ProjectInquiryForm() {
 
         <div className="mt-4 flex flex-col gap-3 border-t border-line/70 pt-3 sm:mt-5 sm:flex-row sm:items-center sm:justify-between sm:pt-4 md:mt-4 md:pt-3">
           <p className="text-xs leading-5 text-muted">Fields marked <span className="text-gold">*</span> are required.</p>
-          <Button type="submit" disabled={pending} className="min-h-10 w-full rounded-xl px-5 text-sm shadow-[0_8px_24px_rgb(110_82_235/0.28)] transition-[filter,box-shadow,transform] hover:-translate-y-0.5 hover:brightness-110 sm:min-h-11 sm:w-auto sm:min-w-56">
+          <Button type="submit" disabled={pending} className="min-h-10 w-full rounded-xl px-5 text-sm shadow-[0_8px_24px_rgb(139_69_255/0.28)] transition-[filter,box-shadow,transform] hover:-translate-y-0.5 hover:brightness-110 sm:min-h-11 sm:w-auto sm:min-w-56">
             {pending ? (
               <><LoaderCircle className="size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" /> Sending request…</>
             ) : (

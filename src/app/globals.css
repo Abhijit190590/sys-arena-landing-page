@@ -5,7 +5,7 @@
 :root {
   color-scheme: dark;
   --font-sans: Arial, Helvetica, sans-serif;
-  --brand-gradient: linear-gradient(110deg, #8b45ff, #0afdfb);
+  --brand-gradient: linear-gradient(110deg, #9d65ff, #0afdfb);
   --c-page: #0a080d;
   --c-deep: #0a080d;
   --c-surface: #15101e;
@@ -35,7 +35,7 @@
   --c-scrollbar-track: #0a080d;
   --c-scrollbar-thumb: #8b45ff;
   --c-scrollbar-hover: #0afdfb;
-  --c-selection: #8b45ff;
+  --c-selection: #b89aff;
   --c-selection-text: #0a080d;
 }
 

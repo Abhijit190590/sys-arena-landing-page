@@ -1,19 +1,19 @@
 .eventsPage {
-  --ice: #55b9ac;
-  --ice-light: #d3a27e;
-  --paper: #f0f5f1;
-  --white: #edf4f1;
-  --muted: #adbec1;
-  --steel: #12303c;
-  --glass: rgb(13 37 51 / 0.82);
-  --line: rgb(112 190 177 / 0.2);
+  --ice: #72d4dd;
+  --ice-light: #d6ad5b;
+  --paper: #f5f7fa;
+  --white: #f5f7fa;
+  --muted: #abb8c8;
+  --steel: #111824;
+  --glass: rgb(17 24 36 / 0.82);
+  --line: rgb(144 160 184 / 0.18);
   position: relative;
   isolation: isolate;
   min-height: 100vh;
   overflow: clip;
-  background: #071522;
+  background: #07090f;
   color: var(--white);
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 .eventsPage::before {
@@ -21,10 +21,10 @@
   z-index: -1;
   inset: 0;
   background-image:
-    radial-gradient(ellipse at 82% 9%, rgb(39 138 127 / 0.14), transparent 34rem),
-    radial-gradient(ellipse at 6% 44%, rgb(187 119 97 / 0.08), transparent 34rem),
-    linear-gradient(rgb(112 190 177 / 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(112 190 177 / 0.025) 1px, transparent 1px);
+    radial-gradient(ellipse at 82% 9%, rgb(82 104 232 / 0.08), transparent 34rem),
+    radial-gradient(ellipse at 6% 44%, rgb(214 173 91 / 0.05), transparent 34rem),
+    linear-gradient(rgb(144 160 184 / 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(144 160 184 / 0.025) 1px, transparent 1px);
   background-size: auto, auto, 64px 64px, 64px 64px;
   content: "";
   pointer-events: none;
@@ -32,7 +32,7 @@
 
 .eventsPage :global(header) {
   border-color: var(--line);
-  background: rgb(247 243 234 / 0.9);
+  background: rgb(7 9 15 / 0.9);
   box-shadow: 0 12px 40px rgb(0 0 0 / 0.28);
 }
 
@@ -71,7 +71,7 @@
 }
 
 .eventsPage :global(header > div[aria-hidden="true"]) {
-  background: linear-gradient(90deg, var(--ice), #63b9aa, var(--ice-light));
+  background: var(--brand-gradient);
 }
 
 .eventsPage :global(header a span span) {
@@ -85,26 +85,26 @@
 
 .eventsPage :global(header > div[id="mobile-menu"]) {
   border-color: var(--line);
-  background: #0c202e;
+  background: #111824;
 }
 
 .eventsPage :global(header a.bg-linear-to-r) {
   border-color: transparent;
-  background: linear-gradient(105deg, #137b75, #4ba99d);
-  color: #edf4f1;
-  box-shadow: 0 8px 26px rgb(19 123 117 / 0.2);
+  background: var(--brand-gradient);
+  color: #f7faff;
+  box-shadow: 0 8px 26px rgb(82 104 232 / 0.18);
 }
 
 .eventsPage :global(footer) {
-  --muted: #adbec1;
-  --white: #edf4f1;
-  --ice: #55b9ac;
-  --ice-light: #d3a27e;
-  --line: rgb(112 190 177 / 0.2);
+  --muted: #abb8c8;
+  --white: #f5f7fa;
+  --ice: #72d4dd;
+  --ice-light: #d6ad5b;
+  --line: rgb(144 160 184 / 0.18);
   position: relative;
   border-color: var(--line);
-  background: #050f19;
-  color: #edf4f1;
+  background: #05070b;
+  color: #f5f7fa;
 }
 
 .eventsPage :global(footer > div:last-child) {
@@ -120,7 +120,7 @@
 }
 
 .eventsPage :global(footer a.border-line:hover) {
-  border-color: rgb(211 162 126 / 0.62);
+  border-color: rgb(214 173 91 / 0.62);
 }
 
 .eventsPage :global(footer a span span) {
@@ -158,8 +158,8 @@
   right: 4%;
   width: 18rem;
   height: 18rem;
-  border: 1px solid rgb(201 149 112 / 0.16);
-  background: radial-gradient(circle at 35% 35%, rgb(39 138 127 / 0.14), transparent 68%);
+  border: 1px solid rgb(214 173 91 / 0.16);
+  background: radial-gradient(circle at 35% 35%, rgb(82 104 232 / 0.12), transparent 68%);
 }
 
 .orbTwo {
@@ -167,7 +167,7 @@
   left: -9rem;
   width: 24rem;
   height: 24rem;
-  background: radial-gradient(circle, rgb(17 98 96 / 0.2), transparent 70%);
+  background: radial-gradient(circle, rgb(54 183 204 / 0.12), transparent 70%);
 }
 
 .orbit {
@@ -176,7 +176,7 @@
   right: -15rem;
   width: 38rem;
   height: 38rem;
-  border: 1px solid rgb(112 190 177 / 0.08);
+  border: 1px solid rgb(144 160 184 / 0.08);
   border-radius: 50%;
 }
 
@@ -213,7 +213,7 @@
   flex: 0 0 auto;
   border-radius: 50%;
   background: var(--ice);
-  box-shadow: 0 0 12px rgb(201 149 112 / 0.38);
+  box-shadow: 0 0 12px rgb(214 173 91 / 0.28);
 }
 
 .eyebrowDivider {
@@ -227,19 +227,19 @@
 .eventCount,
 .visualCode,
 .artCaption {
-  font-family: var(--font-inter), Arial, sans-serif;
+  font-family: var(--font-sans);
   font-size: 10px;
   letter-spacing: 0.12em;
 }
 
 .eyebrowMeta {
-  color: #adbec1;
+  color: #abb8c8;
 }
 
 .heroTitle {
   max-width: 780px;
   margin: 27px 0 0;
-  font-family: var(--font-inter), Arial, sans-serif;
+  font-family: var(--font-sans);
   font-size: clamp(3.1rem, 7.1vw, 6.7rem);
   font-weight: 700;
   letter-spacing: -0.075em;
@@ -247,7 +247,7 @@
 }
 
 .eventsPage :global(.text-gradient) {
-  background-image: linear-gradient(95deg, #137b75, #55b9ac 55%, #c99570);
+  background-image: var(--brand-gradient);
 }
 
 .heroIntro {
@@ -286,24 +286,24 @@
 }
 
 .primaryButton {
-  background: linear-gradient(105deg, #137b75, #4ba99d);
-  color: #edf4f1;
-  box-shadow: 0 8px 30px rgb(19 123 117 / 0.2);
+  background: var(--brand-gradient);
+  color: #f7faff;
+  box-shadow: 0 8px 30px rgb(82 104 232 / 0.18);
 }
 
 .primaryButton:hover {
   filter: brightness(1.08);
   transform: translateY(-2px);
-  box-shadow: 0 12px 34px rgb(19 123 117 / 0.24);
+  box-shadow: 0 12px 34px rgb(82 104 232 / 0.22);
 }
 
 .secondaryButton {
-  background: rgb(17 48 61 / 0.86);
+  background: rgb(17 24 36 / 0.86);
   color: var(--white);
 }
 
 .secondaryButton:hover {
-  background: rgb(27 68 78 / 0.92);
+  background: rgb(24 34 48 / 0.92);
   transform: translateY(-2px);
 }
 
@@ -312,8 +312,8 @@
   align-items: center;
   gap: 9px;
   margin-top: 53px;
-  color: #adbec1;
-  font-family: var(--font-inter), Arial, sans-serif;
+  color: #abb8c8;
+  font-family: var(--font-sans);
   font-size: 10px;
   letter-spacing: 0.12em;
   text-decoration: none;
@@ -336,7 +336,7 @@
   width: min(37vw, 460px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle, rgb(39 138 127 / 0.2), rgb(187 119 97 / 0.1) 43%, transparent 70%);
+  background: radial-gradient(circle, rgb(82 104 232 / 0.12), rgb(214 173 91 / 0.07) 43%, transparent 70%);
   filter: blur(12px);
 }
 
@@ -345,7 +345,7 @@
   position: absolute;
   width: min(33vw, 410px);
   aspect-ratio: 1;
-  border: 1px solid rgb(201 149 112 / 0.3);
+  border: 1px solid rgb(214 173 91 / 0.3);
   border-radius: 50%;
   transform: rotate(-24deg) scaleY(0.55);
 }
@@ -354,7 +354,7 @@
 .artRingInner::before {
   position: absolute;
   inset: 12%;
-  border: 1px solid rgb(189 121 107 / 0.18);
+  border: 1px solid rgb(214 173 91 / 0.18);
   border-radius: inherit;
   content: "";
 }
@@ -369,13 +369,13 @@
   width: 148px;
   aspect-ratio: 1;
   place-items: center;
-  border: 1px solid rgb(201 149 112 / 0.45);
+  border: 1px solid rgb(214 173 91 / 0.45);
   border-radius: 42px;
-  background: linear-gradient(145deg, rgb(18 53 66 / 0.96), rgb(10 31 44 / 0.95));
+  background: linear-gradient(145deg, rgb(17 24 36 / 0.96), rgb(11 15 24 / 0.95));
   box-shadow:
-    0 0 80px rgb(39 138 127 / 0.18),
+    0 0 80px rgb(82 104 232 / 0.12),
     inset 0 1px rgb(255 255 255 / 0.12);
-  color: #d3a27e;
+  color: #d6ad5b;
   transform: rotate(-12deg);
 }
 
@@ -388,14 +388,14 @@
   border: 1px solid var(--ice-light);
   border-radius: 50%;
   background: var(--ice);
-  box-shadow: 0 0 18px rgb(201 149 112 / 0.45);
+  box-shadow: 0 0 18px rgb(214 173 91 / 0.32);
 }
 
 .artCaption {
   position: absolute;
   right: 4%;
   bottom: 11%;
-  color: #adbec1;
+  color: #abb8c8;
 }
 
 .categorySection {
@@ -413,7 +413,7 @@
 }
 
 .categoryHeading > span {
-  color: #adbec1;
+  color: #abb8c8;
 }
 
 .categoryGrid {
@@ -433,7 +433,7 @@
   border: 1px solid var(--line);
   border-radius: 16px;
   background:
-    linear-gradient(145deg, rgb(18 47 60 / 0.94), rgb(9 29 42 / 0.96)),
+    linear-gradient(145deg, rgb(17 24 36 / 0.94), rgb(11 15 24 / 0.96)),
     var(--glass);
   padding: 22px;
   backdrop-filter: blur(16px);
@@ -447,8 +447,8 @@
 
 .categoryCard:hover {
   transform: translateY(-4px);
-  border-color: rgb(201 149 112 / 0.62);
-  box-shadow: 0 16px 38px rgb(0 0 0 / 0.22), 0 0 24px rgb(201 149 112 / 0.1);
+  border-color: rgb(214 173 91 / 0.62);
+  box-shadow: 0 16px 38px rgb(0 0 0 / 0.22), 0 0 24px rgb(214 173 91 / 0.08);
 }
 
 .categoryCard:focus-visible {
@@ -461,15 +461,15 @@
   width: 40px;
   height: 40px;
   place-items: center;
-  border: 1px solid rgb(201 149 112 / 0.42);
+  border: 1px solid rgb(214 173 91 / 0.42);
   border-radius: 12px;
-  background: rgb(201 149 112 / 0.12);
-  color: #d3a27e;
+  background: rgb(214 173 91 / 0.12);
+  color: #d6ad5b;
 }
 
 .categoryCard h2 {
   margin: 17px 0 0;
-  font-family: var(--font-inter), Arial, sans-serif;
+  font-family: var(--font-sans);
   font-size: 17px;
   font-weight: 600;
 }
@@ -505,7 +505,7 @@
 
 .eventsHeading h2 {
   margin: 12px 0 0;
-  font-family: var(--font-inter), Arial, sans-serif;
+  font-family: var(--font-sans);
   font-size: clamp(2rem, 4vw, 3.25rem);
   font-weight: 650;
   letter-spacing: -0.05em;
@@ -567,9 +567,9 @@
 }
 
 .filterActive {
-  background: rgb(85 185 172 / 0.15);
+  background: rgb(114 212 221 / 0.12);
   color: var(--ice);
-  box-shadow: inset 0 0 16px rgb(85 185 172 / 0.08);
+  box-shadow: inset 0 0 16px rgb(114 212 221 / 0.06);
 }
 
 .filter:focus-visible,
@@ -585,7 +585,7 @@
 
 .eventCount {
   margin-left: auto;
-  color: #adbec1;
+  color: #abb8c8;
 }
 
 .eventGrid {
@@ -603,7 +603,7 @@
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 18px;
-  background: linear-gradient(155deg, rgb(18 47 60 / 0.94), rgb(9 29 42 / 0.96));
+  background: linear-gradient(155deg, rgb(17 24 36 / 0.94), rgb(11 15 24 / 0.96));
   box-shadow: 0 14px 40px rgb(0 0 0 / 0.24);
   backdrop-filter: blur(18px);
   transition:
@@ -612,8 +612,8 @@
 }
 
 .eventCard:hover {
-  border-color: rgb(201 149 112 / 0.65);
-  box-shadow: 0 18px 48px rgb(0 0 0 / 0.3), 0 0 28px rgb(201 149 112 / 0.12);
+  border-color: rgb(214 173 91 / 0.65);
+  box-shadow: 0 18px 48px rgb(0 0 0 / 0.3), 0 0 28px rgb(214 173 91 / 0.08);
 }
 
 .eventVisual {
@@ -622,30 +622,30 @@
   height: 168px;
   overflow: hidden;
   place-items: center;
-  border-bottom: 1px solid rgb(112 190 177 / 0.2);
+  border-bottom: 1px solid rgb(144 160 184 / 0.18);
   background:
-    radial-gradient(ellipse at 50% 70%, rgb(45 147 137 / 0.22), transparent 48%),
-    linear-gradient(120deg, #102d3a, #0b202e 54%, #153340);
+    radial-gradient(ellipse at 50% 70%, rgb(82 104 232 / 0.12), transparent 48%),
+    linear-gradient(120deg, #111824, #07090f 54%, #182230);
 }
 
 .eventVisual[data-game="valorant"] {
   background:
-    radial-gradient(ellipse at 48% 65%, rgb(189 121 107 / 0.12), transparent 45%),
-    linear-gradient(120deg, #18303a, #0b202e 54%, #153340);
+    radial-gradient(ellipse at 48% 65%, rgb(214 173 91 / 0.09), transparent 45%),
+    linear-gradient(120deg, #111824, #07090f 54%, #182230);
 }
 
 .eventVisual[data-game="free_fire"] {
   background:
-    radial-gradient(ellipse at 50% 65%, rgb(45 147 137 / 0.2), transparent 46%),
-    linear-gradient(120deg, #16343c, #0b202e 54%, #153340);
+    radial-gradient(ellipse at 50% 65%, rgb(54 183 204 / 0.11), transparent 46%),
+    linear-gradient(120deg, #111824, #07090f 54%, #182230);
 }
 
 .visualGrid {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgb(112 190 177 / 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(112 190 177 / 0.06) 1px, transparent 1px);
+    linear-gradient(rgb(144 160 184 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(144 160 184 / 0.06) 1px, transparent 1px);
   background-size: 27px 27px;
   mask-image: radial-gradient(ellipse at center, black 12%, transparent 85%);
 }
@@ -654,7 +654,7 @@
   position: absolute;
   width: 170px;
   height: 170px;
-  border: 1px solid rgb(201 149 112 / 0.32);
+  border: 1px solid rgb(214 173 91 / 0.32);
   border-radius: 50%;
   transform: scaleY(0.42) rotate(-23deg);
 }
@@ -663,7 +663,7 @@
 .visualOrbit::after {
   position: absolute;
   inset: 15%;
-  border: 1px solid rgb(189 121 107 / 0.2);
+  border: 1px solid rgb(214 173 91 / 0.18);
   border-radius: inherit;
   content: "";
 }
@@ -679,11 +679,11 @@
   width: 70px;
   height: 70px;
   place-items: center;
-  border: 1px solid rgb(201 149 112 / 0.42);
+  border: 1px solid rgb(214 173 91 / 0.42);
   border-radius: 22px;
-  background: rgb(18 53 66 / 0.84);
-  box-shadow: 0 0 38px rgb(39 138 127 / 0.14), inset 0 1px rgb(255 255 255 / 0.12);
-  color: #d3a27e;
+  background: rgb(17 24 36 / 0.84);
+  box-shadow: 0 0 38px rgb(82 104 232 / 0.08), inset 0 1px rgb(255 255 255 / 0.12);
+  color: #d6ad5b;
   backdrop-filter: blur(10px);
 }
 
@@ -691,7 +691,7 @@
   position: absolute;
   right: 17px;
   bottom: 14px;
-  color: #adbec1;
+  color: #abb8c8;
   font-size: 9px;
 }
 
@@ -712,7 +712,7 @@
 
 .gameLabel {
   color: var(--ice);
-  font-family: var(--font-inter), Arial, sans-serif;
+  font-family: var(--font-sans);
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.13em;
@@ -720,7 +720,7 @@
 }
 
 .eventsPage :global(.bg-live) {
-  background: rgb(85 185 172 / 0.1);
+  background: rgb(114 212 221 / 0.1);
   color: var(--ice-light);
 }
 
@@ -730,7 +730,7 @@
 
 .eventCard h3 {
   margin: 16px 0 0;
-  font-family: var(--font-inter), Arial, sans-serif;
+  font-family: var(--font-sans);
   font-size: 19px;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -763,7 +763,7 @@
 
 .details svg {
   flex: 0 0 auto;
-  color: #d3a27e;
+  color: #d6ad5b;
 }
 
 .details dd {
@@ -781,7 +781,7 @@
   margin-top: auto;
   border: none;
   border-radius: 10px;
-  background: linear-gradient(105deg, rgb(85 185 172 / 0.14), rgb(189 121 107 / 0.09));
+  background: linear-gradient(105deg, rgb(114 212 221 / 0.12), rgb(214 173 91 / 0.08));
   padding: 0 13px;
   color: var(--ice);
   font-size: 12px;
@@ -793,8 +793,8 @@
 }
 
 .eventAction:hover {
-  background: linear-gradient(105deg, rgb(85 185 172 / 0.2), rgb(189 121 107 / 0.14));
-  color: #edf4f1;
+  background: linear-gradient(105deg, rgb(114 212 221 / 0.16), rgb(214 173 91 / 0.12));
+  color: #f5f7fa;
 }
 
 .emptyState {
@@ -986,46 +986,46 @@
 
 .eventsPage {
   background:
-    radial-gradient(ellipse at 82% 12%, rgb(15 93 93 / 0.22), transparent 38rem),
-    radial-gradient(ellipse at 10% 56%, rgb(11 61 74 / 0.24), transparent 40rem),
-    #071522;
+    radial-gradient(ellipse at 82% 12%, rgb(82 104 232 / 0.11), transparent 38rem),
+    radial-gradient(ellipse at 10% 56%, rgb(54 183 204 / 0.08), transparent 40rem),
+    #07090f;
   color-scheme: dark;
 }
 
 .eventsPage::before {
   background-image:
-    radial-gradient(ellipse at 82% 9%, rgb(39 138 127 / 0.14), transparent 34rem),
-    radial-gradient(ellipse at 6% 44%, rgb(187 119 97 / 0.08), transparent 34rem);
+    radial-gradient(ellipse at 82% 9%, rgb(82 104 232 / 0.08), transparent 34rem),
+    radial-gradient(ellipse at 6% 44%, rgb(214 173 91 / 0.05), transparent 34rem);
 }
 
 .eventsPage :global(header) {
   border-color: var(--line);
-  background: rgb(7 21 34 / 0.9);
+  background: rgb(7 9 15 / 0.9);
   box-shadow: 0 12px 40px rgb(0 0 0 / 0.28);
 }
 
 .eventsPage :global(header > div[id="mobile-menu"]) {
-  background: #0c202e;
+  background: #111824;
 }
 
 .eventsPage :global(footer) {
   background:
-    radial-gradient(ellipse at 50% 0%, rgb(17 87 88 / 0.2), transparent 65%),
-    #050f19;
+    radial-gradient(ellipse at 50% 0%, rgb(82 104 232 / 0.08), transparent 65%),
+    #05070b;
 }
 
 .categoryCard,
 .eventCard,
 .emptyState {
-  background: linear-gradient(145deg, rgb(18 47 60 / 0.94), rgb(9 29 42 / 0.96));
+  background: linear-gradient(145deg, rgb(17 24 36 / 0.94), rgb(11 15 24 / 0.96));
   box-shadow: 0 16px 42px rgb(0 0 0 / 0.24);
 }
 
 .categoryIcon,
 .visualIcon {
-  border-color: rgb(112 190 177 / 0.32);
-  background: rgb(20 53 65 / 0.78);
-  color: #d3a27e;
+  border-color: rgb(144 160 184 / 0.32);
+  background: rgb(24 34 48 / 0.78);
+  color: #d6ad5b;
 }
 
 .eventVisual,
@@ -1033,40 +1033,40 @@
 .eventVisual[data-game="free_fire"] {
   border-bottom-color: var(--line);
   background:
-    radial-gradient(ellipse at 50% 68%, rgb(45 147 137 / 0.22), transparent 48%),
-    linear-gradient(120deg, #102d3a, #0b202e 54%, #153340);
+    radial-gradient(ellipse at 50% 68%, rgb(82 104 232 / 0.12), transparent 48%),
+    linear-gradient(120deg, #111824, #07090f 54%, #182230);
 }
 
 .visualGrid {
   background-image:
-    linear-gradient(rgb(112 190 177 / 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(112 190 177 / 0.06) 1px, transparent 1px);
+    linear-gradient(rgb(144 160 184 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(144 160 184 / 0.06) 1px, transparent 1px);
 }
 
 .filter {
-  background: rgb(15 43 56 / 0.84);
+  background: rgb(17 24 36 / 0.84);
 }
 
 .filterActive {
-  background: rgb(85 185 172 / 0.15);
+  background: rgb(114 212 221 / 0.12);
   color: var(--ice);
 }
 
 .secondaryButton {
-  background: rgb(17 48 61 / 0.86);
+  background: rgb(17 24 36 / 0.86);
   color: var(--white);
 }
 
 .secondaryButton:hover {
-  background: rgb(27 68 78 / 0.92);
+  background: rgb(24 34 48 / 0.92);
 }
 
 .eventAction {
-  background: linear-gradient(105deg, rgb(85 185 172 / 0.14), rgb(189 121 107 / 0.09));
+  background: linear-gradient(105deg, rgb(114 212 221 / 0.12), rgb(214 173 91 / 0.08));
 }
 
 .eventAction:hover {
-  background: linear-gradient(105deg, rgb(85 185 172 / 0.2), rgb(189 121 107 / 0.14));
+  background: linear-gradient(105deg, rgb(114 212 221 / 0.16), rgb(214 173 91 / 0.12));
   color: var(--white);
 }
 

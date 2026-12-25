@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
 import { CookieConsent } from "@/components/landing/cookie-consent";
 import { Preloader } from "@/components/landing/preloader";
@@ -7,8 +6,6 @@ import { ReviewPopup } from "@/components/landing/review-popup";
 import { getContent } from "@/lib/content/load";
 import { SITE } from "@/lib/site";
 import "./globals.css";
-
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 const title = "SYS-Arena | Tech, Gaming & Events in Odisha";
 
@@ -35,7 +32,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#071522",
+  themeColor: "#07090f",
   colorScheme: "dark",
 };
 
@@ -43,7 +40,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const content = await getContent();
 
   return (
-    <html lang="en-IN" className={inter.variable}>
+    <html lang="en-IN">
       <body>
         <Preloader />
         {children}

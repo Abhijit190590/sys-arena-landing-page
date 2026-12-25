@@ -8,8 +8,8 @@
   isolation: isolate;
   color: var(--c-fg);
   background:
-    radial-gradient(ellipse at 50% 45%, rgb(13 64 72 / 48%), transparent 48%),
-    radial-gradient(ellipse at 50% 100%, rgb(11 49 61 / 45%), transparent 55%),
+    radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--c-violet) 22%, transparent), transparent 48%),
+    radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--c-cyan) 14%, transparent), transparent 55%),
     var(--c-page);
   opacity: 1;
   transition:
@@ -28,8 +28,8 @@
   z-index: -2;
   inset: 0;
   background-image:
-    linear-gradient(rgb(85 185 172 / 5%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(85 185 172 / 5%) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--c-cyan) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--c-cyan) 5%, transparent) 1px, transparent 1px);
   background-position: center center;
   background-size: 58px 58px;
   mask-image: radial-gradient(ellipse at center, #000 8%, transparent 76%);
@@ -42,19 +42,19 @@
   z-index: -1;
   width: min(72vw, 650px);
   aspect-ratio: 1;
-  border: 1px solid rgb(85 185 172 / 8%);
+  border: 1px solid color-mix(in srgb, var(--c-cyan) 8%, transparent);
   border-radius: 50%;
   box-shadow:
-    0 0 0 42px rgb(85 185 172 / 2%),
-    0 0 0 100px rgb(85 185 172 / 1.5%),
-    inset 0 0 90px rgb(85 185 172 / 4%);
+    0 0 0 42px color-mix(in srgb, var(--c-cyan) 2%, transparent),
+    0 0 0 100px color-mix(in srgb, var(--c-cyan) 1.5%, transparent),
+    inset 0 0 90px color-mix(in srgb, var(--c-cyan) 4%, transparent);
 }
 
 .ambient::before,
 .ambient::after {
   position: absolute;
   inset: 12%;
-  border: 1px solid rgb(201 149 112 / 10%);
+  border: 1px solid color-mix(in srgb, var(--c-gold) 10%, transparent);
   border-radius: 50%;
   content: "";
   transform: rotateX(68deg) rotate(-24deg);
@@ -62,7 +62,7 @@
 
 .ambient::after {
   inset: 21%;
-  border-color: rgb(85 185 172 / 12%);
+  border-color: color-mix(in srgb, var(--c-cyan) 12%, transparent);
   transform: rotateX(68deg) rotate(34deg);
 }
 
@@ -81,14 +81,14 @@
   height: 3px;
   border-radius: 50%;
   background: var(--c-lavender);
-  box-shadow: 0 0 12px 2px rgb(85 185 172 / 65%);
+  box-shadow: 0 0 12px 2px color-mix(in srgb, var(--c-cyan) 42%, transparent);
   opacity: 0;
   animation: particle-drift 5.5s ease-in-out infinite;
 }
 
 .particle:nth-child(2n) {
   background: var(--c-gold);
-  box-shadow: 0 0 12px 2px rgb(201 149 112 / 50%);
+  box-shadow: 0 0 12px 2px color-mix(in srgb, var(--c-gold) 34%, transparent);
   animation-delay: -2.7s;
 }
 
@@ -125,7 +125,7 @@
 .progressMeta,
 .systemText,
 .footer {
-  font-family: var(--font-inter), Arial, sans-serif;
+  font-family: var(--font-sans);
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.18em;
@@ -163,18 +163,19 @@
 .brand::before {
   position: absolute;
   inset: 17px;
-  border: 1px solid rgb(85 185 172 / 22%);
+  border: 1px solid color-mix(in srgb, var(--c-cyan) 22%, transparent);
   border-radius: 50%;
   content: "";
-  box-shadow: 0 0 38px rgb(85 185 172 / 13%), inset 0 0 32px rgb(85 185 172 / 8%);
+  box-shadow: 0 0 38px color-mix(in srgb, var(--c-cyan) 10%, transparent),
+    inset 0 0 32px color-mix(in srgb, var(--c-cyan) 6%, transparent);
 }
 
 .orbit {
   position: absolute;
   inset: 0;
   border: 1px solid transparent;
-  border-top-color: rgb(201 149 112 / 70%);
-  border-bottom-color: rgb(85 185 172 / 55%);
+  border-top-color: color-mix(in srgb, var(--c-gold) 70%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--c-cyan) 55%, transparent);
   border-radius: 50%;
   transform: rotate(-24deg);
   animation: orbit-turn 12s linear infinite;
@@ -185,18 +186,18 @@
   width: 88px;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 0 18px rgb(85 185 172 / 36%));
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--c-cyan) 22%, transparent));
   animation: logo-breathe 3s ease-in-out infinite;
 }
 
 .wordmark {
   margin: 21px 0 0;
-  font-family: var(--font-inter), Arial, sans-serif;
+  font-family: var(--font-sans);
   font-size: clamp(29px, 8vw, 39px);
   font-weight: 800;
   letter-spacing: 0.13em;
   line-height: 1;
-  text-shadow: 0 0 30px rgb(85 185 172 / 18%);
+  text-shadow: 0 0 30px color-mix(in srgb, var(--c-cyan) 12%, transparent);
 }
 
 .wordmark span {
@@ -219,7 +220,7 @@
   min-height: 22px;
   margin: 0 0 25px;
   color: var(--c-muted);
-  font-family: var(--font-inter), Arial, sans-serif;
+  font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 500;
   animation: message-in 420ms ease both;
@@ -244,14 +245,14 @@
   height: 3px;
   margin-top: 10px;
   overflow: hidden;
-  background: rgb(85 185 172 / 15%);
+  background: color-mix(in srgb, var(--c-cyan) 15%, transparent);
 }
 
 .fill {
   position: absolute;
   inset: 0 auto 0 0;
   background: linear-gradient(90deg, var(--c-violet), var(--c-cyan) 70%, var(--c-gold));
-  box-shadow: 0 0 12px rgb(85 185 172 / 72%);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--c-cyan) 42%, transparent);
   transition: width 180ms ease-out;
 }
 

@@ -10,8 +10,8 @@
   overflow: hidden;
   padding: clamp(2rem, 4vh, 3.5rem) 0;
   background:
-    radial-gradient(ellipse at 50% 50%, rgb(23 121 115 / 0.16), transparent 58%),
-    #071522;
+    radial-gradient(ellipse at 50% 50%, rgb(82 104 232 / 0.08), transparent 58%),
+    #07090f;
 }
 
 .heading {
@@ -25,8 +25,8 @@
 }
 
 .eyebrow {
-  color: #c99570;
-  font-family: var(--font-inter), Arial, sans-serif;
+  color: #d6ad5b;
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -35,8 +35,8 @@
 
 .title {
   margin-top: 0.45rem;
-  color: #f0f5f1;
-  font-family: var(--font-inter), Arial, sans-serif;
+  color: #f5f7fa;
+  font-family: var(--font-sans);
   font-size: clamp(2.2rem, 5vw, 4.25rem);
   font-weight: 600;
   letter-spacing: -0.035em;
@@ -46,14 +46,14 @@
 .scrollHint {
   flex: 0 0 auto;
   padding-bottom: 0.4rem;
-  color: #adbec1;
-  font-family: var(--font-inter), Arial, sans-serif;
+  color: #abb8c8;
+  font-family: var(--font-sans);
   font-size: 0.8rem;
 }
 
 .scrollHint span {
   margin-left: 0.5rem;
-  color: #c99570;
+  color: #d6ad5b;
   font-size: 1.15rem;
 }
 
@@ -62,7 +62,7 @@
   overflow-x: auto;
   overflow-y: visible;
   scrollbar-width: thin;
-  scrollbar-color: rgb(201 149 112 / 0.45) transparent;
+  scrollbar-color: rgb(214 173 91 / 0.45) transparent;
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
 }
@@ -111,9 +111,9 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border: 1px solid rgb(112 190 177 / 0.22);
+  border: 1px solid rgb(144 160 184 / 0.22);
   border-radius: 1.15rem;
-  background: #0e2634;
+  background: #111824;
   box-shadow: 0 22px 65px rgb(0 0 0 / 0.32);
   isolation: isolate;
   transition:
@@ -122,7 +122,7 @@
 }
 
 .card:hover {
-  border-color: rgb(201 149 112 / 0.62);
+  border-color: rgb(214 173 91 / 0.62);
   box-shadow: 0 28px 80px rgb(0 0 0 / 0.46);
 }
 
@@ -158,8 +158,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  color: #d8b092;
-  font-family: var(--font-inter), Arial, sans-serif;
+  color: #e0bd78;
+  font-family: var(--font-sans);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.15em;
@@ -169,14 +169,14 @@
   width: 0.38rem;
   height: 0.38rem;
   border-radius: 50%;
-  background: #c99570;
+  background: #d6ad5b;
   content: "";
 }
 
 .cardTitle {
   margin-top: 0.65rem;
-  color: #f0f5f1;
-  font-family: var(--font-inter), Arial, sans-serif;
+  color: #f5f7fa;
+  font-family: var(--font-sans);
   font-size: clamp(1.65rem, 2.9vw, 2.25rem);
   font-weight: 600;
   letter-spacing: -0.025em;
@@ -187,8 +187,8 @@
 .description {
   max-width: 32ch;
   margin-top: 0.65rem;
-  color: rgb(240 245 241 / 0.86);
-  font-family: var(--font-inter), Arial, sans-serif;
+  color: rgb(245 247 250 / 0.86);
+  font-family: var(--font-sans);
   font-size: 0.88rem;
   line-height: 1.65;
 }

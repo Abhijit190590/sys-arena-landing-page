@@ -1,6 +1,6 @@
 import type { Config } from "tailwindcss";
 
-// Components use these token names only. Royal Midnight values live in src/app/globals.css.
+// Components use these token names only. Arena palette values live in src/app/globals.css.
 const token = (name: string) => `var(--c-${name})`;
 
 const config: Config = {
@@ -17,9 +17,9 @@ const config: Config = {
         ].map((n) => [n, token(n)]),
       ),
       fontFamily: {
-        heading: ["var(--font-inter)", "Arial", "sans-serif"],
-        sans: ["var(--font-inter)", "Arial", "sans-serif"],
-        mono: ["var(--font-inter)", "Arial", "sans-serif"],
+        heading: ["var(--font-sans)"],
+        sans: ["var(--font-sans)"],
+        mono: ["var(--font-sans)"],
       },
       boxShadow: {
         glow: "0 14px 36px -16px color-mix(in srgb, var(--c-violet) 32%, transparent)",

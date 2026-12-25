@@ -32,7 +32,7 @@ function ensureNavigationTargets(nav: Content["nav"]): Content["nav"] {
   return {
     ...nav,
     links,
-    cta: { label: "Events", href: "https://event.sys-arena.co.in/home" },
+    cta: { label: "Events", href: "https://event.sys-arena.co.in" },
   };
 }
 

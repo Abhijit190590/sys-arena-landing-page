@@ -44,7 +44,7 @@ export const nav: Content["nav"] = {
     { href: "/#team", label: "Our Team" },
     { href: "/#contact", label: "Contact Us" },
   ],
-  cta: { label: "Events", href: "https://event.sys-arena.co.in/home" },
+  cta: { label: "Events", href: "https://event.sys-arena.co.in" },
 };
 
 export const hero: Content["hero"] = {

@@ -27,8 +27,10 @@ function contrast(a: string, b: string): number {
 // "label" is left out on purpose: it is below 4.5:1, so it is for decoration only, never for text.
 const TEXT = ["fg", "muted", "lavender", "cyan", "fuchsia"];
 const BACKGROUNDS = ["page", "deep", "surface"];
+const PREMIUM_TEXT = ["gold"];
+const PREMIUM_BACKGROUNDS = ["page", "deep"];
 
-describe("Royal Midnight theme", () => {
+describe("Dark Imperial Teal x Luxury Metallic theme", () => {
   const p = palette(":root");
 
   it("defines every colour", () => {
@@ -38,6 +40,10 @@ describe("Royal Midnight theme", () => {
   });
 
   it.each(TEXT.flatMap((t) => BACKGROUNDS.map((b) => [t, b] as const)))("%s text on %s meets AA (4.5:1)", (t, b) => {
+    expect(contrast(p[t]!, p[b]!)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it.each(PREMIUM_TEXT.flatMap((t) => PREMIUM_BACKGROUNDS.map((b) => [t, b] as const)))("%s text on %s meets AA (4.5:1)", (t, b) => {
     expect(contrast(p[t]!, p[b]!)).toBeGreaterThanOrEqual(4.5);
   });
 

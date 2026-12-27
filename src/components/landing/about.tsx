@@ -102,7 +102,13 @@ export function About({
             <h3 className="text-2xl font-bold sm:text-3xl">Be part of the arena.</h3>
             <p className="mt-2 text-muted">Find your next event and join the community.</p>
           </div>
-          <a href={intro.cta.href} className={cn(buttonVariants(), "min-h-12 shrink-0 px-6")}>
+          <a
+            href={intro.cta.href}
+            className={cn(
+              buttonVariants(),
+              "min-h-12 shrink-0 border border-emerald/25 bg-emerald px-6 text-button-fg shadow-[0_10px_28px_rgb(23_107_104/0.18)] hover:-translate-y-0.5 hover:border-ocean-jade/55 hover:bg-emerald hover:text-button-fg hover:brightness-105 active:translate-y-0 active:bg-emerald motion-reduce:transform-none",
+            )}
+          >
             See Upcoming Events <ArrowUpRight className="size-4" aria-hidden="true" />
           </a>
         </Reveal>

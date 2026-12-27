@@ -63,7 +63,7 @@ export function Hero({ hero }: { hero: Content["hero"] }) {
       <div className="relative z-10 mx-auto flex max-w-site flex-col px-4 py-8 sm:px-6 sm:py-10 lg:min-h-[calc(100svh-4rem)] lg:px-8 lg:py-5">
         <div className="grid flex-1 items-center gap-4 lg:grid-cols-[minmax(0,1.08fr)_minmax(320px,.92fr)]">
           <div className="max-w-2xl lg:-translate-y-5">
-            <div className="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/6 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.2em] text-emerald-400 backdrop-blur-sm">
+            <div className="inline-flex items-center rounded-full border border-shadow-green/40 bg-emerald/20 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.2em] text-platinum backdrop-blur-sm">
               BEYOND GAMING. BEYOND LIMITS.
             </div>
 
@@ -77,7 +77,7 @@ export function Hero({ hero }: { hero: Content["hero"] }) {
 
             <h2
               data-hero-reveal
-              className="mt-2 mb-5 text-[clamp(1rem,2.2vw,1.5rem)] font-semibold leading-snug text-gradient"
+              className="mt-2 mb-5 text-[clamp(1rem,2.2vw,1.5rem)] font-semibold leading-snug text-fg"
             >
               Where Technology Meets Competitive Gaming
             </h2>

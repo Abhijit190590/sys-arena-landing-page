@@ -14,6 +14,9 @@ const config: Config = {
           "page", "deep", "surface", "elevated", "line", "fg", "muted", "label", "button-fg",
           "royal", "rose", "gold", "warm-white", "espresso", "taupe",
           "violet", "indigo", "lavender", "fuchsia", "cyan", "live", "live-fg",
+          "obsidian", "forest", "emerald", "sage", "platinum", "ivory", "antique-gold", "shadow-green",
+          "imperial-teal", "ocean-jade", "muted-seafoam", "platinum-silver", "pearl-ivory", "antique-champagne",
+          "charcoal-teal", "deep-teal",
         ].map((n) => [n, token(n)]),
       ),
       fontFamily: {

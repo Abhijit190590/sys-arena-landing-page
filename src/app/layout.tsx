@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { AmbientScene } from "@/components/landing/ambient-scene";
 import { CookieConsent } from "@/components/landing/cookie-consent";
 import { Preloader } from "@/components/landing/preloader";
 import { ReviewPopup } from "@/components/landing/review-popup";
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a080d",
+  themeColor: "#07100F",
   colorScheme: "dark",
 };
 
@@ -42,8 +43,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html lang="en-IN">
       <body>
+        <AmbientScene />
         <Preloader />
-        {children}
+        <div className="relative z-10">{children}</div>
         <CookieConsent />
         <ReviewPopup reviewUrl={content.site.reviewUrl} />
       </body>

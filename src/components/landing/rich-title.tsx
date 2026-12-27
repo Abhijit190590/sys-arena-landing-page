@@ -7,7 +7,7 @@ export function RichTitle({ value }: { value: string }) {
     <>
       {splitHighlights(value).map((p, i) =>
         p.highlight ? (
-          <span key={i} className="text-gradient">
+          <span key={i} className="text-fg">
             {p.text}
           </span>
         ) : (

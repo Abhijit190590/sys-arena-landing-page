@@ -18,7 +18,7 @@ function EventsTitle({ value }: { value: string }) {
   return (
     <>
       {title.slice(0, lastSpace + 1)}
-      <span className="text-gradient">{title.slice(lastSpace + 1)}</span>
+      <span className="text-fg">{title.slice(lastSpace + 1)}</span>
     </>
   );
 }

@@ -45,7 +45,7 @@ describe("built-in content", () => {
     });
     expect(DEFAULT_CONTENT.hero.primary).toEqual({
       label: "Discover Events",
-      href: "https://event.sys-arena.co.in/events",
+      href: "https://event.sys-arena.co.in/",
     });
     expect(DEFAULT_CONTENT.hero.secondary).toEqual({
       label: "Explore Esports",
@@ -246,7 +246,7 @@ describe("mergeContent", () => {
 
     expect(content.nav.links).toEqual(DEFAULT_CONTENT.nav.links);
     expect(content.nav.cta).toEqual({ label: "Events", href: "https://event.sys-arena.co.in" });
-    expect(content.hero.primary).toEqual({ label: "Discover Events", href: "https://event.sys-arena.co.in/events" });
+    expect(content.hero.primary).toEqual({ label: "Discover Events", href: "https://event.sys-arena.co.in/" });
     expect(content.hero.secondary).toEqual({ label: "Explore Esports", href: "https://event.sys-arena.co.in/esports" });
     expect(content.hero.intro).toBe(DEFAULT_CONTENT.hero.intro);
     expect(content.hero.facts).toEqual(DEFAULT_CONTENT.hero.facts);

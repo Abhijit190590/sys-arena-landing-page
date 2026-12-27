@@ -1,50 +1,53 @@
 @import "tailwindcss";
 @config "../../tailwind.config.ts";
 
-/* Dark Imperial Teal x Luxury Metallic design tokens shared by every route. */
+/* Charcoal-teal and metallic identity shared by every route. */
 :root {
   color-scheme: dark;
   --font-sans: Arial, Helvetica, sans-serif;
+  --c-mint: #58b5a2;
+  --c-soft-cyan: #a8d8d4;
+  --c-warm-peach: #e8b89a;
   --c-imperial-teal: #176b68;
   --c-ocean-jade: #39958b;
   --c-muted-seafoam: #8bafa7;
   --c-platinum-silver: #c8d5d1;
   --c-pearl-ivory: #f2f1e9;
   --c-antique-champagne: #bba477;
-  --c-charcoal-teal: #07100f;
-  --c-deep-teal: #0c2c2a;
-  --c-obsidian: #07100f;
-  --c-forest: #0c2c2a;
+  --c-charcoal-teal: #0b1a1d;
+  --c-deep-teal: #102428;
+  --c-obsidian: #0b1a1d;
+  --c-forest: #102428;
   --c-emerald: #176b68;
   --c-sage: #39958b;
   --c-platinum: #c8d5d1;
   --c-ivory: #f2f1e9;
   --c-antique-gold: #bba477;
   --c-shadow-green: #2f5d58;
-  --brand-gradient: linear-gradient(110deg, var(--c-imperial-teal), var(--c-ocean-jade));
-  --c-page: #07100f;
-  --c-deep: #07100f;
-  --c-surface: #123e3a;
-  --c-elevated: #14504b;
-  --c-line: #2f5d58;
+  --brand-gradient: linear-gradient(110deg, var(--c-mint), var(--c-warm-peach));
+  --c-page: #0b1a1d;
+  --c-deep: #102428;
+  --c-surface: #12343a;
+  --c-elevated: #15464b;
+  --c-line: #31575a;
   --c-fg: #f2f1e9;
   --c-muted: #c8d5d1;
-  --c-label: #8bafa7;
+  --c-label: #a8d8d4;
   --c-violet: #176b68;
-  --c-indigo: #0c2c2a;
+  --c-indigo: #102428;
   --c-lavender: #c8d5d1;
   --c-fuchsia: #bba477;
-  --c-cyan: #8bafa7;
-  --c-live: #39958b;
-  --c-live-fg: #07100f;
+  --c-cyan: #a8d8d4;
+  --c-live: #58b5a2;
+  --c-live-fg: #0b1a1d;
   --c-button-fg: #f2f1e9;
   --c-royal: #176b68;
   --c-rose: #bba477;
   --c-gold: #bba477;
   --c-warm-white: #f2f1e9;
-  --c-espresso: #07100f;
+  --c-espresso: #0b1a1d;
   --c-taupe: #8bafa7;
-  --c-nav-shadow: rgb(7 16 15 / 0.52);
+  --c-nav-shadow: rgb(5 15 18 / 0.42);
   --c-scrollbar-track: var(--c-obsidian);
   --c-scrollbar-thumb: var(--c-emerald);
   --c-scrollbar-hover: var(--c-sage);
@@ -62,11 +65,9 @@
     overflow-x: clip;
     background-color: var(--c-page);
     background-image:
-      radial-gradient(ellipse at 78% 12%, rgb(57 149 139 / 0.14), transparent 34rem),
-      radial-gradient(ellipse at 18% 82%, rgb(23 107 104 / 0.16), transparent 38rem),
-      linear-gradient(135deg, #07100f, #0c2c2a),
-      url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .66 0 0 0 0 .71 0 0 0 0 .63 0 0 0 .035 0'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
-    background-size: auto, auto, auto, 180px 180px;
+      radial-gradient(ellipse at 78% 12%, rgb(57 149 139 / 0.13), transparent 34rem),
+      radial-gradient(ellipse at 18% 82%, rgb(23 107 104 / 0.13), transparent 38rem),
+      linear-gradient(135deg, var(--c-page), var(--c-deep));
     isolation: isolate;
   }
   h1,
@@ -90,6 +91,7 @@
 
 html {
   background: var(--c-page);
+  overflow-x: clip;
   scrollbar-color: var(--c-scrollbar-thumb) var(--c-scrollbar-track);
   scrollbar-width: thin;
 }
@@ -145,8 +147,8 @@ html::-webkit-scrollbar-thumb:hover {
 }
 
 .team-glass-card {
-  border: 1px solid rgba(200, 213, 209, 0.16);
-  background: rgba(200, 213, 209, 0.035);
+  border: 1px solid rgb(139 175 167 / 0.16);
+  background: rgb(16 36 40 / 0.72);
   box-shadow:
     inset 0 1px 0 rgba(242, 241, 233, 0.04),
     0 10px 30px rgba(7, 16, 15, 0.28);
@@ -159,8 +161,8 @@ html::-webkit-scrollbar-thumb:hover {
 
 .team-glass-card:hover,
 .team-glass-card:focus-visible {
-  border-color: rgba(200, 213, 209, 0.24);
-  background: rgba(200, 213, 209, 0.055);
+  border-color: rgb(168 216 212 / 0.26);
+  background: rgb(21 70 75 / 0.68);
   box-shadow:
     0 0 28px rgba(57, 149, 139, 0.24),
     inset 0 1px 0 rgba(242, 241, 233, 0.06);
@@ -187,6 +189,11 @@ html::-webkit-scrollbar-thumb:hover {
   flex: 0 0 auto;
 }
 
+header .brand-mark-icon {
+  width: 35px;
+  height: 38px;
+}
+
 .brand-mark-large {
   width: 80px;
   height: 88px;
@@ -202,11 +209,22 @@ section#home::after {
 }
 
 section#home::before {
-  background: radial-gradient(ellipse at 76% 30%, rgb(57 149 139 / 0.16), transparent 32rem);
+  background:
+    radial-gradient(ellipse at 76% 30%, rgb(57 149 139 / 0.24), transparent 32rem),
+    radial-gradient(ellipse at 76% 50%, rgb(168 216 212 / 0.09), transparent 19rem);
 }
 
 section#home::after {
-  display: none;
+  background:
+    linear-gradient(151deg, transparent 26%, rgb(168 216 212 / 0.075) 26.1%, transparent 26.7%),
+    linear-gradient(151deg, transparent 32%, rgb(57 149 139 / 0.045) 32.1%, transparent 32.8%),
+    linear-gradient(151deg, transparent 68%, rgb(187 164 119 / 0.04) 68.1%, transparent 68.7%);
+  opacity: 0.75;
+}
+
+#hero-title,
+#hero-title + h2 {
+  font-family: Georgia, "Times New Roman", serif;
 }
 
 #about,
@@ -214,22 +232,23 @@ section#home::after {
 #why,
 #team,
 #faq {
-  background-color: var(--c-forest);
+  background-color: rgb(16 36 40 / 0.48);
+  background-image: linear-gradient(110deg, rgb(16 36 40 / 0.22), transparent 52%, rgb(21 70 75 / 0.08));
 }
 
 #freelance,
 #offers {
-  background-color: var(--c-forest);
+  background-color: rgb(16 36 40 / 0.52);
 }
 
 #events,
 #games,
 #partners {
-  background-color: var(--c-page);
+  background-color: rgb(11 26 29 / 0.46);
 }
 
 #contact {
-  background-color: var(--c-page);
+  background-color: rgb(11 26 29 / 0.54);
 }
 
 /* Set for one frame by the theme toggle so the whole page changes colour at once. */
@@ -334,7 +353,7 @@ section#home::after {
   position: absolute;
   top: 50%;
   left: 50%;
-  border: 1px solid rgb(57 149 139 / 0.26);
+  border: 1px solid rgb(88 181 162 / 0.34);
   border-radius: 50%;
   transform-style: preserve-3d;
 }
@@ -346,13 +365,13 @@ section#home::after {
 .hero-orbit--diagonal-a {
   width: 70%;
   height: 94%;
-  border-color: rgb(139 175 167 / 0.38);
+  border-color: rgb(168 216 212 / 0.42);
   transform: translate(-50%, -50%) rotateY(55deg) rotateZ(48deg);
 }
 .hero-orbit--diagonal-b {
   width: 70%;
   height: 94%;
-  border-color: rgb(187 164 119 / 0.28);
+  border-color: rgb(187 164 119 / 0.34);
   transform: translate(-50%, -50%) rotateY(-55deg) rotateZ(-48deg);
 }
 .hero-orbit__highlight {
@@ -390,20 +409,40 @@ section#home::after {
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  background: var(--c-obsidian);
+  background: var(--c-charcoal-teal);
 }
 
 .ambient-fallback {
   position: absolute;
+  z-index: 0;
   inset: 0;
   background:
-    radial-gradient(ellipse at 74% 18%, rgb(57 149 139 / 0.16), transparent 38rem),
-    radial-gradient(ellipse at 22% 78%, rgb(23 107 104 / 0.18), transparent 42rem),
+    radial-gradient(ellipse at 74% 18%, rgb(57 149 139 / 0.2), transparent 38rem),
+    radial-gradient(ellipse at 22% 78%, rgb(23 107 104 / 0.2), transparent 42rem),
     linear-gradient(135deg, var(--c-charcoal-teal), var(--c-deep-teal));
+}
+
+.ambient-scene::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background-image:
+    linear-gradient(118deg, transparent 30%, rgb(168 216 212 / 0.035) 49%, transparent 68%),
+    linear-gradient(35deg, transparent 62%, rgb(187 164 119 / 0.025) 63%, transparent 64%),
+    linear-gradient(rgb(168 216 212 / 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(168 216 212 / 0.022) 1px, transparent 1px),
+    url("/arena-calligraphy.svg");
+  background-position: center, center, center, center, center;
+  background-size: cover, cover, 64px 64px, 64px 64px, min(100vw, 1500px) auto;
+  background-repeat: no-repeat, no-repeat, repeat, repeat, no-repeat;
+  content: "";
+  opacity: 0.62;
+  pointer-events: none;
 }
 
 .ambient-canvas {
   position: absolute;
+  z-index: 2;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -426,6 +465,13 @@ section#home::after {
   .hero-logo-fallback,
   .hero-logo-canvas {
     transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .ambient-scene::before {
+    background-size: cover, cover, 48px 48px, 48px 48px, 155vw auto;
+    opacity: 0.38;
   }
 }
 

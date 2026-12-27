@@ -1,17 +1,17 @@
 .eventsPage {
   --ice: var(--c-sage);
-  --ice-light: var(--c-sage);
+  --ice-light: var(--c-soft-cyan);
   --paper: var(--c-ivory);
   --white: var(--c-ivory);
   --muted: var(--c-platinum);
   --steel: var(--c-emerald);
-  --glass: rgb(23 107 104 / 0.82);
-  --line: rgb(23 107 104 / 0.18);
+  --glass: rgb(16 36 40 / 0.84);
+  --line: rgb(139 175 167 / 0.2);
   position: relative;
   isolation: isolate;
   min-height: 100vh;
   overflow: clip;
-  background: var(--c-obsidian);
+  background: var(--c-page);
   color: var(--white);
   color-scheme: dark;
 }
@@ -21,18 +21,21 @@
   z-index: -1;
   inset: 0;
   background-image:
-    radial-gradient(ellipse at 82% 9%, rgb(23 107 104 / 0.08), transparent 34rem),
+    radial-gradient(ellipse at 82% 9%, rgb(57 149 139 / 0.12), transparent 34rem),
     radial-gradient(ellipse at 6% 44%, rgb(187 164 119 / 0.05), transparent 34rem),
-    linear-gradient(rgb(23 107 104 / 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(23 107 104 / 0.025) 1px, transparent 1px);
-  background-size: auto, auto, 64px 64px, 64px 64px;
+    linear-gradient(rgb(168 216 212 / 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(168 216 212 / 0.025) 1px, transparent 1px),
+    url("/arena-calligraphy.svg");
+  background-size: auto, auto, 64px 64px, 64px 64px, min(100vw, 1500px) auto;
+  background-position: center, center, center, center, center;
+  background-repeat: no-repeat, no-repeat, repeat, repeat, no-repeat;
   content: "";
   pointer-events: none;
 }
 
 .eventsPage :global(header) {
   border-color: var(--line);
-  background: rgb(7 16 15 / 0.9);
+  background: rgb(11 26 29 / 0.9);
   box-shadow: 0 12px 40px rgb(23 107 104 / 0.12);
 }
 
@@ -85,7 +88,7 @@
 
 .eventsPage :global(header > div[id="mobile-menu"]) {
   border-color: var(--line);
-  background: var(--c-emerald);
+  background: var(--c-deep);
 }
 
 .eventsPage :global(header a.bg-linear-to-r) {
@@ -100,7 +103,7 @@
   --white: var(--c-ivory);
   --ice: var(--c-sage);
   --ice-light: var(--c-sage);
-  --line: rgb(23 107 104 / 0.18);
+  --line: rgb(139 175 167 / 0.2);
   position: relative;
   border-color: var(--line);
   background: var(--c-obsidian);

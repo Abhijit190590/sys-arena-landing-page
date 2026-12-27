@@ -34,12 +34,14 @@ export function AmbientScene() {
     }
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(
+      Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1 : 1.35),
+    );
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.setClearColor(0x07100f, 0);
+    renderer.setClearColor(0x0b1a1d, 0);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x07100f, 0.045);
+    scene.fog = new THREE.FogExp2(0x0b1a1d, 0.045);
     const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 80);
     camera.position.set(0, 0, 13);
 
@@ -47,7 +49,7 @@ export function AmbientScene() {
     scene.add(world);
 
     const imperialTeal = 0x176b68;
-    const deepTeal = 0x0c2c2a;
+    const deepTeal = 0x102428;
     const oceanJade = 0x39958b;
     const mutedSeafoam = 0x8bafa7;
     const platinum = 0xc8d5d1;

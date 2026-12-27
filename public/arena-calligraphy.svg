@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="metal" x1="180" y1="170" x2="1390" y2="880" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8BAFA7" stop-opacity=".12"/>
+      <stop offset=".48" stop-color="#C8D5D1" stop-opacity=".48"/>
+      <stop offset=".78" stop-color="#BBA477" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#39958B" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="jade" x1="250" y1="760" x2="1410" y2="200" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#176B68" stop-opacity=".12"/>
+      <stop offset=".52" stop-color="#58B5A2" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#A8D8D4" stop-opacity=".12"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M92 719C261 641 233 393 378 341c92-34 119 110 30 157-50 26-119 9-143-33 72 106 198 127 280 45 64-64 75-185 163-205 64-15 93 66 44 108-54 46-135 16-157-34 77 142 246 186 365 98 105-78 133-245 243-259 97-12 120 102 35 149-57 32-132 2-145-49 85 105 232 105 313 20 48-50 67-108 129-124" stroke="url(#metal)" stroke-width="1.5" opacity=".58"/>
+    <path d="M61 789c164-77 234-46 318-101 89-58 110-171 177-177 46-4 59 55 18 81-43 27-102 4-110-38 94 93 231 102 320 36 83-61 111-184 201-195 78-10 89 76 23 111-48 26-100 1-112-39 99 97 234 88 313 10 54-53 77-122 153-146" stroke="url(#jade)" stroke-width="1.1" opacity=".62"/>
+    <path d="M178 239c95 53 154 94 177 155 26 70-12 132-60 131-44-1-57-52-23-76 30-22 72-7 81 24 40 122 150 178 249 150 106-31 137-136 207-142 57-5 72 56 26 84-41 25-92 3-96-33 82 91 199 96 274 34 68-56 95-151 171-167 52-11 84 32 64 68" stroke="url(#metal)" stroke-width="1.2" opacity=".42"/>
+    <path d="M-25 569c129-31 213-102 258-191 42-83 43-166 102-183 50-15 76 41 41 72-33 29-78 11-83-19 82 97 198 130 289 80 84-46 105-143 179-154 54-8 78 46 37 77-35 27-78 13-89-17 73 83 178 111 267 73 75-32 119-103 179-107 43-3 66 35 51 64" stroke="url(#jade)" stroke-width="1" opacity=".38"/>
+  </g>
+</svg>

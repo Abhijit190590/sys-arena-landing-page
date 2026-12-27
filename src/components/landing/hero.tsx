@@ -1,7 +1,6 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import { useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
@@ -48,8 +47,6 @@ function HeroFallback() {
 }
 
 export function Hero({ hero }: { hero: Content["hero"] }) {
-  const [sceneReady, setSceneReady] = useState(false);
-
   return (
     <section
       id="home"
@@ -129,15 +126,9 @@ export function Hero({ hero }: { hero: Content["hero"] }) {
           <div
             data-hero-logo
             className="relative flex items-center justify-center"
-            onPointerEnter={(event) => {
-              if (event.pointerType === "mouse") setSceneReady(true);
-            }}
-            onPointerDown={(event) => {
-              if (event.pointerType === "touch") setSceneReady(true);
-            }}
           >
             <div className="transition-transform duration-300 ease-out hover:scale-[1.02] motion-reduce:transform-none motion-reduce:transition-none">
-              {sceneReady ? <HeroScene /> : <HeroFallback />}
+              <HeroScene />
             </div>
           </div>
         </div>

@@ -5,7 +5,7 @@ import { gsap } from "gsap";
 import Image from "next/image";
 import * as THREE from "three";
 
-/** A cursor-responsive emblem with a subtle floating motion. */
+/** The SYS-ARENA mark inside a slow, pointer-responsive orbital arena. */
 export function HeroScene() {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -25,7 +25,9 @@ export function HeroScene() {
     }
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(
+      Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1 : 1.35),
+    );
     renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     const scene = new THREE.Scene();
@@ -33,11 +35,84 @@ export function HeroScene() {
     camera.position.z = 6.2;
 
     const assembly = new THREE.Group();
+    const coreGroup = new THREE.Group();
+    const orbitalGroup = new THREE.Group();
     const logoGroup = new THREE.Group();
+    assembly.add(coreGroup, orbitalGroup);
     assembly.add(logoGroup);
     scene.add(assembly);
     const orbitHighlights = Array.from(container.querySelectorAll<HTMLElement>("[data-orbit-highlight]"));
     const orbitTweens: gsap.core.Tween[] = [];
+
+    const coreGeometry = new THREE.IcosahedronGeometry(1.3, 2);
+    const core = new THREE.Mesh(
+      coreGeometry,
+      new THREE.MeshBasicMaterial({
+        color: 0x176b68,
+        transparent: true,
+        opacity: 0.12,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      }),
+    );
+    coreGroup.add(core);
+    coreGroup.add(
+      new THREE.LineSegments(
+        new THREE.WireframeGeometry(coreGeometry),
+        new THREE.LineBasicMaterial({
+          color: 0xa8d8d4,
+          transparent: true,
+          opacity: 0.62,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+        }),
+      ),
+    );
+
+    const nodeCount = window.innerWidth < 768 ? 28 : 48;
+    const nodePositions = new Float32Array(nodeCount * 3);
+    for (let i = 0; i < nodeCount; i += 1) {
+      const y = 1 - (i / (nodeCount - 1)) * 2;
+      const radius = Math.sqrt(1 - y * y);
+      const angle = i * 2.399963;
+      nodePositions[i * 3] = Math.cos(angle) * radius * 1.32;
+      nodePositions[i * 3 + 1] = y * 1.32;
+      nodePositions[i * 3 + 2] = Math.sin(angle) * radius * 1.32;
+    }
+    const nodeGeometry = new THREE.BufferGeometry();
+    nodeGeometry.setAttribute("position", new THREE.BufferAttribute(nodePositions, 3));
+    coreGroup.add(
+      new THREE.Points(
+        nodeGeometry,
+        new THREE.PointsMaterial({
+          color: 0x58b5a2,
+          size: 0.035,
+          transparent: true,
+          opacity: 0.82,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+        }),
+      ),
+    );
+
+    const addOrbit = (tilt: THREE.Euler, color: number, opacity: number) => {
+      const orbit = new THREE.Mesh(
+        new THREE.TorusGeometry(1.68, 0.008, 3, 128),
+        new THREE.MeshBasicMaterial({
+          color,
+          transparent: true,
+          opacity,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+        }),
+      );
+      orbit.rotation.copy(tilt);
+      orbitalGroup.add(orbit);
+    };
+    addOrbit(new THREE.Euler(1.15, 0.18, 0.12), 0x58b5a2, 0.72);
+    addOrbit(new THREE.Euler(0.35, 1.08, -0.5), 0xa8d8d4, 0.48);
+    addOrbit(new THREE.Euler(1.72, -0.42, 0.86), 0xbba477, 0.38);
+
     const texture = new THREE.TextureLoader().load(
       "/logo-mark.png",
       () => {
@@ -60,9 +135,9 @@ export function HeroScene() {
       depthWrite: true,
       toneMapped: false,
     });
-    const logo = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 3.2), logoMaterial);
-    logo.position.z = 0.04;
-    logo.renderOrder = 1;
+    const logo = new THREE.Mesh(new THREE.PlaneGeometry(2.05, 2.35), logoMaterial);
+    logo.position.z = 0.62;
+    logo.renderOrder = 3;
     logoGroup.add(logo);
 
     const render = () => renderer.render(scene, camera);
@@ -86,6 +161,18 @@ export function HeroScene() {
         repeat: -1,
         yoyo: true,
         ease: "sine.inOut",
+      });
+      gsap.to(coreGroup.rotation, {
+        y: Math.PI * 2,
+        duration: 34,
+        repeat: -1,
+        ease: "none",
+      });
+      gsap.to(orbitalGroup.rotation, {
+        z: Math.PI * 2,
+        duration: 72,
+        repeat: -1,
+        ease: "none",
       });
       orbitHighlights.forEach((highlight, index) => {
         orbitTweens.push(
@@ -174,6 +261,8 @@ export function HeroScene() {
       container.removeEventListener("pointerup", onPointerUp);
       container.removeEventListener("pointercancel", onPointerUp);
       gsap.killTweensOf(logoGroup.position);
+      gsap.killTweensOf(coreGroup.rotation);
+      gsap.killTweensOf(orbitalGroup.rotation);
       gsap.killTweensOf(assembly.rotation);
       gsap.killTweensOf(assembly.position);
       orbitTweens.forEach((tween) => tween.kill());
@@ -190,7 +279,7 @@ export function HeroScene() {
       ref={containerRef}
       className="scene3d relative aspect-square w-72 max-w-full touch-pan-y sm:w-[360px] lg:w-[440px]"
       role="img"
-      aria-label="SYS-ARENA logo with subtle pointer-responsive movement."
+      aria-label="SYS-ARENA logo inside an animated orbital wireframe."
     >
       <div className="hero-orbits" aria-hidden="true">
         <span className="hero-orbit hero-orbit--horizontal">

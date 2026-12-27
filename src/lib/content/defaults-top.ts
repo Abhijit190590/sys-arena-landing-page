@@ -51,7 +51,7 @@ export const hero: Content["hero"] = {
   badge: "Live · Registrations open",
   title: "*SYS-ARENA*",
   intro: "Where Technology Meets Competitive Gaming. Tech fests, esports, hackathons, workshops, seminars, webinars and daily online games from Odisha, open to everyone.",
-  primary: { label: "Discover Events", href: "https://event.sys-arena.co.in/events" },
+  primary: { label: "Discover Events", href: "https://event.sys-arena.co.in/" },
   secondary: { label: "Explore Esports", href: "https://event.sys-arena.co.in/esports" },
   facts: [
     { icon: "gamepad", text: "Daily Games: 6–10 PM IST" },

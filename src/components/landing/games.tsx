@@ -53,7 +53,7 @@ export function Games({ games }: { games: Content["games"] }) {
         />
         <div className="mb-5 flex justify-end">
           <Link
-            href="https://event.sys-arena.co.in/events"
+            href="https://event.sys-arena.co.in/"
             className="group inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm font-semibold text-cyan transition-colors hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
           >
             Explore Events
@@ -96,7 +96,7 @@ export function Games({ games }: { games: Content["games"] }) {
         </ul>
         <div className="mt-8 flex justify-center">
           <Link
-            href="https://event.sys-arena.co.in/events"
+            href="https://event.sys-arena.co.in/"
             className={cn(
               buttonVariants({ variant: "outline" }),
               "min-h-12 px-6 text-base hover:-translate-y-0.5 hover:border-gold/55 hover:bg-gold/10",

@@ -2,7 +2,7 @@
 
 import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Logo } from "@/components/landing/logo";
 import { buttonVariants } from "@/components/ui/button";
 import type { Content } from "@/lib/content/schema";
@@ -43,7 +43,6 @@ export function Navbar({
 }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const progressRef = useRef<HTMLDivElement>(null);
   const links = variant === "home" ? NAV_LINKS : EVENTS_NAV_LINKS;
   const pathname = usePathname();
   const activeHref =
@@ -57,13 +56,6 @@ export function Navbar({
         const next = window.scrollY > 8;
         return current === next ? current : next;
       });
-      // Reading progress, set directly on the bar so scrolling never re-renders the menu.
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      progressRef.current?.style.setProperty(
-        "transform",
-        `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`,
-      );
-
     };
 
     const onScroll = () => {
@@ -95,18 +87,12 @@ export function Navbar({
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 border-b backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-300",
+        "sticky top-3 z-50 mx-auto mt-3 w-[calc(100%-1.5rem)] max-w-site rounded-2xl backdrop-blur-md transition-[background-color] duration-300",
         scrolled
-          ? "border-line bg-page/95 shadow-nav"
-          : "border-line/70 bg-page/85",
+          ? "bg-page/90"
+          : "bg-page/72",
       )}
     >
-      <div
-        ref={progressRef}
-        aria-hidden="true"
-        style={{ transform: "scaleX(0)" }}
-        className="pointer-events-none absolute inset-x-0 -bottom-px h-0.5 origin-left bg-gold"
-      />
       {/* Three grid columns keep the desktop links centered independently of the side content. */}
       <nav
         aria-label="Main"

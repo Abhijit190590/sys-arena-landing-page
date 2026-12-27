@@ -25,7 +25,7 @@ const HeroScene = dynamic(
 function HeroFallback() {
   return (
     <div
-      className="scene3d relative aspect-square w-72 max-w-full sm:w-[360px] lg:w-[440px]"
+      className="scene3d relative aspect-square w-72 max-w-full sm:w-90 lg:w-110"
       role="img"
       aria-label="SYS-ARENA logo"
     >
@@ -54,7 +54,7 @@ export function Hero({ hero }: { hero: Content["hero"] }) {
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="relative min-h-[calc(100svh-4rem)] overflow-hidden bg-deep sm:min-h-[calc(100svh-4rem)]"
+      className="relative min-h-[calc(100svh-4rem)] overflow-hidden bg-deep sm:min-h-[calc(100svh-4rem)] "
     >
       <div
         className="bg-grid pointer-events-none absolute inset-0"
@@ -63,16 +63,21 @@ export function Hero({ hero }: { hero: Content["hero"] }) {
       <div className="relative z-10 mx-auto flex max-w-site flex-col px-4 py-8 sm:px-6 sm:py-10 lg:min-h-[calc(100svh-4rem)] lg:px-8 lg:py-5">
         <div className="grid flex-1 items-center gap-4 lg:grid-cols-[minmax(0,1.08fr)_minmax(320px,.92fr)]">
           <div className="max-w-2xl lg:-translate-y-5">
+            <div className="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/6 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.2em] text-emerald-400 backdrop-blur-sm">
+              BEYOND GAMING. BEYOND LIMITS.
+            </div>
+
             <h1
               id="hero-title"
               data-hero-reveal
-              className="mt-2 max-w-full whitespace-nowrap text-[clamp(2.6rem,6vw,4.75rem)] font-bold leading-[1.04]"
+              className="mt-3 mb-3 max-w-full whitespace-nowrap text-[clamp(2.6rem,6vw,4.75rem)] font-bold leading-[1.04]"
             >
               <RichTitle value="*SYS-ARENA*" />
             </h1>
+
             <h2
               data-hero-reveal
-              className="mt-2 text-[clamp(1rem,2.2vw,1.5rem)] font-semibold leading-snug text-gradient"
+              className="mt-2 mb-5 text-[clamp(1rem,2.2vw,1.5rem)] font-semibold leading-snug text-gradient"
             >
               Where Technology Meets Competitive Gaming
             </h2>

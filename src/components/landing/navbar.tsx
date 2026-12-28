@@ -46,7 +46,9 @@ export function Navbar({
   const links = variant === "home" ? NAV_LINKS : EVENTS_NAV_LINKS;
   const pathname = usePathname();
   const activeHref =
-    variant === "subpage" ? ROUTE_ACTIVE_HREFS[pathname] ?? null : activeHrefProp;
+    variant === "subpage"
+      ? (ROUTE_ACTIVE_HREFS[pathname] ?? null)
+      : activeHrefProp;
 
   useEffect(() => {
     let frame = 0;
@@ -87,16 +89,14 @@ export function Navbar({
   return (
     <header
       className={cn(
-        "sticky top-3 z-50 mx-auto mt-3 w-[calc(100%-1.5rem)] max-w-site rounded-2xl backdrop-blur-md transition-[background-color] duration-300",
-        scrolled
-          ? "bg-page/90"
-          : "bg-page/72",
+        "sticky top-0 z-50 w-full border-b border-line/60 backdrop-blur-md transition-[background-color] duration-300",
+        scrolled ? "bg-page/95" : "bg-page/80",
       )}
     >
       {/* Three grid columns keep the desktop links centered independently of the side content. */}
       <nav
         aria-label="Main"
-        className="grid h-14 w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-6 sm:h-16 sm:px-10 lg:px-12 xl:px-16 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-4"
+        className="mx-auto grid h-14 w-full max-w-site grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-4 sm:h-16 sm:px-6 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-4 lg:px-8"
       >
         <Logo />
         <ul className="hidden items-center justify-self-center gap-4 md:flex lg:gap-6">
@@ -121,10 +121,7 @@ export function Navbar({
         <div className="flex items-center justify-self-end gap-2">
           <a
             href={nav.cta.href}
-            className={cn(
-              buttonVariants(),
-              "hidden min-h-10 md:inline-flex",
-            )}
+            className={cn(buttonVariants(), "hidden min-h-10 md:inline-flex")}
           >
             {nav.cta.label}
           </a>

@@ -12,10 +12,22 @@ const validInquiry = {
 };
 
 describe("project inquiry validation", () => {
-  it("offers Media & Creative Services without the removed Web Application option", () => {
+  it("accepts Media & Creative Services and excludes Web Application", () => {
     expect(PROJECT_TYPES).toContain("Media & Creative Services");
     expect(PROJECT_TYPES).not.toContain("Web Application");
-    expect(parseProjectInquiry({ ...validInquiry, projectType: "Media & Creative Services" }).ok).toBe(true);
+
+    const result = parseProjectInquiry({
+      ...validInquiry,
+      projectType: "Media & Creative Services",
+    });
+
+    expect(result.ok).toBe(true);
+    if (result.ok) expect(result.data.projectType).toBe("Media & Creative Services");
+    const removedOption = parseProjectInquiry({
+      ...validInquiry,
+      projectType: "Web Application",
+    });
+    expect(removedOption.ok).toBe(false);
   });
 
   it("accepts valid details including optional empty contact and reference fields", () => {

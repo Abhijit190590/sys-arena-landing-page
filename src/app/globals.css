@@ -1,5 +1,55 @@
 @import "tailwindcss";
-@config "../../tailwind.config.ts";
+
+@theme inline {
+  --max-width-site: 92vw;
+
+  --color-page: var(--c-page);
+  --color-deep: var(--c-deep);
+  --color-surface: var(--c-surface);
+  --color-elevated: var(--c-elevated);
+  --color-line: var(--c-line);
+  --color-fg: var(--c-fg);
+  --color-muted: var(--c-muted);
+  --color-label: var(--c-label);
+  --color-button-fg: var(--c-button-fg);
+  --color-royal: var(--c-royal);
+  --color-rose: var(--c-rose);
+  --color-gold: var(--c-gold);
+  --color-warm-white: var(--c-warm-white);
+  --color-espresso: var(--c-espresso);
+  --color-taupe: var(--c-taupe);
+  --color-violet: var(--c-violet);
+  --color-indigo: var(--c-indigo);
+  --color-lavender: var(--c-lavender);
+  --color-fuchsia: var(--c-fuchsia);
+  --color-cyan: var(--c-cyan);
+  --color-live: var(--c-live);
+  --color-live-fg: var(--c-live-fg);
+  --color-obsidian: var(--c-obsidian);
+  --color-forest: var(--c-forest);
+  --color-emerald: var(--c-emerald);
+  --color-sage: var(--c-sage);
+  --color-platinum: var(--c-platinum);
+  --color-ivory: var(--c-ivory);
+  --color-antique-gold: var(--c-antique-gold);
+  --color-shadow-green: var(--c-shadow-green);
+  --color-imperial-teal: var(--c-imperial-teal);
+  --color-ocean-jade: var(--c-ocean-jade);
+  --color-muted-seafoam: var(--c-muted-seafoam);
+  --color-platinum-silver: var(--c-platinum-silver);
+  --color-pearl-ivory: var(--c-pearl-ivory);
+  --color-antique-champagne: var(--c-antique-champagne);
+  --color-charcoal-teal: var(--c-charcoal-teal);
+  --color-deep-teal: var(--c-deep-teal);
+
+  --font-heading: var(--font-playfair-display), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --shadow-glow: 0 14px 36px -16px color-mix(in srgb, var(--c-violet) 32%, transparent);
+  --shadow-button: 0 10px 30px -12px color-mix(in srgb, var(--c-violet) 38%, transparent);
+  --shadow-nav: 0 8px 30px -12px var(--c-nav-shadow);
+}
 
 /* Charcoal-teal and metallic identity shared by every route. */
 :root {
@@ -24,6 +74,9 @@
   --c-ivory: #f2f1e9;
   --c-antique-gold: #bba477;
   --c-shadow-green: #2f5d58;
+  --c-logo-green: #178b70;
+  --c-logo-mint: #61b889;
+  --c-logo-red: #cc5364;
   --brand-gradient: linear-gradient(110deg, var(--c-mint), var(--c-warm-peach));
   --c-page: #0b1a1d;
   --c-deep: #102428;
@@ -484,6 +537,11 @@ html.smoke-cursor-enabled * {
 /* Keep Tech Team profile links' native pointer affordance while the custom cursor is active. */
 html.smoke-cursor-enabled .tech-linkedin-link,
 html.smoke-cursor-enabled .tech-linkedin-link * {
+  cursor: pointer !important;
+}
+
+html.smoke-cursor-enabled .cookie-consent-action,
+html.smoke-cursor-enabled .cookie-consent-action * {
   cursor: pointer !important;
 }
 

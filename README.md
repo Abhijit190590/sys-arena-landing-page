@@ -1,6 +1,6 @@
 # sys-arena.co.in landing page
 
-Next.js App Router, TypeScript, Tailwind v4 (tokens in `tailwind.config.ts`), deployed on Vercel.
+Next.js App Router, TypeScript, Tailwind v4 (theme tokens in `src/app/globals.css`), deployed on Vercel.
 The event platform lives at event.sys-arena.co.in (the "System dd" repo) and shares the same Supabase project.
 
 ```bash
@@ -15,11 +15,14 @@ Search for `TODO(` to find what still needs real content.
 
 ## Setup
 
-1. **Keys:** copy `.env.example` to `.env.local` and fill in the three Supabase values
-   (Supabase → Project Settings → API Keys). Add the same three in Vercel → Settings → Environment
-   Variables. `SUPABASE_SERVICE_ROLE_KEY` is secret and server-only: never commit it.
-2. **Database:** both sites share one Supabase project. The migrations in `supabase/migrations` are
-   already applied; copy them into the platform repo (`System dd/supabase/migrations`) so its history matches.
+1. **Keys:** copy `.env.example` to `.env.local` and set the three Supabase values
+   (Supabase → Project Settings → API Keys). Add them to Vercel → Settings → Environment Variables.
+   For project inquiry email delivery, also set `RESEND_API_KEY`, `EMAIL_FROM`, and `ADMIN_EMAIL`.
+   Use a sender verified with Resend. Keep `SUPABASE_SERVICE_ROLE_KEY` and `RESEND_API_KEY`
+   server-only; never commit them.
+2. **Database:** both sites share one Supabase project. Apply any pending migrations from
+   `supabase/migrations` to that project in order before deploying. Copy the migration files into
+   the platform repo (`System dd/supabase/migrations`) so its history stays synchronized.
 
 ## Content
 
@@ -35,7 +38,9 @@ body and accent text against page, section, and card surfaces for WCAG AA.
 
 ## Production deployment
 
-The project is configured for Vercel. Set `NEXT_PUBLIC_SUPABASE_URL`,
-`NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` in the deployment environment.
-Keep the service-role key server-only. Vercel can use the `pnpm build` script as its production
-build command; run the checks above before deploying.
+The project is configured for Vercel and requires Node.js 22 or later with pnpm 9.15.9
+(`packageManager` is pinned in `package.json`). Set `NEXT_PUBLIC_SUPABASE_URL`,
+`NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `EMAIL_FROM`,
+and `ADMIN_EMAIL` in the deployment environment. Keep the service-role and Resend API keys
+server-only. Use `pnpm install --frozen-lockfile` and `pnpm build` for deployment, and run the
+checks above before deploying.

@@ -5,7 +5,7 @@ import {
   PRATIKHYA_BACKEND_BIO,
 } from "@/lib/team";
 
-// From "SYS-Arena_Team_Plan.xlsx". Spellings confirmed: "Sahoo" and "Kshitiz Kumar".
+// From "SYS-Arena_Team_Plan.xlsx". Spellings confirmed: "Sahoo" and "Kshitiz Kumar Chandel".
 const m = (name: string, role: string, group: string) => ({ name, role, group, photo: "", link: "", bio: "", visible: true });
 
 export const team: Content["team"] = {
@@ -65,7 +65,15 @@ export const team: Content["team"] = {
       ...m("Divyakant Pradhan", "Frontend & SEO Management", "Tech"),
       photo: "/profile-picture/divyakant-pradhan.jpeg",
       link: "https://www.linkedin.com/in/dibyakant-pradhan-27b625457",
-      bio: "Contributing to frontend management, SEO optimization and website quality assurance. Focused on testing, improving performance and ensuring a smooth user experience.",
+      bio: [
+        "Frontend & SEO Management",
+        "Frontend Management: Contributes to frontend management and ongoing website improvements.",
+        "SEO Optimization: Works on website SEO to improve its visibility in search.",
+        "Website Quality Assurance: Supports quality checks across the website.",
+        "Testing: Tests site functionality and helps identify issues.",
+        "Performance Improvement: Focuses on improving site performance.",
+        "User Experience: Works to ensure visitors have a smooth experience.",
+      ].join("\n"),
     },
     // Brand Ambassadors — Instagram links stored in `link`. Supplied photographs live in
     // public/profile-picture/. Designations remain pending confirmation (role and bio stay empty).
@@ -73,12 +81,6 @@ export const team: Content["team"] = {
     { ...m("Disha Palai", "", "Brand Ambassadors"), photo: "/profile-picture/disha-palai.jpg", link: "https://www.instagram.com/donnaa.______?dmpr=emU5c253ZHg1cHBv" },
     { ...m("Sneha Pal", "", "Brand Ambassadors"), photo: "/profile-picture/sneha-pal.jpg", link: "https://www.instagram.com/_.sugar_plumm/" },
     m("Shreya Prakash", "Content Creator & Social Media", "Media"),
-    {
-      ...m("Anil Kumar", "Videographer", "Media"),
-      photo: "/profile-picture/subhaprakash-das.jpeg",
-      bio: "Visual storyteller behind the lens. I shoot fashion, lifestyle and moments that deserve to be remembered. Creating frames with style, emotion and confidence. Your story, captured my way.",
-      link: "https://www.instagram.com/anilkumarrr.__/",
-    },
     {
       ...m("Shantanu Das", "Visual Creator | Videographer & Photographer", "Media"),
       bio: "Capturing moments, emotions and stories through creative visuals.",
@@ -89,6 +91,7 @@ export const team: Content["team"] = {
       bio: "Capturing moments that people can feel through every frame.",
       link: "https://www.instagram.com/phiotographor/",
     },
+    m("Subhaprakash Das", "Videographer & Cinematographer", "Media"),
     {
       ...m("Priyanshu Rath", "Photo Editor | Creative Visual Artist", "Editor"),
       bio: "Turning raw moments into eye-catching visuals through creative photo and video editing.",

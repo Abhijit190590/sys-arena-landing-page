@@ -26,7 +26,7 @@ export function Preloader() {
 
   useEffect(() => {
     try {
-      if (window.sessionStorage.getItem(PRELOADER_SEEN_KEY)) {
+      if (window.sessionStorage.getItem(PRELOADER_SEEN_KEY) === "1") {
         setPhase("hidden");
         return;
       }
@@ -48,7 +48,9 @@ export function Preloader() {
     body.style.overflow = "hidden";
 
     const progressTimer = window.setInterval(() => {
-      setProgress((current) => Math.min(92, current + Math.max(0.35, (92 - current) * 0.035)));
+      setProgress((current) =>
+        Math.min(92, current + Math.max(0.35, (92 - current) * 0.035)),
+      );
     }, 100);
     const messageTimer = window.setInterval(() => {
       setMessageIndex((current) => (current + 1) % MESSAGES.length);
@@ -71,19 +73,21 @@ export function Preloader() {
       window.clearInterval(messageTimer);
       setProgress(100);
       setPhase("exiting");
-      try {
-        window.sessionStorage.setItem(PRELOADER_SEEN_KEY, "1");
-      } catch (error) {
-        console.warn("[preloader] Could not save session state.", error);
-      }
 
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
       exitTimer = window.setTimeout(
         () => {
           if (active) {
             root.style.overflow = previousRootOverflow;
             body.style.overflow = previousBodyOverflow;
             setPhase("hidden");
+            try {
+              window.sessionStorage.setItem(PRELOADER_SEEN_KEY, "1");
+            } catch (error) {
+              console.warn("[preloader] Could not save session state.", error);
+            }
           }
         },
         reducedMotion ? 0 : 520,
@@ -93,7 +97,10 @@ export function Preloader() {
     const safetyTimer = window.setTimeout(finish, 12000);
     void ready.then(() => {
       window.clearTimeout(safetyTimer);
-      const remaining = Math.max(0, MIN_VISIBLE_MS - (performance.now() - mountedAt));
+      const remaining = Math.max(
+        0,
+        MIN_VISIBLE_MS - (performance.now() - mountedAt),
+      );
       if (remaining === 0) finish();
       else readyTimer = window.setTimeout(finish, remaining);
     });
@@ -150,10 +157,17 @@ export function Preloader() {
         <h1 className={styles.wordmark}>
           SYS<span>-</span>ARENA
         </h1>
-        <p className={styles.tagline}>WHERE TECHNOLOGY MEETS COMPETITIVE GAMING</p>
+        <p className={styles.tagline}>
+          WHERE TECHNOLOGY MEETS COMPETITIVE GAMING
+        </p>
 
         <div className={styles.loader}>
-          <p key={messageIndex} className={styles.message} aria-live="polite" aria-atomic="true">
+          <p
+            key={messageIndex}
+            className={styles.message}
+            aria-live="polite"
+            aria-atomic="true"
+          >
             {MESSAGES[messageIndex]}
           </p>
           <div className={styles.progressMeta}>
@@ -181,7 +195,9 @@ export function Preloader() {
         </div>
       </div>
 
-      <p className={styles.footer}>ODISHA, INDIA <span>•</span> PLAYER ONE, STANDBY</p>
+      <p className={styles.footer}>
+        ODISHA, INDIA <span>•</span> PLAYER ONE, STANDBY
+      </p>
     </div>
   );
 }

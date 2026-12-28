@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import Script from "next/script";
 import { AmbientScene } from "@/components/landing/ambient-scene";
 import { CookieConsent } from "@/components/landing/cookie-consent";
 import { Preloader } from "@/components/landing/preloader";
@@ -22,7 +23,14 @@ export const metadata: Metadata = {
     title,
     description: SITE.description,
     locale: "en_IN",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "SYS-Arena: where technology meets competitive gaming" }],
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "SYS-Arena: where technology meets competitive gaming",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -37,12 +45,25 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
-export default async function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
   const content = await getContent();
 
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" suppressHydrationWarning>
       <body>
+        <Script id="preloader-session-check" strategy="beforeInteractive">
+          {`try {
+  if (window.sessionStorage.getItem("sys-arena-preloader-seen") === "1") {
+    document.documentElement.dataset.preloaderSeen = "true";
+  }
+} catch (error) {
+  console.warn("[preloader] Could not read session state.", error);
+}`}
+        </Script>
         <AmbientScene />
         <Preloader />
         <div className="relative z-10">{children}</div>

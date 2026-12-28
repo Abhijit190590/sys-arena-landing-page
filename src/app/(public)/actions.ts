@@ -18,7 +18,11 @@ export async function submitEnquiry(_prev: EnquiryState, form: FormData): Promis
   if (!supabase) return { status: "error", message: fallback, values };
 
   // Insert only: anonymous users cannot read enquiries back, so no .select() here.
-  const { error } = await supabase.from("enquiries").insert(parsed.data);
+  const { phone, ...enquiry } = parsed.data;
+  const { error } = await supabase.from("enquiries").insert({
+    ...enquiry,
+    ...(phone ? { phone } : {}),
+  });
   if (error) {
     console.error("Enquiry insert failed:", error.message);
     return { status: "error", message: fallback, values };

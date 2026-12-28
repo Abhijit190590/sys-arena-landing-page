@@ -6,7 +6,7 @@
 
 create table public.cms_content (
   key text primary key check (key in (
-    'site', 'layout', 'nav', 'hero', 'marquee', 'services', 'events', 'games',
+    'site', 'layout', 'nav', 'hero', 'intro', 'marquee', 'services', 'events', 'games',
     'why', 'partners', 'about', 'team', 'cta', 'contact', 'footer'
   )),
   data jsonb not null check (jsonb_typeof(data) = 'object' and pg_column_size(data) < 200000),

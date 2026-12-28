@@ -35,11 +35,14 @@ export function ScrollUrlSync({
     let frame = 0;
     let observer: IntersectionObserver | null = null;
     let pendingHashTarget:
-      | { id: TrackedSectionId; section: HTMLElement }
-      | undefined;
+      { id: TrackedSectionId; section: HTMLElement } | undefined;
+    let pendingHashScroll:
+      { id: TrackedSectionId; section: HTMLElement } | undefined;
 
     const getScrollMarker = () =>
-      Number.parseFloat(getComputedStyle(observedSections[0]).scrollMarginTop) || 80;
+      Number.parseFloat(
+        getComputedStyle(observedSections[0]).scrollMarginTop,
+      ) || 80;
 
     const replaceHash = (id: TrackedSectionId) => {
       if (window.location.hash === `#${id}`) return;
@@ -59,7 +62,8 @@ export function ScrollUrlSync({
           if (window.location.hash !== `#${pendingHashTarget.id}`) {
             pendingHashTarget = undefined;
           } else {
-            const targetTop = pendingHashTarget.section.getBoundingClientRect().top;
+            const targetTop =
+              pendingHashTarget.section.getBoundingClientRect().top;
             if (targetTop > marker + 1) {
               return;
             }
@@ -98,9 +102,34 @@ export function ScrollUrlSync({
       if (!target) return;
 
       pendingHashTarget = { id: hashId, section: target };
+      pendingHashScroll = { id: hashId, section: target };
       onActiveSection(hashId);
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-      updateActiveSection();
+      requestAnimationFrame(() => {
+        const top =
+          window.scrollY +
+          target.getBoundingClientRect().top -
+          getScrollMarker();
+        window.scrollTo({ top, behavior: "smooth" });
+        updateActiveSection();
+      });
+    };
+
+    const onScrollEnd = () => {
+      if (!pendingHashScroll) return;
+      if (window.location.hash !== `#${pendingHashScroll.id}`) {
+        pendingHashScroll = undefined;
+        return;
+      }
+
+      const { section } = pendingHashScroll;
+      pendingHashScroll = undefined;
+      const top =
+        window.scrollY +
+        section.getBoundingClientRect().top -
+        getScrollMarker();
+      if (Math.abs(top - window.scrollY) > 1) {
+        window.scrollTo({ top, behavior: "instant" });
+      }
     };
 
     const onResize = () => {
@@ -112,19 +141,18 @@ export function ScrollUrlSync({
     updateActiveSection();
     if (isNavSectionId(window.location.hash.slice(1))) scrollToHash();
 
-    const onHashChange = () => {
-      scrollToHash();
-      updateActiveSection();
-    };
+    const onHashChange = () => scrollToHash();
 
     window.addEventListener("hashchange", onHashChange);
     window.addEventListener("resize", onResize);
+    document.addEventListener("scrollend", onScrollEnd);
 
     return () => {
       observer?.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener("hashchange", onHashChange);
       window.removeEventListener("resize", onResize);
+      document.removeEventListener("scrollend", onScrollEnd);
     };
   }, [onActiveSection]);
 

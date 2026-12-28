@@ -34,6 +34,49 @@ export const PRATIKHYA_BACKEND_BIO = [
 
 export type Member = Content["team"]["members"][number];
 
+export type MemberProfile = {
+  designation: string;
+  description: string;
+  instagram: string;
+};
+
+const memberProfiles: Record<string, MemberProfile> = {
+  "P. Sonali Patra": {
+    designation: "Photographer | Visual Storyteller",
+    description: "Capturing moments that people can feel through every frame.",
+    instagram: "phiotographor",
+  },
+  "Shantanu Das": {
+    designation: "Visual Creator | Videographer & Photographer",
+    description: "Capturing moments, emotions and stories through creative visuals.",
+    instagram: "capturedbySantanu",
+  },
+  "Priyanshu Rath": {
+    designation: "Photo Editor | Creative Visual Artist",
+    description: "Turning raw moments into eye-catching visuals through creative photo and video editing.",
+    instagram: "legend__2x_134",
+  },
+  "Kshitiz Kumar Chandel": {
+    designation: "Anchor | Event Host",
+    description: "Hosting events, engaging audiences and making every stage memorable.",
+    instagram: "i.kshitiz__",
+  },
+  "Priya Mahapatra": {
+    designation: "Professional Anchor | Public Speaker",
+    description: "Creating memorable moments through event hosting and confident stage presentation.",
+    instagram: "priya_mahapatra_18",
+  },
+};
+
+const legacyPhotoSlugs: Record<string, string> = {
+  "kshitiz-kumar-chandel": "kshitiz-kumar",
+  "priya-mahapatra": "priya-mohapatra",
+};
+
+export function memberProfile(name: string): MemberProfile | undefined {
+  return memberProfiles[name];
+}
+
 export function initials(name: string): string {
   const parts = name.trim().split(/\s+/);
   const first = parts[0]?.[0] ?? "";
@@ -54,5 +97,6 @@ export function photoSlug(name: string): string {
 
 /** The member's own photo, else the file saved in public/profile-picture, else "". */
 export function memberPhoto(member: Member, photos: Record<string, string> = TEAM_PHOTOS): string {
-  return member.photo || photos[photoSlug(member.name)] || "";
+  const slug = photoSlug(member.name);
+  return member.photo || photos[slug] || photos[legacyPhotoSlugs[slug] ?? ""] || "";
 }

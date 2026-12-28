@@ -8,13 +8,25 @@
   isolation: isolate;
   color: var(--c-fg);
   background:
-    radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--c-violet) 16%, transparent), transparent 48%),
-    radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--c-cyan) 10%, transparent), transparent 55%),
+    radial-gradient(
+      ellipse at 50% 45%,
+      color-mix(in srgb, var(--c-violet) 16%, transparent),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      color-mix(in srgb, var(--c-cyan) 10%, transparent),
+      transparent 55%
+    ),
     var(--c-page);
   opacity: 1;
   transition:
     opacity 520ms cubic-bezier(0.65, 0, 0.35, 1),
     transform 520ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:global(html[data-preloader-seen="true"]) .preloader {
+  display: none;
 }
 
 .exiting {
@@ -28,8 +40,15 @@
   z-index: -2;
   inset: 0;
   background-image:
-    linear-gradient(color-mix(in srgb, var(--c-cyan) 3.5%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--c-cyan) 3.5%, transparent) 1px, transparent 1px);
+    linear-gradient(
+      color-mix(in srgb, var(--c-cyan) 3.5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--c-cyan) 3.5%, transparent) 1px,
+      transparent 1px
+    );
   background-position: center center;
   background-size: 58px 58px;
   mask-image: radial-gradient(ellipse at center, #000 8%, transparent 76%);
@@ -98,18 +117,54 @@
   animation-delay: -4s;
 }
 
-.particle:nth-child(1) { top: 20%; left: 18%; }
-.particle:nth-child(2) { top: 32%; left: 82%; }
-.particle:nth-child(3) { top: 71%; left: 16%; }
-.particle:nth-child(4) { top: 78%; left: 74%; }
-.particle:nth-child(5) { top: 16%; left: 68%; }
-.particle:nth-child(6) { top: 59%; left: 89%; }
-.particle:nth-child(7) { top: 84%; left: 39%; }
-.particle:nth-child(8) { top: 43%; left: 9%; }
-.particle:nth-child(9) { top: 12%; left: 43%; }
-.particle:nth-child(10) { top: 89%; left: 58%; }
-.particle:nth-child(11) { top: 53%; left: 94%; }
-.particle:nth-child(12) { top: 65%; left: 28%; }
+.particle:nth-child(1) {
+  top: 20%;
+  left: 18%;
+}
+.particle:nth-child(2) {
+  top: 32%;
+  left: 82%;
+}
+.particle:nth-child(3) {
+  top: 71%;
+  left: 16%;
+}
+.particle:nth-child(4) {
+  top: 78%;
+  left: 74%;
+}
+.particle:nth-child(5) {
+  top: 16%;
+  left: 68%;
+}
+.particle:nth-child(6) {
+  top: 59%;
+  left: 89%;
+}
+.particle:nth-child(7) {
+  top: 84%;
+  left: 39%;
+}
+.particle:nth-child(8) {
+  top: 43%;
+  left: 9%;
+}
+.particle:nth-child(9) {
+  top: 12%;
+  left: 43%;
+}
+.particle:nth-child(10) {
+  top: 89%;
+  left: 58%;
+}
+.particle:nth-child(11) {
+  top: 53%;
+  left: 94%;
+}
+.particle:nth-child(12) {
+  top: 65%;
+  left: 28%;
+}
 
 .content {
   display: flex;
@@ -165,7 +220,8 @@
   border: 1px solid color-mix(in srgb, var(--c-cyan) 16%, transparent);
   border-radius: 50%;
   content: "";
-  box-shadow: 0 0 38px color-mix(in srgb, var(--c-cyan) 7%, transparent),
+  box-shadow:
+    0 0 38px color-mix(in srgb, var(--c-cyan) 7%, transparent),
     inset 0 0 32px color-mix(in srgb, var(--c-cyan) 4%, transparent);
 }
 
@@ -185,7 +241,9 @@
   width: 88px;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--c-cyan) 14%, transparent));
+  filter: drop-shadow(
+    0 0 18px color-mix(in srgb, var(--c-cyan) 14%, transparent)
+  );
   animation: logo-breathe 3s ease-in-out infinite;
 }
 
@@ -248,7 +306,12 @@
 .fill {
   position: absolute;
   inset: 0 auto 0 0;
-  background: linear-gradient(90deg, var(--c-violet), var(--c-cyan) 70%, var(--c-gold));
+  background: linear-gradient(
+    90deg,
+    var(--c-violet),
+    var(--c-cyan) 70%,
+    var(--c-gold)
+  );
   box-shadow: 0 0 12px color-mix(in srgb, var(--c-cyan) 28%, transparent);
   transition: width 180ms ease-out;
 }
@@ -271,8 +334,12 @@
   animation: dot-blink 1s ease-in-out infinite;
 }
 
-.dots i:nth-child(2) { animation-delay: 150ms; }
-.dots i:nth-child(3) { animation-delay: 300ms; }
+.dots i:nth-child(2) {
+  animation-delay: 150ms;
+}
+.dots i:nth-child(3) {
+  animation-delay: 300ms;
+}
 
 .footer {
   position: absolute;
@@ -291,41 +358,89 @@
 }
 
 @keyframes logo-breathe {
-  0%, 100% { transform: scale(0.98); }
-  50% { transform: scale(1.04); }
+  0%,
+  100% {
+    transform: scale(0.98);
+  }
+  50% {
+    transform: scale(1.04);
+  }
 }
 
 @keyframes orbit-turn {
-  to { transform: rotate(336deg); }
+  to {
+    transform: rotate(336deg);
+  }
 }
 
 @keyframes live-pulse {
-  0%, 100% { opacity: 0.65; }
-  50% { opacity: 1; }
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 @keyframes message-in {
-  from { opacity: 0; transform: translateY(5px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes dot-blink {
-  0%, 80%, 100% { opacity: 0.28; transform: translateY(0); }
-  40% { opacity: 1; transform: translateY(-2px); }
+  0%,
+  80%,
+  100% {
+    opacity: 0.28;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
 }
 
 @keyframes particle-drift {
-  0%, 100% { opacity: 0; transform: translate3d(0, 8px, 0); }
-  35%, 65% { opacity: 0.55; }
-  50% { transform: translate3d(6px, -10px, 0); }
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  35%,
+  65% {
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(6px, -10px, 0);
+  }
 }
 
 @media (max-width: 480px) {
-  .eyebrow { margin-bottom: 27px; font-size: 9px; }
-  .brand { width: 132px; height: 132px; }
-  .logoMark { width: 78px; }
-  .loader { margin-top: 42px; }
-  .footer { font-size: 7px; letter-spacing: 0.12em; }
+  .eyebrow {
+    margin-bottom: 27px;
+    font-size: 9px;
+  }
+  .brand {
+    width: 132px;
+    height: 132px;
+  }
+  .logoMark {
+    width: 78px;
+  }
+  .loader {
+    margin-top: 42px;
+  }
+  .footer {
+    font-size: 7px;
+    letter-spacing: 0.12em;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -343,5 +458,7 @@
     animation: none;
   }
 
-  .particle { opacity: 0.4; }
+  .particle {
+    opacity: 0.4;
+  }
 }

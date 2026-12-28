@@ -30,22 +30,14 @@ const BACKGROUNDS = ["page", "deep", "surface"];
 const PREMIUM_TEXT = ["gold"];
 const PREMIUM_BACKGROUNDS = ["page", "deep"];
 
-describe("Charcoal Teal x Luxury Metallic theme", () => {
+describe("Royal Midnight theme", () => {
   const p = palette(":root");
 
   it("uses the requested brand palette", () => {
     expect(p).toMatchObject({
-      "charcoal-teal": "#0b1a1d",
-      "deep-teal": "#102428",
-      "imperial-teal": "#176b68",
-      "ocean-jade": "#39958b",
-      "muted-seafoam": "#8bafa7",
-      "platinum-silver": "#c8d5d1",
-      "pearl-ivory": "#f2f1e9",
-      "antique-champagne": "#bba477",
-      mint: "#58b5a2",
-      "soft-cyan": "#a8d8d4",
-      "warm-peach": "#e8b89a",
+      "logo-green": "#178b70",
+      "logo-mint": "#61b889",
+      "logo-red": "#cc5364",
     });
   });
 
@@ -62,7 +54,6 @@ describe("Charcoal Teal x Luxury Metallic theme", () => {
   it.each(PREMIUM_TEXT.flatMap((t) => PREMIUM_BACKGROUNDS.map((b) => [t, b] as const)))("%s text on %s meets AA (4.5:1)", (t, b) => {
     expect(contrast(p[t]!, p[b]!)).toBeGreaterThanOrEqual(4.5);
   });
-
   it("keeps the Live badge readable", () => {
     expect(contrast(p["live-fg"]!, p.live!)).toBeGreaterThanOrEqual(4.5);
   });

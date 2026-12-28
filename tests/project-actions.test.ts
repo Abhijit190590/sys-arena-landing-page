@@ -43,6 +43,17 @@ describe("submitProjectInquiry", () => {
     expect(result.status).toBe("success");
   });
 
+  it("accepts and emails Media & Creative Services inquiries", async () => {
+    const result = await submitProjectInquiry(
+      { status: "idle" },
+      makeForm({ ...validValues, projectType: "Media & Creative Services" }),
+    );
+
+    expect(sendProjectInquiryEmail).toHaveBeenCalledWith(expect.objectContaining({
+      projectType: "Media & Creative Services",
+    }));
+    expect(result.status).toBe("success");
+  });
   it("rejects invalid and honeypot submissions without sending email", async () => {
     const invalid = await submitProjectInquiry(
       { status: "idle" },

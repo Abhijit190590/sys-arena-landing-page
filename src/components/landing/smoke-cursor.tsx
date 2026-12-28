@@ -1,10 +1,16 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 export function SmokeCursor() {
+  const [portalRoot, setPortalRoot] = useState<HTMLElement | null>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
   const trailRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setPortalRoot(document.body);
+  }, []);
 
   useEffect(() => {
     const hover = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -119,9 +125,11 @@ export function SmokeCursor() {
       if (frame) cancelAnimationFrame(frame);
       root.classList.remove("smoke-cursor-enabled");
     };
-  }, []);
+  }, [portalRoot]);
 
-  return (
+  if (!portalRoot) return null;
+
+  return createPortal(
     <>
       <div
         ref={cursorRef}
@@ -136,6 +144,7 @@ export function SmokeCursor() {
           <span key={index} className="smoke-cursor-particle" data-active="false" />
         ))}
       </div>
-    </>
+    </>,
+    portalRoot,
   );
 }

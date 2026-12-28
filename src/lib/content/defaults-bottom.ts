@@ -8,11 +8,24 @@ export const about: Content["about"] = {
   // Single source for the Who We Are copy; rendered once in the About section.
   body: "SYS-Arena is a gaming and technology organisation from Odisha, bringing together developers, creators, anchors, students and gamers. We organise esports tournaments, daily online games, hackathons, tech fests, workshops, seminars and webinars, giving students one place to play, build and learn.",
   pillars: [
-    { icon: "code", title: "Developers", text: "Build the event site, websites and apps." },
-    { icon: "clapperboard", title: "Creators", text: "Shoot, edit and post photos, videos and reels." },
-    { icon: "mic", title: "Anchors", text: "Host the stage, the stream and the voice-overs." },
+    {
+      icon: "code",
+      title: "Developers",
+      text: "Build the event site, websites and apps.",
+    },
+    {
+      icon: "clapperboard",
+      title: "Creators",
+      text: "Shoot, edit and post photos, videos and reels.",
+    },
+    {
+      icon: "mic",
+      title: "Anchors",
+      text: "Host the stage, the stream and the voice-overs.",
+    },
   ],
-  imageAlt: "SYS-Arena logo: where technology meets competitive gaming, since 2026",
+  imageAlt:
+    "SYS-Arena logo: where technology meets competitive gaming, since 2026",
   founded: "2026",
   statMembers: 16,
   statTeams: 5,
@@ -28,12 +41,14 @@ export const cta: Content["cta"] = {
 export const contact: Content["contact"] = {
   label: "Contact",
   title: "Let's *build something amazing.*",
-  intro: "Students, gamers, developers, organizers and potential collaborators—tell us what you have in mind and let's make it happen.",
+  intro:
+    "Students, gamers, developers, organizers and potential collaborators—tell us what you have in mind and let's make it happen.",
   note: "Based in Odisha · Events across the state and online",
 };
 
 export const footer: Content["footer"] = {
-  blurb: "Where technology meets competitive gaming. Tech fests, esports, hackathons, workshops and webinars from Odisha.",
+  blurb:
+    "Where technology meets competitive gaming. Tech fests, esports, hackathons, workshops and webinars from Odisha.",
   columns: [
     {
       title: "Explore",
@@ -41,7 +56,7 @@ export const footer: Content["footer"] = {
         { label: "Event site", href: EVENTS_URL },
         { label: "My registrations", href: `${EVENTS_URL}/me/registrations` },
         { label: "What we do", href: "#freelance" },
-        { label: "Upcoming events", href: "#events" },
+        { label: "Upcoming events", href: "/events" },
       ],
     },
     {

@@ -160,14 +160,14 @@ export function CookieConsent() {
             <button
               type="button"
               onClick={() => savePreferences({ essential: true, analytics: false, marketing: false })}
-              className="min-h-10 flex-1 rounded-xl border border-line bg-surface px-4 py-2 text-sm font-medium text-fg transition-colors hover:bg-elevated sm:flex-none"
+              className="cookie-consent-action min-h-10 flex-1 cursor-pointer rounded-xl border border-line bg-surface px-4 py-2 text-sm font-medium text-fg transition-colors hover:bg-elevated sm:flex-none"
             >
               Reject All
             </button>
             <button
               type="button"
               onClick={() => savePreferences({ essential: true, analytics: true, marketing: true })}
-              className="min-h-10 flex-1 rounded-xl border border-line bg-surface px-4 py-2 text-sm font-medium text-fg transition-colors hover:bg-elevated sm:flex-none"
+              className="cookie-consent-action min-h-10 flex-1 cursor-pointer rounded-xl border border-line bg-surface px-4 py-2 text-sm font-medium text-fg transition-colors hover:bg-elevated sm:flex-none"
             >
               Accept All
             </button>
@@ -177,21 +177,21 @@ export function CookieConsent() {
             <button
               type="button"
               onClick={() => savePreferences({ essential: true, analytics: true, marketing: true })}
-              className="min-h-10 flex-1 rounded-xl bg-brand-gradient px-4 py-2 text-sm font-semibold text-button-fg transition-opacity hover:opacity-90 sm:flex-none"
+              className="cookie-consent-action min-h-10 flex-1 cursor-pointer rounded-xl bg-brand-gradient px-4 py-2 text-sm font-semibold text-button-fg transition-opacity hover:opacity-90 sm:flex-none"
             >
               Accept All
             </button>
             <button
               type="button"
               onClick={() => savePreferences({ essential: true, analytics: false, marketing: false })}
-              className="min-h-10 flex-1 rounded-xl border border-line bg-surface px-4 py-2 text-sm font-medium text-fg transition-colors hover:bg-elevated sm:flex-none"
+              className="cookie-consent-action min-h-10 flex-1 cursor-pointer rounded-xl border border-line bg-surface px-4 py-2 text-sm font-medium text-fg transition-colors hover:bg-elevated sm:flex-none"
             >
               Reject All
             </button>
             <button
               type="button"
               onClick={() => setIsCustomizing(true)}
-              className="min-h-10 flex-1 rounded-xl border border-line px-4 py-2 text-sm font-medium text-muted transition-colors hover:bg-surface hover:text-fg sm:flex-none"
+              className="cookie-consent-action min-h-10 flex-1 cursor-pointer rounded-xl border border-line px-4 py-2 text-sm font-medium text-muted transition-colors hover:bg-surface hover:text-fg sm:flex-none"
             >
               Customize
             </button>

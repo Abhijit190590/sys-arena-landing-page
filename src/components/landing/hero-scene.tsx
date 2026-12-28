@@ -18,7 +18,12 @@ export function HeroScene() {
 
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true,
+        powerPreference: "high-performance",
+      });
     } catch (error) {
       console.error("[HeroScene] WebGL is unavailable; the static logo fallback remains visible.", error);
       return;
@@ -38,6 +43,8 @@ export function HeroScene() {
     const coreGroup = new THREE.Group();
     const orbitalGroup = new THREE.Group();
     const logoGroup = new THREE.Group();
+    coreGroup.scale.setScalar(1.12);
+    orbitalGroup.scale.setScalar(1.12);
     assembly.add(coreGroup, orbitalGroup);
     assembly.add(logoGroup);
     scene.add(assembly);
@@ -192,10 +199,10 @@ export function HeroScene() {
     );
     if (!reducedMotion) visibility.observe(container);
 
-    const spring = { duration: 0.72, ease: "elastic.out(1, 0.78)" };
-    const tiltX = gsap.quickTo(assembly.rotation, "x", spring);
-    const tiltY = gsap.quickTo(assembly.rotation, "y", spring);
-    const tiltZ = gsap.quickTo(assembly.rotation, "z", spring);
+    const pointerEase = { duration: 0.8, ease: "power3.out" };
+    const tiltX = gsap.quickTo(assembly.rotation, "x", pointerEase);
+    const tiltY = gsap.quickTo(assembly.rotation, "y", pointerEase);
+    const tiltZ = gsap.quickTo(assembly.rotation, "z", pointerEase);
     const moveX = gsap.quickTo(assembly.position, "x", { duration: 0.65, ease: "power3.out" });
     const moveY = gsap.quickTo(assembly.position, "y", { duration: 0.65, ease: "power3.out" });
     const onPointerMove = (event: PointerEvent) => {
@@ -267,9 +274,20 @@ export function HeroScene() {
       gsap.killTweensOf(assembly.position);
       orbitTweens.forEach((tween) => tween.kill());
       stopRendering();
+      scene.traverse((object) => {
+        if (
+          object instanceof THREE.Mesh ||
+          object instanceof THREE.Points ||
+          object instanceof THREE.LineSegments
+        ) {
+          object.geometry.dispose();
+          const materials = Array.isArray(object.material)
+            ? object.material
+            : [object.material];
+          materials.forEach((material) => material.dispose());
+        }
+      });
       texture.dispose();
-      logo.geometry.dispose();
-      logoMaterial.dispose();
       renderer.dispose();
     };
   }, []);

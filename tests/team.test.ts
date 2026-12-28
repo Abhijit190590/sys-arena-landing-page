@@ -1,10 +1,38 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_CONTENT } from "@/lib/content/defaults";
-import { initials, memberPhoto, photoSlug, visibleMembers } from "@/lib/team";
+import { initials, memberPhoto, memberProfile, photoSlug, visibleMembers } from "@/lib/team";
 
 const team = DEFAULT_CONTENT.team;
 
 describe("team", () => {
+  it("provides the requested profile details for the five specified members", () => {
+    expect(memberProfile("P. Sonali Patra")).toEqual({
+      designation: "Photographer | Visual Storyteller",
+      description: "Capturing moments that people can feel through every frame.",
+      instagram: "phiotographor",
+    });
+    expect(memberProfile("Shantanu Das")).toEqual({
+      designation: "Visual Creator | Videographer & Photographer",
+      description: "Capturing moments, emotions and stories through creative visuals.",
+      instagram: "capturedbySantanu",
+    });
+    expect(memberProfile("Priyanshu Rath")).toEqual({
+      designation: "Photo Editor | Creative Visual Artist",
+      description: "Turning raw moments into eye-catching visuals through creative photo and video editing.",
+      instagram: "legend__2x_134",
+    });
+    expect(memberProfile("Kshitiz Kumar Chandel")).toEqual({
+      designation: "Anchor | Event Host",
+      description: "Hosting events, engaging audiences and making every stage memorable.",
+      instagram: "i.kshitiz__",
+    });
+    expect(memberProfile("Priya Mahapatra")).toEqual({
+      designation: "Professional Anchor | Public Speaker",
+      description: "Creating memorable moments through event hosting and confident stage presentation.",
+      instagram: "priya_mahapatra_18",
+    });
+    expect(memberProfile("Jayashree Manna")).toBeUndefined();
+  });
   it("makes initials from first and last name", () => {
     expect(initials("Abhijit Dehury")).toBe("AD");
     expect(initials("Priyanshu")).toBe("P");
@@ -20,6 +48,12 @@ describe("team", () => {
     expect(visibleMembers(team)).toHaveLength(18);
   });
 
+  it("uses the supplied full names for the anchor profiles", () => {
+    expect(team.members.some((member) => member.name === "Kshitiz Kumar Chandel")).toBe(true);
+    expect(team.members.some((member) => member.name === "Priya Mahapatra")).toBe(true);
+    expect(team.members.some((member) => member.name === "Kshitiz Kumar")).toBe(false);
+    expect(team.members.some((member) => member.name === "Priya Mohapatra")).toBe(false);
+  });
   it("hides members who are switched off or whose group was removed", () => {
     const edited = {
       ...team,
@@ -69,6 +103,12 @@ describe("team photos", () => {
     expect(memberPhoto({ ...member, photo: "/x.png" }, { "p-sonali-patra": "/y.jpg" })).toBe("/x.png");
   });
 
+  it("uses the existing portraits for the two anchors with legacy photo filenames", () => {
+    expect(memberPhoto({ ...member, name: "Kshitiz Kumar Chandel", group: "Anchors" }))
+      .toBe("/profile-picture/kshitiz-kumar.jpg");
+    expect(memberPhoto({ ...member, name: "Priya Mahapatra", group: "Anchors" }))
+      .toBe("/profile-picture/priya-mohapatra.jpg");
+  });
   it("includes Nikita Maharana in the Tech team", () => {
     const nikita = team.members.find((m) => m.name === "Nikita Maharana");
     expect(nikita?.group).toBe("Tech");
@@ -122,7 +162,7 @@ describe("Tech team order", () => {
     expect(group?.pendingSlots).toBe(0);
   });
 
-  it("uses the existing portraits for Subham and Dibyakant", () => {
+  it("uses the existing portraits for Subham and Divyakant", () => {
     const subham = team.members.find((m) => m.name === "Subham Choudhury");
     const divyakant = team.members.find((m) => m.name === "Divyakant Pradhan");
 
@@ -146,8 +186,16 @@ describe("Tech team order", () => {
     expect(team.members.find((m) => m.name === "Nikita Maharana")?.role).toBe("Frontend & Backend Manager");
     const divyakant = team.members.find((m) => m.name === "Divyakant Pradhan");
     expect(divyakant?.role).toBe("Frontend & SEO Management");
+    expect(divyakant?.bio).toBe([
+      "Frontend & SEO Management",
+      "Frontend Management: Contributes to frontend management and ongoing website improvements.",
+      "SEO Optimization: Works on website SEO to improve its visibility in search.",
+      "Website Quality Assurance: Supports quality checks across the website.",
+      "Testing: Tests site functionality and helps identify issues.",
+      "Performance Improvement: Focuses on improving site performance.",
+      "User Experience: Works to ensure visitors have a smooth experience.",
+    ].join("\n"));
     expect(divyakant?.link).toBe("https://www.linkedin.com/in/dibyakant-pradhan-27b625457");
-    expect(divyakant?.bio).toBe("Contributing to frontend management, SEO optimization and website quality assurance. Focused on testing, improving performance and ensuring a smooth user experience.");
   });
 });
 
@@ -183,40 +231,20 @@ describe("Founder card relocation and profiles", () => {
 });
 
 describe("Media team names", () => {
-  it("updates the requested designations without changing the existing photos", () => {
-    const anil = team.members.find((member) => member.name === "Anil Kumar");
+  it("uses the supplied designations without changing the existing photos", () => {
+    const subhaprakash = team.members.find((member) => member.name === "Subhaprakash Das");
     const shantanu = team.members.find((member) => member.name === "Shantanu Das");
-    const sonali = team.members.find((member) => member.name === "P. Sonali Patra");
-    const priyanshu = team.members.find((member) => member.name === "Priyanshu Rath");
-    const kshitiz = team.members.find((member) => member.name === "Kshitiz Kumar Chandel");
-    const priya = team.members.find((member) => member.name === "Priya Mahapatra");
-
-    expect(anil?.role).toBe("Videographer");
-    expect(anil?.bio).toBe("Visual storyteller behind the lens. I shoot fashion, lifestyle and moments that deserve to be remembered. Creating frames with style, emotion and confidence. Your story, captured my way.");
-    expect(anil?.link).toBe("https://www.instagram.com/anilkumarrr.__/");
+    expect(subhaprakash?.role).toBe("Videographer & Cinematographer");
     expect(shantanu?.role).toBe("Visual Creator | Videographer & Photographer");
-    expect(memberPhoto(anil!)).toBe("/profile-picture/subhaprakash-das.jpeg");
-    expect(memberPhoto(shantanu!, { "shantanu-das": "/profile-picture/shantanu-das.jpeg" })).toBe("/profile-picture/shantanu-das.jpeg");
-    expect(sonali?.role).toBe("Photographer | Visual Storyteller");
-    expect(sonali?.bio).toBe("Capturing moments that people can feel through every frame.");
-    expect(sonali?.link).toBe("https://www.instagram.com/phiotographor/");
-    expect(priyanshu?.role).toBe("Photo Editor | Creative Visual Artist");
-    expect(priyanshu?.bio).toBe("Turning raw moments into eye-catching visuals through creative photo and video editing.");
-    expect(priyanshu?.link).toBe("https://www.instagram.com/legend__2x_134/");
-    expect(kshitiz?.role).toBe("Anchor | Event Host");
-    expect(memberPhoto(kshitiz!, {})).toBe("/profile-picture/kshitiz-kumar.jpg");
-    expect(kshitiz?.link).toBe("https://www.instagram.com/i.kshitiz__/");
-    expect(priya?.role).toBe("Professional Anchor | Public Speaker");
-    expect(memberPhoto(priya!, {})).toBe("/profile-picture/priya-mohapatra.jpg");
-    expect(priya?.bio).toBe("Creating memorable moments through event hosting and confident stage presentation.");
-    expect(priya?.link).toBe("https://www.instagram.com/priya_mahapatra_18/");
+    expect(memberPhoto(subhaprakash!)).toBe("/profile-picture/subhaprakash-das.jpeg");
+    expect(memberPhoto(shantanu!)).toBe("/profile-picture/shantanu-das.jpeg");
   });
 
-  it("lists Anil Kumar once with the initials AK", () => {
-    const m = team.members.find((x) => x.name === "Anil Kumar");
+  it("lists Subhaprakash Das once with the initials SD", () => {
+    const m = team.members.find((x) => x.name === "Subhaprakash Das");
     expect(m?.group).toBe("Media");
-    expect(team.members.filter((x) => x.name === "Anil Kumar")).toHaveLength(1);
-    expect(initials("Anil Kumar")).toBe("AK");
-    expect(team.members.some((x) => x.name === "Subhaprakash Das")).toBe(false);
+    expect(team.members.filter((x) => x.name === "Subhaprakash Das")).toHaveLength(1);
+    expect(initials("Subhaprakash Das")).toBe("SD");
+    expect(team.members.some((x) => /^Subha Prakash$|^Shubham Prakash$/.test(x.name))).toBe(false);
   });
 });

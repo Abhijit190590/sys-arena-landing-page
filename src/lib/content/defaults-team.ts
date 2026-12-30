@@ -62,6 +62,18 @@ export const team: Content["team"] = {
       ].join("\n"),
     },
     {
+      ...m("Naresh Mahapatra", "Backend Developer", "Tech"),
+      photo: "/profile-picture/naresh-mahapatra.jpeg",
+      link: "https://www.linkedin.com/in/naresh008/",
+      bio: [
+        "Backend-focused Computer Science student",
+        "Hands-on experience building full-stack and security-focused applications using FastAPI, Python, Node.js, Express, PostgreSQL, Redis, Docker, React.js, and AWS services.",
+        "Completed an AWS internship.",
+        "Skilled in REST API development, database design, cloud deployment, frontend-backend integration, and modern software engineering practices.",
+        "Strong foundation in Data Structures & Algorithms and passionate about building scalable backend systems and solving real-world problems through technology.",
+      ].join("\n"),
+    },
+    {
       ...m("Divyakant Pradhan", "Frontend & SEO Management", "Tech"),
       photo: "/profile-picture/divyakant-pradhan.jpeg",
       link: "https://www.linkedin.com/in/dibyakant-pradhan-27b625457",
@@ -96,6 +108,11 @@ export const team: Content["team"] = {
       ...m("Priyanshu Rath", "Photo Editor | Creative Visual Artist", "Editor"),
       bio: "Turning raw moments into eye-catching visuals through creative photo and video editing.",
       link: "https://www.instagram.com/legend__2x_134/",
+    },
+    {
+      ...m("Amit Mohanty", "Video Editing, Graphics Designing, Full Stack Developer, Videography", "Editor"),
+      photo: "/profile-picture/amit-mohanty.jpeg",
+      link: "https://www.linkedin.com/in/amit-mohanty-70039443b",
     },
     {
       ...m("Kshitiz Kumar Chandel", "Anchor | Event Host", "Anchors"),

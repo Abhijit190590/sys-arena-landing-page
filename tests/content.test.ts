@@ -189,7 +189,7 @@ describe("built-in content", () => {
   });
 
   it("preserves the published About statistics", () => {
-    expect(visibleMembers(DEFAULT_CONTENT.team)).toHaveLength(18);
+    expect(visibleMembers(DEFAULT_CONTENT.team)).toHaveLength(20);
     expect(
       DEFAULT_CONTENT.team.members.some(
         ({ name }) => name === "Jayashree Manna",
@@ -292,6 +292,39 @@ describe("placeNewSections", () => {
 });
 
 describe("mergeContent", () => {
+  it("adds new team profiles missing from CMS and keeps Naresh immediately after Nikita", () => {
+    const cmsTeam = {
+      ...DEFAULT_CONTENT.team,
+      members: DEFAULT_CONTENT.team.members.filter(
+        (member) =>
+          member.name !== "Naresh Mahapatra" && member.name !== "Amit Mohanty",
+      ),
+    };
+    const { content } = mergeContent([{ key: "team", data: cmsTeam }]);
+    const techNames = content.team.members
+      .filter((member) => member.group === "Tech")
+      .map((member) => member.name);
+    const editors = content.team.members.filter(
+      (member) => member.group === "Editor",
+    );
+
+    expect(techNames).toEqual([
+      "Pratikhya Sahoo",
+      "Subham Choudhury",
+      "Nikita Maharana",
+      "Naresh Mahapatra",
+      "Divyakant Pradhan",
+    ]);
+    expect(content.team.members.find((member) => member.name === "Naresh Mahapatra")?.link)
+      .toBe("https://www.linkedin.com/in/naresh008/");
+    expect(editors.map((member) => member.name)).toEqual([
+      "Priyanshu Rath",
+      "Amit Mohanty",
+    ]);
+    expect(editors[1].link).toBe(
+      "https://www.linkedin.com/in/amit-mohanty-70039443b",
+    );
+  });
   it("uses built-in content when the database is empty", () => {
     const { content, fallbacks } = mergeContent([]);
     expect(content).toEqual(DEFAULT_CONTENT);

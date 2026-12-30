@@ -101,6 +101,7 @@ const UPDATED_PROFILE_ALIASES: Record<string, string[]> = {
   "Priya Mahapatra": ["Priya Mohapatra"],
   "Divyakant Pradhan": ["Dibyakant Pradhan"],
   "Subhaprakash Das": ["Anil Kumar"],
+  "Amit Mohanty": [],
 };
 
 const MEMBER_NAME_ALIASES: Record<string, string> = {
@@ -196,6 +197,7 @@ function ensureTechProfile(
   team: Content["team"],
   name: string,
   aliases: string[] = [],
+  afterName?: string,
 ): Content["team"] {
   const defaultProfile = DEFAULT_CONTENT.team.members.find(
     (member) => member.name === name,
@@ -204,14 +206,20 @@ function ensureTechProfile(
 
   const names = new Set([name, ...aliases]);
   const existing = team.members.filter((member) => names.has(member.name));
+  const profileIndex = team.members.findIndex((member) => names.has(member.name));
+  const anchorIndex = afterName
+    ? team.members.findIndex((member) => member.name === afterName)
+    : -1;
   if (
     existing.length === 1 &&
     existing[0].name === defaultProfile.name &&
     existing[0].role === defaultProfile.role &&
     existing[0].group === "Tech" &&
     existing[0].photo &&
+    existing[0].link === defaultProfile.link &&
     existing[0].bio === defaultProfile.bio &&
-    existing[0].visible
+    existing[0].visible &&
+    (!afterName || profileIndex === anchorIndex + 1)
   ) {
     return team;
   }
@@ -224,6 +232,7 @@ function ensureTechProfile(
         role: defaultProfile.role,
         group: "Tech",
         photo: existing[0].photo || defaultProfile.photo,
+        link: existing[0].link || defaultProfile.link,
         bio: defaultProfile.bio,
         visible: true,
       }
@@ -232,9 +241,15 @@ function ensureTechProfile(
     ? team.members.indexOf(existing[0])
     : team.members.length;
   const members = team.members.filter((member) => !names.has(member.name));
-  const insertAt = team.members
+  let insertAt = team.members
     .slice(0, firstExistingIndex)
     .filter((member) => !names.has(member.name)).length;
+  if (afterName) {
+    const remainingAnchorIndex = members.findIndex(
+      (member) => member.name === afterName,
+    );
+    if (remainingAnchorIndex >= 0) insertAt = remainingAnchorIndex + 1;
+  }
 
   return {
     ...team,
@@ -428,6 +443,12 @@ export function mergeContent(rows: BlockRow[]): {
     "Shubham Choudhury",
   ]);
   merged.team = ensureTechProfile(merged.team, "Nikita Maharana");
+  merged.team = ensureTechProfile(
+    merged.team,
+    "Naresh Mahapatra",
+    [],
+    "Nikita Maharana",
+  );
   merged.team = ensureTechProfile(merged.team, "Divyakant Pradhan", [
     "Dibyakant Pradhan",
   ]);

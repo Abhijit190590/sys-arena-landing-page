@@ -27,6 +27,7 @@ const TECH_LINKEDIN_PROFILES: Record<string, string> = {
   "Nikita Maharana": "https://www.linkedin.com/in/nikita-maharana-750580361/",
   "Subham Choudhury": "https://www.linkedin.com/in/subham-choudhury-31451738b",
   "Pratikhya Sahoo": "https://www.linkedin.com/in/pratikhya-9982b0321",
+  "Naresh Mahapatra": "https://www.linkedin.com/in/naresh008/",
   "Divyakant Pradhan":
     "https://www.linkedin.com/in/dibyakant-pradhan-27b625457",
 };
@@ -38,6 +39,7 @@ const CREW_FLIP_MEMBERS = [
   "Priyanshu Rath",
   "Kshitiz Kumar Chandel",
   "Priya Mahapatra",
+  "Amit Mohanty",
 ];
 
 function NameAndLink({
@@ -485,6 +487,13 @@ function CrewProfileFlipCard({ member }: { member: Member }) {
   const frontButtonRef = useRef<HTMLButtonElement>(null);
   const backButtonRef = useRef<HTMLButtonElement>(null);
   const handle = member.link ? instagramHandle(member.link) : null;
+  const linkedInProfile = member.link?.match(
+    /^https?:\/\/(?:www\.)?linkedin\.com\/(.+?)\/?$/i,
+  )?.[1];
+  const socialLabel = linkedInProfile ? linkedInProfile : handle;
+  const ProfileIcon = linkedInProfile
+    ? SOCIAL_ICONS.linkedin
+    : InstagramIcon;
 
   useEffect(() => {
     if (!focusTarget) return;
@@ -581,18 +590,18 @@ function CrewProfileFlipCard({ member }: { member: Member }) {
             <span className="font-mono text-[8px] uppercase tracking-wider text-lavender">
               Tap to return
             </span>
-            {member.link && handle ? (
+            {member.link && socialLabel ? (
               <a
                 href={member.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${member.name} on Instagram (${handle}) (opens in a new tab)`}
+                aria-label={`${member.name} on ${linkedInProfile ? "LinkedIn" : "Instagram"} (${socialLabel}) (opens in a new tab)`}
                 tabIndex={flipped ? 0 : -1}
                 onClick={(event) => event.stopPropagation()}
                 className="inline-flex min-w-0 items-center gap-1 rounded bg-elevated/70 px-1.5 py-0.5 font-mono text-[9px] leading-3 text-lavender transition-colors hover:bg-elevated hover:text-fg"
               >
-                <InstagramIcon className="size-3 shrink-0" aria-hidden="true" />
-                <span className="truncate">{handle}</span>
+                <ProfileIcon className="size-3 shrink-0" aria-hidden="true" />
+                <span className="truncate">{linkedInProfile ? `/${socialLabel}` : socialLabel}</span>
               </a>
             ) : null}
           </span>

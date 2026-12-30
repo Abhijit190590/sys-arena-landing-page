@@ -44,8 +44,8 @@ describe("team", () => {
     expect(new Set(names).size).toBe(names.length);
   });
 
-  it("shows all 18 built-in members", () => {
-    expect(visibleMembers(team)).toHaveLength(18);
+  it("shows all 20 built-in members", () => {
+    expect(visibleMembers(team)).toHaveLength(20);
   });
 
   it("uses the supplied full names for the anchor profiles", () => {
@@ -60,8 +60,8 @@ describe("team", () => {
       groups: team.groups.filter((g) => g.name !== "Anchors"),
       members: team.members.map((m, i) => (i === 0 ? { ...m, visible: false } : m)),
     };
-    // 18 minus 1 hidden founder minus 2 anchors.
-    expect(visibleMembers(edited)).toHaveLength(15);
+    // 20 minus 1 hidden founder minus 2 anchors.
+    expect(visibleMembers(edited)).toHaveLength(17);
   });
 });
 
@@ -124,6 +124,30 @@ describe("team photos", () => {
       "Performance Optimization: Improved website responsiveness, functionality, and overall user experience.",
     ]);
   });
+
+  it("adds Naresh Mahapatra with his supplied portrait, LinkedIn, and description", () => {
+    const naresh = team.members.find((m) => m.name === "Naresh Mahapatra");
+    expect(naresh).toMatchObject({
+      group: "Tech",
+      role: "Backend Developer",
+      photo: "/profile-picture/naresh-mahapatra.jpeg",
+      link: "https://www.linkedin.com/in/naresh008/",
+    });
+    expect(memberPhoto(naresh!)).toBe("/profile-picture/naresh-mahapatra.jpeg");
+    expect(naresh?.bio).toContain("Completed an AWS internship.");
+    expect(naresh?.bio).toContain("FastAPI, Python, Node.js, Express, PostgreSQL, Redis, Docker, React.js, and AWS services.");
+  });
+
+  it("adds Amit Mohanty to the Editor team with his supplied skills, portrait, and LinkedIn", () => {
+    const editors = team.members.filter((m) => m.group === "Editor");
+    expect(editors.map((m) => m.name)).toEqual(["Priyanshu Rath", "Amit Mohanty"]);
+    expect(editors[1]).toMatchObject({
+      role: "Video Editing, Graphics Designing, Full Stack Developer, Videography",
+      photo: "/profile-picture/amit-mohanty.jpeg",
+      link: "https://www.linkedin.com/in/amit-mohanty-70039443b",
+    });
+    expect(memberPhoto(editors[1])).toBe("/profile-picture/amit-mohanty.jpeg");
+  });
 });
 
 describe("Tech team order", () => {
@@ -132,10 +156,11 @@ describe("Tech team order", () => {
       .filter((m) => m.group === "Tech")
       .map((m) => m.name);
 
-    expect(techNames.slice(0, 4)).toEqual([
+    expect(techNames.slice(0, 5)).toEqual([
       "Pratikhya Sahoo",
       "Subham Choudhury",
       "Nikita Maharana",
+      "Naresh Mahapatra",
       "Divyakant Pradhan",
     ]);
   });

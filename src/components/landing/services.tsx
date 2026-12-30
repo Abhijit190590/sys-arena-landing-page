@@ -4,10 +4,16 @@ import { ArrowRight, Clock3 } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { ContentIcon } from "@/components/landing/content-icon";
 import { RichTitle } from "@/components/landing/rich-title";
-import { SectionHeading, SectionLabel } from "@/components/landing/section-heading";
+import {
+  SectionHeading,
+  SectionLabel,
+} from "@/components/landing/section-heading";
 import { Card } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
-import { ProjectInquiryModalProvider, useProjectInquiryModal } from "@/components/landing/project-inquiry-modal";
+import {
+  ProjectInquiryModalProvider,
+  useProjectInquiryModal,
+} from "@/components/landing/project-inquiry-modal";
 import type { Content } from "@/lib/content/schema";
 import { cn } from "@/lib/utils";
 
@@ -28,38 +34,55 @@ export function Services({ services }: { services: Content["services"] }) {
 function ServicesContent({ services }: { services: Content["services"] }) {
   const { openProjectInquiry } = useProjectInquiryModal();
   const sectionRef = useRef<HTMLElement>(null);
-  const offers = services.groups.find((group) => group.name === "Freelance & Digital Solutions")?.items ?? [];
+  const offers =
+    services.groups.find(
+      (group) => group.name === "Freelance & Digital Solutions",
+    )?.items ?? [];
 
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
 
     let active = true;
-    let media: ReturnType<typeof import("gsap")["gsap"]["matchMedia"]> | undefined;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry?.isIntersecting) return;
-      observer.disconnect();
-      void Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ gsap }, { ScrollTrigger }]) => {
-        if (!active) return;
-        gsap.registerPlugin(ScrollTrigger);
-        media = gsap.matchMedia();
-        media.add("(prefers-reduced-motion: no-preference)", () => {
-          const panels = gsap.utils.toArray<HTMLElement>("[data-hub-panel]", section);
-          gsap.fromTo(
-            panels,
-            { autoAlpha: 0, y: 24 },
-            {
-              autoAlpha: 1,
-              y: 0,
-              duration: 0.75,
-              stagger: 0.13,
-              ease: "power2.out",
-              scrollTrigger: { trigger: section, start: "top 76%", once: true },
-            },
-          );
-        });
-      });
-    }, { rootMargin: "200px" });
+    let media:
+      | ReturnType<(typeof import("gsap"))["gsap"]["matchMedia"]>
+      | undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        observer.disconnect();
+        void Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
+          ([{ gsap }, { ScrollTrigger }]) => {
+            if (!active) return;
+            gsap.registerPlugin(ScrollTrigger);
+            media = gsap.matchMedia();
+            media.add("(prefers-reduced-motion: no-preference)", () => {
+              const panels = gsap.utils.toArray<HTMLElement>(
+                "[data-hub-panel]",
+                section,
+              );
+              gsap.fromTo(
+                panels,
+                { autoAlpha: 0, y: 24 },
+                {
+                  autoAlpha: 1,
+                  y: 0,
+                  duration: 0.75,
+                  stagger: 0.13,
+                  ease: "power2.out",
+                  scrollTrigger: {
+                    trigger: section,
+                    start: "top 76%",
+                    toggleActions: "play none none reset",
+                  },
+                },
+              );
+            });
+          },
+        );
+      },
+      { rootMargin: "200px" },
+    );
     observer.observe(section);
 
     return () => {
@@ -76,14 +99,14 @@ function ServicesContent({ services }: { services: Content["services"] }) {
       aria-labelledby="services-title"
       className="relative overflow-hidden px-4 py-20 sm:px-6 lg:px-8 sm:py-24"
     >
-        <div className="mx-auto max-w-site">
-          <SectionHeading
-            id="services-title"
-            label={services.label}
-            title={<RichTitle value={services.title} />}
-            intro={services.intro}
-          />
-          <div className="grid items-stretch gap-5 lg:grid-cols-[1.25fr_0.85fr]">
+      <div className="mx-auto max-w-site">
+        <SectionHeading
+          id="services-title"
+          label={services.label}
+          title={<RichTitle value={services.title} />}
+          intro={services.intro}
+        />
+        <div className="grid items-stretch gap-5 lg:grid-cols-[1.25fr_0.85fr]">
           <Card
             data-hub-panel
             className="h-full border-cyan/20 bg-surface/75 p-5 shadow-[0_24px_70px_rgb(0_0_0/0.2)] sm:p-7 lg:p-8"
@@ -121,7 +144,8 @@ function ServicesContent({ services }: { services: Content["services"] }) {
                         href={href}
                         className="mt-4 inline-flex w-fit items-center gap-1.5 rounded text-xs font-semibold text-cyan transition-colors hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
                       >
-                        Explore <ArrowRight className="size-3.5" aria-hidden="true" />
+                        Explore{" "}
+                        <ArrowRight className="size-3.5" aria-hidden="true" />
                       </a>
                     ) : null}
                   </article>
@@ -137,13 +161,14 @@ function ServicesContent({ services }: { services: Content["services"] }) {
                 "mt-6 min-h-12 w-full gap-2 px-6 hover:-translate-y-0.5 hover:shadow-glow sm:w-fit",
               )}
             >
-              Start Your Project <ArrowRight className="size-4" aria-hidden="true" />
+              Start Your Project{" "}
+              <ArrowRight className="size-4" aria-hidden="true" />
             </button>
           </Card>
 
           <Card
             data-hub-panel
-            className="relative flex h-full min-h-[420px] flex-col overflow-hidden border-gold/20 bg-deep p-6 sm:p-8"
+            className="relative flex h-full min-h-105 flex-col overflow-hidden border-gold/20 bg-deep p-6 sm:p-8"
           >
             <div className="relative flex items-center justify-between gap-4">
               <SectionLabel>For Freelancers</SectionLabel>
@@ -159,7 +184,10 @@ function ServicesContent({ services }: { services: Content["services"] }) {
             </p>
 
             <div className="relative mt-8 flex min-h-28 items-center gap-4 overflow-hidden rounded-lg border border-gold/20 bg-page/45 px-5 py-4">
-              <span className="h-10 w-px shrink-0 bg-gold/40" aria-hidden="true" />
+              <span
+                className="h-10 w-px shrink-0 bg-gold/40"
+                aria-hidden="true"
+              />
               <div>
                 <p className="font-mono text-[10px] font-semibold tracking-[0.2em] text-gold">
                   THE NEXT CHAPTER
@@ -179,8 +207,8 @@ function ServicesContent({ services }: { services: Content["services"] }) {
               Coming Soon
             </button>
           </Card>
-          </div>
         </div>
-      </section>
+      </div>
+    </section>
   );
 }

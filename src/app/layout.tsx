@@ -54,7 +54,9 @@ export default async function RootLayout({
 
   return (
     <html lang="en-IN" suppressHydrationWarning>
-      <body>
+      {/* Browser extensions (e.g. Grammarly) add attributes to <body> before React hydrates.
+          This ignores differences in <body>'s own attributes only, not in anything inside it. */}
+      <body suppressHydrationWarning>
         <Script id="preloader-session-check" strategy="beforeInteractive">
           {`try {
   if (window.sessionStorage.getItem("sys-arena-preloader-seen") === "1") {

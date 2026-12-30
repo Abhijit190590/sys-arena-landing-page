@@ -1,10 +1,11 @@
 import { SECTION_IDS, type Content } from "@/lib/content/schema";
+import { EVENTS_SITE_URL } from "@/lib/events-url";
 import { OFFICIAL_INSTAGRAM_URL } from "@/lib/social";
 
 // Built-in content: what the page shows if the database can't be reached,
 // and what the one-time import copied into the database.
 
-const EVENTS_URL = "https://event.sys-arena.co.in";
+const EVENTS_URL = EVENTS_SITE_URL;
 
 export const site: Content["site"] = {
   tagline: "Where technology meets competitive gaming",

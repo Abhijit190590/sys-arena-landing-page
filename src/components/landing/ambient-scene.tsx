@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
 import * as THREE from "three";
 
 type Ripple = {
@@ -241,13 +240,14 @@ export function AmbientScene() {
       pointerTarget.y = (event.clientY / window.innerHeight - 0.5) * 2;
     };
 
-    const render = () => {
+    // Movement is scaled by elapsed time, so capping the frame rate does not change its speed.
+    const render = (step = 1) => {
       const now = performance.now() * 0.001;
       const drift = reducedMotion ? 0 : now;
-      world.rotation.x += ((-pointerTarget.y * 0.035) - world.rotation.x) * 0.018;
-      world.rotation.y += ((pointerTarget.x * 0.045) - world.rotation.y) * 0.018;
+      world.rotation.x += ((-pointerTarget.y * 0.035) - world.rotation.x) * 0.018 * step;
+      world.rotation.y += ((pointerTarget.x * 0.045) - world.rotation.y) * 0.018 * step;
       structures.forEach((structure, index) => {
-        structure.rotation.y += reducedMotion ? 0 : 0.0008 + index * 0.00012;
+        structure.rotation.y += reducedMotion ? 0 : (0.0008 + index * 0.00012) * step;
         structure.position.y =
           (structure.userData.baseY as number) +
           (reducedMotion ? 0 : Math.sin(drift * (0.24 + index * 0.025) + index) * 0.12);
@@ -256,7 +256,7 @@ export function AmbientScene() {
 
       for (let i = ripples.length - 1; i >= 0; i -= 1) {
         const ripple = ripples[i];
-        ripple.age += 1;
+        ripple.age += step;
         const progress = ripple.age / 82;
         const ring = ripple.group.children[0] as THREE.Mesh;
         const ringMaterial = ring.material as THREE.MeshBasicMaterial;
@@ -264,9 +264,9 @@ export function AmbientScene() {
         ringMaterial.opacity = Math.max(0, 0.32 * (1 - progress));
         const positionAttribute = ripple.particles.geometry.getAttribute("position") as THREE.BufferAttribute;
         for (let p = 0; p < positionAttribute.count; p += 1) {
-          positionAttribute.array[p * 3] += ripple.velocities[p * 3];
-          positionAttribute.array[p * 3 + 1] += ripple.velocities[p * 3 + 1];
-          positionAttribute.array[p * 3 + 2] += ripple.velocities[p * 3 + 2];
+          positionAttribute.array[p * 3] += ripple.velocities[p * 3] * step;
+          positionAttribute.array[p * 3 + 1] += ripple.velocities[p * 3 + 1] * step;
+          positionAttribute.array[p * 3 + 2] += ripple.velocities[p * 3 + 2] * step;
         }
         positionAttribute.needsUpdate = true;
         const particleMaterial = ripple.particles.material as THREE.PointsMaterial;
@@ -295,20 +295,28 @@ export function AmbientScene() {
       render();
     };
 
-    let running = false;
+    // Slow background drift looks the same at 30 frames a second for half the work.
+    let frame = 0;
+    let lastFrameAt = 0;
+    const tick = (time: number) => {
+      frame = requestAnimationFrame(tick);
+      const elapsed = time - lastFrameAt;
+      if (elapsed < 32) return;
+      lastFrameAt = time;
+      render(Math.min(4, (elapsed * 60) / 1000));
+    };
     const start = () => {
-      if (running) return;
-      running = true;
-      gsap.ticker.add(render);
+      if (frame) return;
+      lastFrameAt = performance.now();
+      frame = requestAnimationFrame(tick);
     };
     const stop = () => {
-      if (!running) return;
-      running = false;
-      gsap.ticker.remove(render);
+      cancelAnimationFrame(frame);
+      frame = 0;
     };
     const onVisibilityChange = () => {
       if (document.hidden) stop();
-      else start();
+      else if (!reducedMotion) start();
     };
 
     window.addEventListener("resize", resize);

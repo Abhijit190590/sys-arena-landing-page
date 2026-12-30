@@ -8,6 +8,7 @@ import { ContentIcon } from "@/components/landing/content-icon";
 import { RichTitle } from "@/components/landing/rich-title";
 import { buttonVariants } from "@/components/ui/button";
 import type { Content } from "@/lib/content/schema";
+import { useAfterLoad } from "@/lib/use-after-load";
 import { cn } from "@/lib/utils";
 
 const HeroScene = dynamic(
@@ -47,6 +48,7 @@ function HeroFallback() {
 }
 
 export function Hero({ hero }: { hero: Content["hero"] }) {
+  const afterLoad = useAfterLoad();
   return (
     <section
       id="home"
@@ -128,7 +130,7 @@ export function Hero({ hero }: { hero: Content["hero"] }) {
             className="relative flex items-center justify-center"
           >
             <div className="transition-transform duration-300 ease-out hover:scale-[1.02] motion-reduce:transform-none motion-reduce:transition-none">
-              <HeroScene />
+              {afterLoad ? <HeroScene /> : <HeroFallback />}
             </div>
           </div>
         </div>

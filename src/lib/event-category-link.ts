@@ -1,4 +1,4 @@
-import { SITE } from "@/lib/site";
+import { EVENTS_SITE_URL } from "@/lib/events-url";
 
 const CATEGORY_PATHS: Record<string, string> = {
   "esports tournaments": "/esports",
@@ -24,5 +24,5 @@ const CATEGORY_PATHS: Record<string, string> = {
 export function eventCategoryHref(title: string, href = ""): string {
   if (href.trim()) return href;
   const path = CATEGORY_PATHS[title.trim().toLowerCase()] ?? "/events";
-  return `${SITE.eventsUrl}${path}`;
+  return `${EVENTS_SITE_URL}${path}`;
 }

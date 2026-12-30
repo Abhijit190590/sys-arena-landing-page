@@ -75,7 +75,7 @@ export function ScrollUrlSync({
         for (const target of NAV_TARGETS) {
           const section = document.getElementById(target.sectionIds[0]);
           if (!section) continue;
-          if (section.getBoundingClientRect().top > marker) break;
+          if (section.getBoundingClientRect().top > marker + 1) break;
           active = target;
         }
 

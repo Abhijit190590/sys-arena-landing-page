@@ -1,6 +1,7 @@
 "use client";
 
 import { X } from "lucide-react";
+import dynamic from "next/dynamic";
 import {
   createContext,
   useCallback,
@@ -10,9 +11,24 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { ProjectInquiryForm } from "@/components/landing/project-inquiry-form";
 import { SectionLabel } from "@/components/landing/section-heading";
 import { cn } from "@/lib/utils";
+
+// The form and its validation library load the first time the modal opens, not with the page.
+const ProjectInquiryForm = dynamic(
+  () =>
+    import("@/components/landing/project-inquiry-form").then(
+      (module) => module.ProjectInquiryForm,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <p role="status" className="min-h-80 text-sm text-muted">
+        Loading the form…
+      </p>
+    ),
+  },
+);
 
 const FOCUSABLE =
   "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])";
@@ -162,7 +178,7 @@ export function ProjectInquiryModalProvider({ children }: { children: ReactNode 
             </p>
             {/* Keyed by the modal session so a closed (or reopened) modal always shows a fresh form. */}
             <div className="mt-3 sm:mt-5" key={formSession}>
-              <ProjectInquiryForm />
+              {formSession > 0 ? <ProjectInquiryForm /> : null}
             </div>
           </div>
         </div>

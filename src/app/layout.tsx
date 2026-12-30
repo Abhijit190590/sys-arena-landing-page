@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Script from "next/script";
-import { AmbientScene } from "@/components/landing/ambient-scene";
+import { AmbientBackground } from "@/components/landing/ambient-background";
 import { CookieConsent } from "@/components/landing/cookie-consent";
 import { Preloader } from "@/components/landing/preloader";
 import { ReviewPopup } from "@/components/landing/review-popup";
@@ -66,7 +66,7 @@ export default async function RootLayout({
   console.warn("[preloader] Could not read session state.", error);
 }`}
         </Script>
-        <AmbientScene />
+        <AmbientBackground />
         <Preloader />
         <div className="relative z-10">{children}</div>
         <CookieConsent />

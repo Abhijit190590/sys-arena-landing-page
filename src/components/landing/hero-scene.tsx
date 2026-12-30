@@ -148,39 +148,51 @@ export function HeroScene() {
     logoGroup.add(logo);
 
     const render = () => renderer.render(scene, camera);
+    // Capped at 30 frames a second: these are slow rotations, so faster drawing only costs battery.
+    let lastFrameAt = 0;
+    const renderFrame = (time: number) => {
+      if (time - lastFrameAt < 0.032) return;
+      lastFrameAt = time;
+      render();
+    };
+    const loops: gsap.core.Tween[] = [];
     let alive = true;
     // Render only while the hero is on screen: the ticker idles once the section scrolls away.
     let rendering = false;
     const startRendering = () => {
       if (rendering) return;
       rendering = true;
-      gsap.ticker.add(render);
+      gsap.ticker.add(renderFrame);
+      [...loops, ...orbitTweens].forEach((tween) => tween.resume());
     };
     const stopRendering = () => {
       if (!rendering) return;
       rendering = false;
-      gsap.ticker.remove(render);
+      gsap.ticker.remove(renderFrame);
+      [...loops, ...orbitTweens].forEach((tween) => tween.pause());
     };
     if (!reducedMotion) {
-      gsap.to(logoGroup.position, {
-        y: 0.045,
-        duration: 3.8,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-      });
-      gsap.to(coreGroup.rotation, {
-        y: Math.PI * 2,
-        duration: 34,
-        repeat: -1,
-        ease: "none",
-      });
-      gsap.to(orbitalGroup.rotation, {
-        z: Math.PI * 2,
-        duration: 72,
-        repeat: -1,
-        ease: "none",
-      });
+      loops.push(
+        gsap.to(logoGroup.position, {
+          y: 0.045,
+          duration: 3.8,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+        }),
+        gsap.to(coreGroup.rotation, {
+          y: Math.PI * 2,
+          duration: 34,
+          repeat: -1,
+          ease: "none",
+        }),
+        gsap.to(orbitalGroup.rotation, {
+          z: Math.PI * 2,
+          duration: 72,
+          repeat: -1,
+          ease: "none",
+        }),
+      );
       orbitHighlights.forEach((highlight, index) => {
         orbitTweens.push(
           gsap.to(highlight, {
